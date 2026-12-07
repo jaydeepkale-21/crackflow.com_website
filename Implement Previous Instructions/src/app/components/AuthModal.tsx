@@ -10,7 +10,6 @@ import {
 } from "./ui/dialog";
 import {
   Loader2,
-  ShieldCheck,
   Mail,
   Lock,
   User,
@@ -20,6 +19,7 @@ import {
   Link2,
   ArrowLeft,
 } from "lucide-react";
+import { BrandMark } from "./BrandLogo";
 import type { AuthCredential } from "firebase/auth";
 
 interface AuthModalProps {
@@ -246,15 +246,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="sm:max-w-md bg-[#0F1117] border-white/10 text-white p-6 rounded-2xl shadow-2xl backdrop-blur-xl">
         <DialogHeader className="text-center sm:text-center flex flex-col items-center">
-          <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-2">
-            {tab === "verify-email" ? (
+          {tab === "verify-email" ? (
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-2">
               <Mail className="w-6 h-6 text-amber-400" />
-            ) : tab === "link-account" ? (
+            </div>
+          ) : tab === "link-account" ? (
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-2">
               <Link2 className="w-6 h-6 text-amber-400" />
-            ) : (
-              <ShieldCheck className="w-6 h-6 text-amber-400" />
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="mb-2">
+              <BrandMark size={48} variant="app" className="rounded-xl shadow-md" />
+            </div>
+          )}
           <DialogTitle className="text-2xl font-bold tracking-tight text-white">
             {tab === "login"
               ? "Welcome back to CrackFlow"

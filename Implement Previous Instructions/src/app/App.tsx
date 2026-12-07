@@ -1,20 +1,22 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, Link } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { createAuthExchangeCode } from "../services/api";
 import { AuthModal } from "./components/AuthModal";
-import { Dashboard } from "./components/Dashboard";
 import { CheckoutSuccess } from "./components/CheckoutSuccess";
 import { CheckoutCancel } from "./components/CheckoutCancel";
 import { Footer } from "./components/Footer";
-import { AboutPage } from "./pages/AboutPage";
-import { PricingPage } from "./pages/PricingPage";
-import { ContactPage } from "./pages/ContactPage";
-import { DigitalDeliveryPage } from "./pages/DigitalDeliveryPage";
-import { TermsPage } from "./pages/TermsPage";
-import { PrivacyPolicyPage } from "./pages/PrivacyPolicyPage";
-import { RefundPolicyPage } from "./pages/RefundPolicyPage";
+import { BrandLogo, BrandMark } from "./components/BrandLogo";
 import { PLANS } from "../config/plans";
+
+const Dashboard = lazy(() => import("./components/Dashboard"));
+const AboutPage = lazy(() => import("./pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const PricingPage = lazy(() => import("./pages/PricingPage").then((m) => ({ default: m.PricingPage })));
+const ContactPage = lazy(() => import("./pages/ContactPage").then((m) => ({ default: m.ContactPage })));
+const DigitalDeliveryPage = lazy(() => import("./pages/DigitalDeliveryPage").then((m) => ({ default: m.DigitalDeliveryPage })));
+const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default: m.TermsPage })));
+const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage").then((m) => ({ default: m.PrivacyPolicyPage })));
+const RefundPolicyPage = lazy(() => import("./pages/RefundPolicyPage").then((m) => ({ default: m.RefundPolicyPage })));
 import {
   Zap,
   Download,
@@ -195,7 +197,7 @@ function Navbar({
       aria-label="Main navigation"
     >
       <div
-        className="flex items-center justify-between px-5 md:px-8 h-[72px] transition-shadow duration-300"
+        className="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 h-[72px] transition-shadow duration-300"
         style={{
           background: "rgba(255,255,255,0.97)",
           border: `1px solid ${BORDER}`,
@@ -209,27 +211,19 @@ function Navbar({
         {/* Logo */}
         <button
           onClick={onGoHome}
-          className="flex items-center gap-2 shrink-0 bg-transparent border-0 cursor-pointer"
+          className="flex items-center shrink-0 bg-transparent border-0 cursor-pointer p-0"
           aria-label="CrackFlow home"
         >
-          <div
-            className="w-8 h-8 rounded-lg flex items-center justify-center"
-            style={{ background: GOLD }}
-          >
-            <Zap size={17} color={DARK} strokeWidth={2.5} />
-          </div>
-          <span className="font-extrabold text-lg tracking-tight" style={{ color: TEXT }}>
-            CrackFlow
-          </span>
+          <BrandLogo height={34} />
         </button>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {NAV_LINKS.map((l) => (
             <button
               key={l.href}
               onClick={() => scrollTo(l.href)}
-              className="relative px-3 py-1.5 text-[14px] font-medium transition-colors rounded-full"
+              className="relative px-2.5 xl:px-3 py-1.5 text-[14px] font-medium transition-colors rounded-full whitespace-nowrap shrink-0"
               style={{
                 color: active === l.href && view === "landing" ? TEXT : TEXT_SEC,
                 background: active === l.href && view === "landing" ? `${GOLD}22` : "transparent",
@@ -250,7 +244,7 @@ function Navbar({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setDarkMode(!darkMode)}
-            className="hidden md:flex w-9 h-9 items-center justify-center rounded-full transition-colors"
+            className="hidden lg:flex w-9 h-9 items-center justify-center rounded-full transition-colors"
             style={{ background: "#F4F4F0" }}
             aria-label="Toggle theme"
           >
@@ -261,7 +255,7 @@ function Navbar({
             <div className="flex items-center gap-2">
               <button
                 onClick={onOpenDashboard}
-                className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-xs border transition-all duration-200"
+                className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-xs border transition-all duration-200 whitespace-nowrap"
                 style={{
                   background: view === "dashboard" ? `${GOLD}22` : "#fff",
                   borderColor: view === "dashboard" ? GOLD : BORDER,
@@ -273,7 +267,7 @@ function Navbar({
               </button>
               <button
                 onClick={logout}
-                className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold text-xs text-red-600 bg-red-50 hover:bg-red-100 transition-colors"
+                className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold text-xs text-red-600 bg-red-50 hover:bg-red-100 transition-colors whitespace-nowrap"
               >
                 <LogOut size={13} />
                 Logout
@@ -283,14 +277,14 @@ function Navbar({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => onOpenAuth("login")}
-                className="px-4 py-2 text-xs font-semibold rounded-full transition-colors hover:bg-gray-100"
+                className="px-3.5 lg:px-4 py-2 text-xs font-semibold rounded-full transition-colors hover:bg-gray-100 whitespace-nowrap"
                 style={{ color: TEXT }}
               >
                 Log In
               </button>
               <button
                 onClick={() => onOpenAuth("signup")}
-                className="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:brightness-110 active:scale-95"
+                className="hidden sm:flex items-center gap-2 px-4 lg:px-5 py-2.5 rounded-full font-semibold text-sm transition-all duration-200 hover:brightness-110 active:scale-95 whitespace-nowrap"
                 style={{ background: GOLD, color: TEXT }}
               >
                 Get Started
@@ -300,7 +294,7 @@ function Navbar({
 
           {/* Mobile menu toggle */}
           <button
-            className="md:hidden w-9 h-9 flex items-center justify-center rounded-full"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-full"
             style={{ background: "#F4F4F0" }}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Open menu"
@@ -313,7 +307,7 @@ function Navbar({
       {/* Mobile drawer */}
       {mobileOpen && (
         <div
-          className="mt-2 rounded-3xl p-5 flex flex-col gap-2"
+          className="lg:hidden mt-2 rounded-3xl p-5 flex flex-col gap-2"
           style={{ background: "rgba(255,255,255,0.98)", border: `1px solid ${BORDER}`, boxShadow: "0 8px 40px rgba(0,0,0,0.10)", fontFamily: "Manrope, sans-serif" }}
         >
           {NAV_LINKS.map((l) => (
@@ -523,12 +517,7 @@ function Hero({ onGetStartedClick }: HeroProps) {
                   className="flex items-center gap-2 px-4 py-2.5 border-b"
                   style={{ borderColor: `${GOLD}22` }}
                 >
-                  <div
-                    className="w-5 h-5 rounded flex items-center justify-center"
-                    style={{ background: GOLD }}
-                  >
-                    <Zap size={10} color={DARK} strokeWidth={3} />
-                  </div>
+                  <BrandMark size={20} variant="gold" />
                   <span className="text-xs font-bold tracking-wide" style={{ color: GOLD }}>
                     CrackFlow — AI Response
                   </span>
@@ -935,10 +924,8 @@ function FeatureCard({ icon, name, desc }: { icon: React.ReactNode; name: string
         style={{ background: DARK }}
       >
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded flex items-center justify-center" style={{ background: GOLD }}>
-            <Zap size={10} color={DARK} strokeWidth={3} />
-          </div>
-          <span className="text-xs font-bold" style={{ color: GOLD }}>CrackFlow</span>
+          <BrandMark size={24} variant="gold" />
+          <span className="text-xs font-bold tracking-wide" style={{ color: GOLD }}>CrackFlow</span>
         </div>
       </div>
 
@@ -1034,9 +1021,7 @@ function WowMoment() {
               className="flex items-center gap-2 px-5 py-3 border-b"
               style={{ borderColor: `${GOLD}22` }}
             >
-              <div className="w-5 h-5 rounded flex items-center justify-center" style={{ background: GOLD }}>
-                <Zap size={10} color={DARK} strokeWidth={3} />
-              </div>
+              <BrandMark size={20} variant="gold" />
               <span className="text-xs font-bold" style={{ color: GOLD }}>CrackFlow AI Response</span>
             </div>
             <div className="px-5 py-4 space-y-2">
@@ -1473,9 +1458,7 @@ function Compare() {
               <th className="text-left px-5 py-3.5 font-semibold" style={{ color: TEXT_SEC }}>Feature</th>
               <th className="px-5 py-3.5 text-center font-bold" style={{ color: TEXT, background: `${GOLD}18` }}>
                 <div className="flex items-center justify-center gap-1.5">
-                  <div className="w-4 h-4 rounded flex items-center justify-center" style={{ background: GOLD }}>
-                    <Zap size={9} color={DARK} strokeWidth={3} />
-                  </div>
+                  <BrandMark size={18} variant="app" className="rounded" />
                   CrackFlow
                 </div>
               </th>
@@ -1723,19 +1706,28 @@ function LandingPageContent({
             <p className="text-sm text-neutral-500 font-medium">Loading your dashboard...</p>
           </div>
         ) : isAuthenticated ? (
-          <Dashboard
-            onReturnToHome={() => setView("landing")}
-            onOpenPricing={() => {
-              setView("landing");
-              setTimeout(() => {
-                document.querySelector("#pricing")?.scrollIntoView({ behavior: "smooth" });
-              }, 100);
-            }}
-          />
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-[#FAFAF8] flex flex-col items-center justify-center text-neutral-800 gap-3 pt-24 font-['DM_Sans',sans-serif]">
+                <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+                <p className="text-sm text-neutral-500 font-medium">Loading your dashboard...</p>
+              </div>
+            }
+          >
+            <Dashboard
+              onReturnToHome={() => setView("landing")}
+              onOpenPricing={() => {
+                setView("landing");
+                setTimeout(() => {
+                  document.querySelector("#pricing")?.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              }}
+            />
+          </Suspense>
         ) : (
           <div className="min-h-screen bg-[#FAFAF8] flex flex-col items-center justify-center text-neutral-800 gap-4 pt-24 px-4 text-center font-['DM_Sans',sans-serif]">
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500 mb-2">
-              <Zap className="w-8 h-8 text-amber-500" />
+            <div className="mb-2">
+              <BrandMark size={56} variant="app" className="rounded-2xl shadow-md" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight">Please log in to view your dashboard</h2>
             <p className="text-sm text-neutral-500 max-w-md">
@@ -2007,53 +1999,62 @@ export default function App() {
 
   return (
     <>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <LandingPageContent
-              darkMode={darkMode}
-              setDarkMode={setDarkMode}
-              handleOpenAuth={handleOpenAuth}
-              clearCheckoutParams={clearCheckoutParams}
-              setView={setView}
-              view={view}
-              checkoutStatus={checkoutStatus}
-              isAuthenticated={isAuthenticated}
-              loading={loading}
-              handleSelectPlan={handleSelectPlan}
-              loadingPlanId={loadingPlanId}
-              demoNotice={demoNotice}
-            />
-          }
-        />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/shipping-policy" element={<DigitalDeliveryPage />} />
-        <Route path="/terms-and-conditions" element={<TermsPage />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-        <Route path="/refund-policy" element={<RefundPolicyPage />} />
-        <Route
-          path="*"
-          element={
-            <LandingPageContent
-              darkMode={darkMode}
-              setDarkMode={setDarkMode}
-              handleOpenAuth={handleOpenAuth}
-              clearCheckoutParams={clearCheckoutParams}
-              setView={setView}
-              view={view}
-              checkoutStatus={checkoutStatus}
-              isAuthenticated={isAuthenticated}
-              loading={loading}
-              handleSelectPlan={handleSelectPlan}
-              loadingPlanId={loadingPlanId}
-              demoNotice={demoNotice}
-            />
-          }
-        />
-      </Routes>
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#FAFAF8] flex flex-col items-center justify-center text-neutral-800 gap-3 font-['Manrope',sans-serif]">
+            <Loader2 className="w-8 h-8 text-amber-500 animate-spin" />
+            <p className="text-sm text-neutral-500 font-medium">Loading CrackFlow...</p>
+          </div>
+        }
+      >
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <LandingPageContent
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
+                handleOpenAuth={handleOpenAuth}
+                clearCheckoutParams={clearCheckoutParams}
+                setView={setView}
+                view={view}
+                checkoutStatus={checkoutStatus}
+                isAuthenticated={isAuthenticated}
+                loading={loading}
+                handleSelectPlan={handleSelectPlan}
+                loadingPlanId={loadingPlanId}
+                demoNotice={demoNotice}
+              />
+            }
+          />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/shipping-policy" element={<DigitalDeliveryPage />} />
+          <Route path="/terms-and-conditions" element={<TermsPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/refund-policy" element={<RefundPolicyPage />} />
+          <Route
+            path="*"
+            element={
+              <LandingPageContent
+                darkMode={darkMode}
+                setDarkMode={setDarkMode}
+                handleOpenAuth={handleOpenAuth}
+                clearCheckoutParams={clearCheckoutParams}
+                setView={setView}
+                view={view}
+                checkoutStatus={checkoutStatus}
+                isAuthenticated={isAuthenticated}
+                loading={loading}
+                handleSelectPlan={handleSelectPlan}
+                loadingPlanId={loadingPlanId}
+                demoNotice={demoNotice}
+              />
+            }
+          />
+        </Routes>
+      </Suspense>
 
       {/* Auth Modal Overlay */}
       <AuthModal
@@ -2089,8 +2090,8 @@ export default function App() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto mb-4 text-amber-400">
-              <Zap className="w-8 h-8 fill-amber-400" />
+            <div className="flex justify-center mx-auto mb-4">
+              <BrandMark size={56} variant="app" className="rounded-2xl shadow-lg" />
             </div>
             <h3 className="text-2xl font-bold mb-2">Connected to CrackFlow</h3>
             <p className="text-sm text-gray-300 mb-4">

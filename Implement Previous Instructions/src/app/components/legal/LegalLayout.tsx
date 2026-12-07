@@ -1,13 +1,11 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import {
-  Zap,
   ArrowLeft,
   ShieldCheck,
   FileText,
   HelpCircle,
   Mail,
-  Receipt,
   Truck,
   RotateCcw,
   CheckCircle,
@@ -15,6 +13,7 @@ import {
 } from "lucide-react";
 import { BUSINESS_CONFIG } from "../../../config/business";
 import { Footer } from "../Footer";
+import { BrandLogo } from "../BrandLogo";
 
 interface LegalLayoutProps {
   title: string;
@@ -55,13 +54,11 @@ export function LegalLayout({
           <div className="flex items-center gap-6">
             <Link
               to="/"
-              className="flex items-center gap-2.5 text-inherit no-underline group"
+              className="flex items-center text-inherit no-underline group"
               title="Return to CrackFlow Home"
+              aria-label="CrackFlow home"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#F5C518] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                <Zap size={18} className="text-[#20252B] fill-current" />
-              </div>
-              <span className="font-extrabold text-lg tracking-tight">CrackFlow</span>
+              <BrandLogo height={32} className="group-hover:scale-[1.02] transition-transform" />
             </Link>
 
             <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-[#F4F4F0] text-[#59616D]">

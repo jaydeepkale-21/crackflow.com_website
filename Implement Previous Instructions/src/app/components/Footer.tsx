@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router";
-import { Zap, ShieldCheck, FileText, HelpCircle, Mail, Receipt, Truck, RotateCcw, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { BUSINESS_CONFIG } from "../../config/business";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const currentYear = BUSINESS_CONFIG.copyrightYear || 2026;
@@ -43,14 +44,8 @@ export function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Brand Column */}
           <div className="sm:col-span-2 md:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2 text-inherit no-underline">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center shadow-sm"
-                style={{ background: "#F5C518" }}
-              >
-                <Zap size={16} className="text-[#20252B] fill-current" />
-              </div>
-              <span className="font-extrabold text-xl tracking-tight text-[#171A1F]">CrackFlow</span>
+            <Link to="/" className="inline-flex items-center text-inherit no-underline" aria-label="CrackFlow home">
+              <BrandLogo height={36} />
             </Link>
 
             <p className="text-xs md:text-sm text-[#59616D] max-w-sm leading-relaxed">
