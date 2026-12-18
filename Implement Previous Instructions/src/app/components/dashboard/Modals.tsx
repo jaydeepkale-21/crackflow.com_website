@@ -29,21 +29,40 @@ export const DashboardModals: React.FC<ModalsProps> = ({
   if (!modal) return null;
 
   // Video metadata mapping
-  const videoDetails: Record<string, { title: string; desc: string; duration: string }> = {
+  const videoDetails: Record<
+    string,
+    {
+      title: string;
+      desc: string;
+      duration: string;
+      videoSrc?: string;
+      poster?: string;
+      captionsSrc?: string;
+    }
+  > = {
     "setup-guide": {
       title: "Install and set up CrackFlow",
       desc: "Complete walkthrough: download the installer, grant microphone permissions, configure default audio, and test the floating toolbar overlay.",
-      duration: "3:45",
+      duration: "1:48",
+      videoSrc: "/videos/website-to-desktop.mp4",
+      poster: "/videos/website-to-desktop-poster.webp",
+      captionsSrc: "/videos/website-to-desktop.vtt",
     },
     "complete-setup": {
       title: "Complete Setup Guide",
       desc: "Full overview covering installation, Google login sync, meeting app permissions (Google Meet, Zoom, Teams), and starting your first interview.",
-      duration: "4:12",
+      duration: "1:48",
+      videoSrc: "/videos/website-to-desktop.mp4",
+      poster: "/videos/website-to-desktop-poster.webp",
+      captionsSrc: "/videos/website-to-desktop.vtt",
     },
     "voice-assistant": {
-      title: "Voice Assistant & Transcription",
-      desc: "How real-time Deepgram speech-to-text captures the interviewer's speech with low latency and presents it in your private copilot window.",
-      duration: "2:40",
+      title: "Voice Assistant & Live Transcription",
+      desc: "See how CrackFlow captures live meeting speech and delivers concise, structured answers inside your private desktop overlay.",
+      duration: "0:37",
+      videoSrc: "/videos/live-voice-assist.mp4",
+      poster: "/videos/live-voice-assist-poster.webp",
+      captionsSrc: "/videos/live-voice-assist.vtt",
     },
     "ai-answers": {
       title: "AI Answers in Real Time",
@@ -51,14 +70,20 @@ export const DashboardModals: React.FC<ModalsProps> = ({
       duration: "3:15",
     },
     "screenshot-analysis": {
-      title: "Screenshot Analysis",
-      desc: "How to use the screenshot solve shortcut (Ctrl+Shift+S) to capture coding questions, DSA problems, and algorithm charts.",
-      duration: "2:55",
+      title: "Screen Capture & Coding Assist",
+      desc: "Watch how CrackFlow captures visible coding challenges and technical prompts to generate structured solutions and complexity analysis.",
+      duration: "1:31",
+      videoSrc: "/videos/screen-capture-solve.mp4",
+      poster: "/videos/screen-capture-solve-poster.webp",
+      captionsSrc: "/videos/screen-capture-solve.vtt",
     },
     "floating-toolbar": {
-      title: "Floating Toolbar & Shortcuts",
-      desc: "Hotkeys and controls to reposition the toolbar, toggle transparency, clear responses, or trigger immediate answer generation.",
-      duration: "2:10",
+      title: "Desktop Settings, Toolbar & Shortcuts",
+      desc: "Explore the floating toolbar hotkeys alongside interview setup settings for role, resume context, model choice, and stealth mode.",
+      duration: "2:32",
+      videoSrc: "/videos/desktop-settings-controls.mp4",
+      poster: "/videos/desktop-settings-controls-poster.webp",
+      captionsSrc: "/videos/desktop-settings-controls.vtt",
     },
     "resume-context": {
       title: "Resume-Based Context",
@@ -120,7 +145,7 @@ export const DashboardModals: React.FC<ModalsProps> = ({
       onMouseDown={onClose}
     >
       <div
-        className="dialog"
+        className={`dialog ${modal === "video" && activeVideo.videoSrc ? "!max-w-[760px] !w-[95vw]" : ""}`}
         role="dialog"
         aria-modal="true"
         onMouseDown={(e) => e.stopPropagation()}
@@ -136,9 +161,32 @@ export const DashboardModals: React.FC<ModalsProps> = ({
 
         {modal === "video" && (
           <div>
-            <span className="dialog-icon">
-              <DashboardIcon name="play" size={24} />
-            </span>
+            {activeVideo.videoSrc ? (
+              <div className="mb-4 rounded-xl overflow-hidden bg-[#0F1115] border border-[#2E333C] aspect-video">
+                <video
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  poster={activeVideo.poster}
+                  className="w-full h-full object-contain"
+                >
+                  <source src={activeVideo.videoSrc} type="video/mp4" />
+                  {activeVideo.captionsSrc && (
+                    <track
+                      kind="captions"
+                      src={activeVideo.captionsSrc}
+                      srcLang="en"
+                      label="English captions"
+                    />
+                  )}
+                </video>
+              </div>
+            ) : (
+              <span className="dialog-icon">
+                <DashboardIcon name="play" size={24} />
+              </span>
+            )}
             <h2>{activeVideo.title}</h2>
             <p className="mt-2 text-xs text-gray-500 leading-relaxed">
               {activeVideo.desc}

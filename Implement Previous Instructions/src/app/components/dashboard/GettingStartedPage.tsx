@@ -174,25 +174,18 @@ export const GettingStartedPage: React.FC<GettingStartedPageProps> = ({
             onClick={() => onOpenVideo("setup-guide")}
             type="button"
           >
-            <div className="video-brand">
-              <img
-                src="/assets/brand/crackflow-logo.webp"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/crackflow-logo.webp";
-                }}
-                alt="CrackFlow"
-              />
-            </div>
-            <div className="video-laptop">
-              <span className="video-app-bar" />
-              <span className="video-app-card" />
-              <span className="video-app-card small" />
-            </div>
+            <img
+              src="/videos/website-to-desktop-poster.webp"
+              alt="CrackFlow Website to Desktop setup walkthrough preview"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             <span className="play-button">
               <DashboardIcon name="play" size={30} />
             </span>
             <span className="placeholder-label">SETUP WALKTHROUGH</span>
-            <span className="duration">3:45</span>
+            <span className="duration">1:48</span>
             <span className="sr-only">Play Install and set up CrackFlow</span>
           </button>
           <div className="video-caption">

@@ -1,134 +1,121 @@
-import React from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { LegalLayout } from "../components/legal/LegalLayout";
-import { PLANS } from "../../config/plans";
+import { PlanId } from "../../config/plans";
 import { BUSINESS_CONFIG } from "../../config/business";
-import { Check, Shield, AlertCircle, HelpCircle, ArrowRight, Zap, RefreshCw, Lock } from "lucide-react";
+import { Shield, Zap, Lock, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router";
+import { PricingWidget } from "../components/PricingWidget";
+import { useAuth } from "../../context/AuthContext";
+
+const AuthModal = lazy(() => import("../components/AuthModal").then((m) => ({ default: m.AuthModal })));
 
 export function PricingPage() {
+  const { isAuthenticated, selectPlan } = useAuth();
+  const [loadingPlanId, setLoadingPlanId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [pendingPlanId, setPendingPlanId] = useState<PlanId | null>(null);
+
+  const handleSelectPlan = async (planId: PlanId) => {
+    if (!isAuthenticated) {
+      setPendingPlanId(planId);
+      setAuthModalOpen(true);
+      return;
+    }
+
+    setLoadingPlanId(planId);
+    setNotice(null);
+    try {
+      const res = await selectPlan(planId);
+      if (!res.success) {
+        setNotice(res.error || "Failed to start checkout session.");
+      }
+    } catch (err: any) {
+      setNotice(`Failed to start checkout: ${err?.message || "Unknown error"}`);
+    } finally {
+      setLoadingPlanId(null);
+    }
+  };
+
+  const handleAuthSuccess = () => {
+    if (pendingPlanId) {
+      const nextPlan = pendingPlanId;
+      setPendingPlanId(null);
+      handleSelectPlan(nextPlan);
+    }
+  };
+
   return (
     <LegalLayout
       title="Pricing & Subscription Plans"
       subtitle="Transparent, upfront pricing in Indian Rupees (INR) for the CrackFlow desktop AI interview assistant. No hidden fees or automatic surprises."
       badge="Transparent Pricing"
-      lastUpdated="October 2026"
+      lastUpdated="December 2026"
     >
       <div className="space-y-10 text-sm md:text-base text-[#171A1F]">
         {/* Intro */}
         <section className="space-y-3">
           <p className="text-[#59616D] leading-relaxed">
-            CrackFlow provides tiered access to its desktop AI copilot, speech-to-text processing, and real-time guidance engines. All subscriptions and licenses are delivered digitally upon successful payment completion.
+            CrackFlow provides flexible Interview Hour Packs and Unlimited Subscriptions for its Windows desktop AI copilot, speech-to-text processing, and real-time guidance engines. All plans activate digitally upon payment confirmation.
           </p>
         </section>
 
-        {/* Pricing Cards Grid */}
+        {/* Interactive Dashboard-Consistent Pricing Selector */}
         <section className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PLANS.map((plan) => (
-              <div
-                key={plan.id}
-                className={`rounded-2xl border p-6 flex flex-col justify-between relative transition-all ${
-                  plan.popular
-                    ? "border-[#F5C518] bg-[#F5C518]/5 shadow-md shadow-[#F5C518]/10"
-                    : "border-[#E5E7EB] bg-white shadow-sm"
-                }`}
-              >
-                {plan.popular && (
-                  <span className="absolute -top-3 left-6 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-[#F5C518] text-[#20252B] tracking-wider shadow-sm">
-                    Most Popular
-                  </span>
-                )}
+          <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#171A1F] border-b pb-2 border-[#E5E7EB]">
+            Available Interview Hour Packs &amp; Unlimited Subscriptions
+          </h2>
 
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-xl font-bold text-[#171A1F]">{plan.name}</h3>
-                    <p className="text-xs text-[#59616D] mt-1 min-h-[32px]">
-                      {plan.description}
-                    </p>
-                  </div>
+          {notice && (
+            <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-700 text-xs flex items-center gap-3">
+              <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600" />
+              <span className="font-bold">{notice}</span>
+            </div>
+          )}
 
-                  <div className="border-t border-b border-[#E5E7EB] py-4 space-y-1">
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-3xl md:text-4xl font-extrabold text-[#171A1F]">
-                        {plan.currencySymbol}{plan.price}
-                      </span>
-                      <span className="text-xs md:text-sm text-[#59616D] font-medium">
-                        {plan.billingPeriodLabel}
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-[#59616D]">
-                      Type:{" "}
-                      <span className="font-semibold text-[#171A1F]">
-                        {plan.billingPeriod === "monthly" ? "Recurring Monthly Subscription" : "One-Time Payment"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Feature Checklist */}
-                  <ul className="space-y-2.5 text-xs md:text-sm pt-2">
-                    {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        {feature.included ? (
-                          <Check size={15} className="text-emerald-600 mt-0.5 shrink-0" />
-                        ) : (
-                          <span className="text-gray-300 select-none mt-0.5 shrink-0">✕</span>
-                        )}
-                        <span className={feature.included ? "text-[#171A1F]" : "text-gray-400"}>
-                          {feature.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-6 space-y-3">
-                  <Link
-                    to="/#pricing"
-                    className={`w-full py-3 rounded-xl font-bold text-xs md:text-sm text-center flex items-center justify-center gap-2 no-underline transition-all ${
-                      plan.popular
-                        ? "bg-[#F5C518] hover:bg-[#eab308] text-[#20252B] shadow-sm"
-                        : "bg-[#171A1F] hover:bg-[#20252B] text-white"
-                    }`}
-                  >
-                    <span>{plan.buttonText}</span>
-                    <ArrowRight size={14} />
-                  </Link>
-
-                  <div className="text-center text-[11px] text-[#59616D]">
-                    {plan.billingPeriod === "monthly" ? (
-                      <span>Cancel anytime via dashboard</span>
-                    ) : (
-                      <span>Pay once, no recurring fees</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PricingWidget
+            onSelectPlan={handleSelectPlan}
+            loadingPlanId={loadingPlanId}
+          />
         </section>
 
-        {/* Lifetime Plan Clarification Section (Crucial) */}
+        {authModalOpen && (
+          <Suspense fallback={null}>
+            <AuthModal
+              isOpen={authModalOpen}
+              onClose={() => {
+                setAuthModalOpen(false);
+                setPendingPlanId(null);
+              }}
+              initialTab="signup"
+              pendingPlanId={pendingPlanId}
+              onSuccess={handleAuthSuccess}
+            />
+          </Suspense>
+        )}
+
+        {/* Unlimited Plans & Fair-Use Clarification */}
         <section className="bg-[#FAFAF8] border border-[#E5E7EB] rounded-2xl p-6 md:p-8 space-y-4">
           <div className="flex items-center gap-2 text-base md:text-lg font-bold text-[#171A1F]">
-            <Zap size={20} className="text-[#F5C518]" />
-            <span>Definition and Scope of "Lifetime Pass"</span>
+            <Zap size={20} className="text-[#8A6500]" />
+            <span>Interview Hour Packs vs. Unlimited Subscriptions</span>
           </div>
           <div className="space-y-3 text-xs md:text-sm text-[#59616D] leading-relaxed">
             <p>
-              In accordance with consumer protection guidelines and payment gateway transparency requirements, the term <strong>"Lifetime"</strong> refers strictly to the operational commercial lifespan of the CrackFlow service offering, not the biological lifetime of the purchaser or an infinite corporate existence.
+              CrackFlow offers both <strong>cumulative one-time Interview Hour Packs</strong> (1 Hour, 6 Hours, and 24 Hours) and <strong>recurring Unlimited Subscriptions</strong> (Monthly and Yearly Pass).
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
-                <strong>No Recurring Fees:</strong> Lifetime Pass holders pay a single one-time charge (₹4999) and receive continuous hosted access to CrackFlow Pro capabilities for as long as CrackFlow operates the service, without monthly or annual renewals.
+                <strong>Interview Hour Packs (One-Time):</strong> Usage is deducted only during active interview sessions and remains valid for 30, 90, or 180 calendar days depending on the selected pack.
               </li>
               <li>
-                <strong>Updates Included:</strong> All minor and major software updates released for the current CrackFlow desktop client architecture are included without additional licensing charges.
+                <strong>Monthly &amp; Yearly Pass Subscriptions:</strong> Provide ongoing interview access for 30 days (₹999/month) or 365 days (₹4,999/year), including continuous updates for the CrackFlow Windows desktop client.
               </li>
               <li>
-                <strong>Fair Use & Cloud Limits:</strong> To prevent infrastructure abuse, AI completions and speech transcription are governed by standard fair-use thresholds sufficient for typical personal interview schedules.
+                <strong>Fair Use &amp; Cloud Limits:</strong> To prevent automated infrastructure abuse, Unlimited plans are governed by generous fair-use thresholds designed for genuine personal interview schedules.
               </li>
               <li>
-                <strong>Service Longevity:</strong> While we endeavor to maintain CrackFlow indefinitely, access depends upon continued operational feasibility. In the unlikely event of service discontinuation, reasonable advance notice will be provided to account holders.
+                <strong>Cancel Anytime:</strong> Recurring Monthly and Yearly Pass subscriptions can be canceled anytime via your web dashboard with zero cancellation fees.
               </li>
             </ul>
           </div>
@@ -137,58 +124,68 @@ export function PricingPage() {
         {/* Plan Comparison & Policies Table */}
         <section className="space-y-4">
           <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#171A1F] border-b pb-2 border-[#E5E7EB]">
-            Billing & Policy Breakdown by Plan
+            Billing &amp; Policy Breakdown by Plan
           </h2>
           <div className="overflow-x-auto rounded-xl border border-[#E5E7EB]">
             <table className="w-full text-left text-xs md:text-sm border-collapse">
               <thead className="bg-[#F4F4F0] text-[#171A1F]">
                 <tr>
                   <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Plan Detail</th>
-                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Starter</th>
-                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Pro</th>
-                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Lifetime Pass</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">1 Hour</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">6 Hours</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">24 Hours</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Monthly</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Yearly Pass</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E5E7EB] text-[#59616D]">
                 <tr>
-                  <td className="p-3.5 font-medium text-[#171A1F]">Price</td>
-                  <td className="p-3.5">₹499 / month</td>
+                  <td className="p-3.5 font-medium text-[#171A1F]">Price (INR)</td>
+                  <td className="p-3.5">₹199 one-time</td>
+                  <td className="p-3.5">₹499 one-time</td>
+                  <td className="p-3.5">₹999 one-time</td>
                   <td className="p-3.5">₹999 / month</td>
-                  <td className="p-3.5">₹4999 one-time</td>
+                  <td className="p-3.5">₹4,999 / year</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Billing Type</td>
-                  <td className="p-3.5">Recurring subscription</td>
-                  <td className="p-3.5">Recurring subscription</td>
-                  <td className="p-3.5">Single charge</td>
+                  <td className="p-3.5">One-time pack</td>
+                  <td className="p-3.5">One-time pack</td>
+                  <td className="p-3.5">One-time pack</td>
+                  <td className="p-3.5">Recurring monthly</td>
+                  <td className="p-3.5">Recurring annual</td>
                 </tr>
                 <tr>
-                  <td className="p-3.5 font-medium text-[#171A1F]">Billing Cycle</td>
+                  <td className="p-3.5 font-medium text-[#171A1F]">Validity / Cycle</td>
+                  <td className="p-3.5">30 days</td>
+                  <td className="p-3.5">90 days</td>
+                  <td className="p-3.5">180 days</td>
                   <td className="p-3.5">Every 30 days</td>
-                  <td className="p-3.5">Every 30 days</td>
-                  <td className="p-3.5">Perpetual service license</td>
+                  <td className="p-3.5">Every 365 days</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Cancellation</td>
-                  <td className="p-3.5">Cancel anytime; active until period end</td>
-                  <td className="p-3.5">Cancel anytime; active until period end</td>
                   <td className="p-3.5">N/A (No renewals)</td>
+                  <td className="p-3.5">N/A (No renewals)</td>
+                  <td className="p-3.5">N/A (No renewals)</td>
+                  <td className="p-3.5">Cancel anytime</td>
+                  <td className="p-3.5">Cancel anytime</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Refund Policy</td>
-                  <td className="p-3.5" colSpan={3}>
+                  <td className="p-3.5" colSpan={5}>
                     Subject to our{" "}
-                    <Link to="/refund-policy" className="text-blue-600 hover:underline font-semibold">
-                      Refund & Cancellation Policy
+                    <Link to="/refund-policy" className="text-blue-700 hover:underline font-semibold">
+                      Refund &amp; Cancellation Policy
                     </Link>{" "}
                     (available for unused entitlements within the refund window).
                   </td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Digital Delivery</td>
-                  <td className="p-3.5" colSpan={3}>
+                  <td className="p-3.5" colSpan={5}>
                     Instant electronic entitlement activation upon successful payment. See our{" "}
-                    <Link to="/shipping-policy" className="text-blue-600 hover:underline font-semibold">
+                    <Link to="/shipping-policy" className="text-blue-700 hover:underline font-semibold">
                       Digital Delivery Policy
                     </Link>
                     .
@@ -196,7 +193,7 @@ export function PricingPage() {
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Payment Processing</td>
-                  <td className="p-3.5" colSpan={3}>
+                  <td className="p-3.5" colSpan={5}>
                     Processed securely via {BUSINESS_CONFIG.paymentProviderName}. Instant electronic receipts and order confirmations issued upon successful checkout.
                   </td>
                 </tr>

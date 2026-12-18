@@ -1,35 +1,42 @@
-# CrackFlow — Native Desktop AI Copilot for Real-Time Interviews
+# CrackFlow — Native Windows Desktop AI Copilot for Real-Time Interviews
 
-> CrackFlow is a native desktop AI copilot that listens to your live interview conversations, transcribes audio in real time, understands the question intent, and displays concise, structured answers in a private, un-shareable overlay.
+> CrackFlow is a native Windows desktop AI copilot that listens to your live interview conversation, transcribes speech in real time, understands the question intent, and displays concise, structured answers in a private desktop overlay excluded from screen sharing.
 
-## Key Features
+## Canonical Pages
 
-- **CrackFlow Live**: Real-time AI interview assistance. Captures system audio, transcribes speech, and outputs structured bullet-point hints in seconds.
-- **CrackFlow Code**: Specialist coding assistance for DSA (Data Structures & Algorithms), debugging, time/space complexity analysis, and system design on platforms like LeetCode, HackerRank, CodeSignal, and CoderPad.
-- **CrackFlow Context**: Load your resume, past project descriptions, and the target Job Description (JD) so all generated answers are personalized to your actual experience.
-- **CrackFlow Control**: 100% keyboard-first interaction (`Ctrl+Enter` to trigger, `Ctrl+B` to toggle overlay visibility) ensuring zero mouse movements during live interviews.
-- **Private & Un-shareable Overlay**: Built as a native desktop application (not a browser extension). Its custom rendering layer is completely invisible to screen-sharing tools in Zoom, Google Meet, Microsoft Teams, and Webex.
-- **CrackFlow Mock**: Practice mode featuring structured AI-driven mock interviews with instant feedback.
+- [Home](https://crackflow.com/): Overview, how it works, live coding & behavioral modes, privacy architecture, comparison, and FAQ.
+- [Pricing & Plans](https://crackflow.com/pricing): Full INR pricing matrix, interview hour packs, subscriptions, and billing policies.
+- [About CrackFlow](https://crackflow.com/about): Product architecture, permitted & ethical use statement, and operator details.
+- [Contact Us](https://crackflow.com/contact): Direct support email (`support@crackflow.com`), phone, and registered address.
+- [Privacy Policy](https://crackflow.com/privacy-policy): Transient audio/speech processing, context storage, and user data rights.
+- [Terms & Conditions](https://crackflow.com/terms-and-conditions): Licensing, acceptable use, and billing terms.
+- [Refund & Cancellation Policy](https://crackflow.com/refund-policy): 7-day refund window and subscription cancellation rules.
+- [Digital Delivery Policy](https://crackflow.com/shipping-policy): Instant digital provisioning and Windows desktop installer delivery.
 
-## Supported Platforms
+## Key Capabilities
+
+- **CrackFlow Live**: Real-time system and microphone audio capture, streaming speech-to-text transcription, and structured bullet-point hints in seconds.
+- **CrackFlow Code**: Assistance for Data Structures & Algorithms (DSA), debugging, Big-O time/space complexity analysis, and system design across platforms like LeetCode, HackerRank, CodeSignal, and CoderPad.
+- **CrackFlow Context**: Ground AI answers using your uploaded resume (PDF/DOCX) and job description so behavioral and technical responses reflect your real experience.
+- **CrackFlow Control**: Keyboard-first workflow (`Ctrl+Enter` to trigger, `Ctrl+B` to show/hide overlay) so you stay focused without visible mouse movement.
+- **Private Desktop Overlay**: Built as a native Windows 10/11 desktop application (not a browser extension) designed to stay separate from meeting interfaces on Zoom, Google Meet, Microsoft Teams, and Webex.
+- **CrackFlow Mock**: Structured AI-driven mock interview practice with actionable feedback.
+
+## Supported Platforms & OS
 
 - **Video Conferencing**: Zoom, Google Meet, Microsoft Teams, Cisco Webex.
-- **Coding & Assessment Platforms**: HackerRank, LeetCode, CodeSignal, CoderPad.
-- **Operating Systems**: Windows (Current production release), macOS (In active beta/coming soon).
+- **Coding Platforms**: LeetCode, HackerRank, CodeSignal, CoderPad.
+- **Operating System**: Windows 10 and Windows 11 (64-bit). macOS support is in active development.
 
 ## Pricing Plans (INR)
 
-- **Starter Plan**: ₹499/month — 20 AI assists per session, Live copilot, basic keyboard shortcuts.
-- **Pro Plan (Most Popular)**: ₹999/month — Unlimited AI assists, Context loading (Resume/JD), Code mode, Mock interviews, Priority support.
-- **Lifetime Access**: ₹4,999 one-time — All Pro features forever with lifetime updates.
+- **1 Hour Pack**: ₹199 one-time (valid 30 days) — 1 hour live interview time, 234 AI screen solves, Windows desktop app.
+- **6 Hours Pack (Most Popular)**: ₹499 one-time (valid 90 days) — 360 minutes live interview time, 587 AI screen solves, coding & system design modes.
+- **24 Hours / Whole Day Pack (Best Value)**: ₹999 one-time (valid 180 days) — 24 hours live interview time, 1,175 AI screen solves, all interview modes.
+- **Monthly Subscription**: ₹999/month — Unlimited interview usage and AI screen solves (fair use applies), continuous updates, priority support.
+- **Yearly Pass**: ₹4,999/year — Unlimited interview usage for 1 year (fair use applies), all modes & updates, priority 24/7 support.
 
-## Frequently Asked Questions
+## Contact & Deep Context
 
-- **Is CrackFlow a browser extension?** No, CrackFlow is a native desktop application. This allows it to capture system audio directly and maintain a discrete floating overlay separate from your web browser.
-- **Does CrackFlow work with Zoom and Google Meet?** Yes. It works with all desktop video conference software including Zoom, Google Meet, Teams, and Webex.
-- **Will the interviewer see CrackFlow during screen share?** No. CrackFlow's overlay window is excluded from OS screen capture buffers.
-- **Contact Support**: Reach out at support@crackflow.in.
-
-## Documentation & Deep Context
-
-For full technical specifications and deep context, see [llms-full.txt](https://crackflow.in/llms-full.txt).
+- **Support Email**: support@crackflow.com
+- **Full Technical Specification**: [llms-full.txt](https://crackflow.com/llms-full.txt)

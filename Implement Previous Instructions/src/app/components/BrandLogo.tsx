@@ -4,7 +4,10 @@ interface BrandLogoProps {
   height?: number;
   className?: string;
   alt?: string;
+  priority?: boolean;
 }
+
+const LOGO_ASPECT_RATIO = 1809 / 520;
 
 /**
  * Full horizontal CrackFlow brand logo (Gold interview mark + Charcoal wordmark).
@@ -13,7 +16,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   height = 34,
   className = "",
   alt = "CrackFlow",
+  priority = false,
 }) => {
+  const width = Math.round(height * LOGO_ASPECT_RATIO);
+
   return (
     <img
       src="/assets/brand/crackflow-logo.webp"
@@ -25,6 +31,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         }
       }}
       alt={alt}
+      width={width}
+      height={height}
+      decoding={priority ? "sync" : "async"}
+      fetchPriority={priority ? "high" : "auto"}
       style={{ height, width: "auto" }}
       className={`object-contain select-none ${className}`}
     />
@@ -69,6 +79,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       alt={alt}
       width={size}
       height={size}
+      decoding="async"
       style={{ width: size, height: size }}
       className={`object-contain select-none shrink-0 ${className}`}
     />

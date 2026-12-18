@@ -1,10 +1,21 @@
-# Robots.txt for CrackFlow (https://crackflow.in)
+# Robots.txt for CrackFlow (https://crackflow.com)
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /private/
+Disallow: /downloads/
 
-# AI Crawlers & LLM Indexers
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & LLM Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
@@ -30,8 +41,8 @@ User-agent: Applebot-Extended
 Allow: /
 
 # Sitemap Location
-Sitemap: https://crackflow.in/sitemap.xml
+Sitemap: https://crackflow.com/sitemap.xml
 
-# LLM Documentation Location
-# See https://llmstxt.org/ for details
-LLM: https://crackflow.in/llms.txt
+# Optional LLM Context Discovery
+# See https://llmstxt.org/
+LLM: https://crackflow.com/llms.txt

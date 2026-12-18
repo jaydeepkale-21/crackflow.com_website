@@ -4,10 +4,17 @@ import { ExternalLink } from "lucide-react";
 import { BUSINESS_CONFIG } from "../../config/business";
 import { BrandLogo } from "./BrandLogo";
 
-export function Footer() {
+interface FooterProps {
+  darkMode?: boolean;
+}
+
+export function Footer({ darkMode = false }: FooterProps) {
   const currentYear = BUSINESS_CONFIG.copyrightYear || 2026;
 
-  const footerGroups = [
+  const footerGroups: Array<{
+    heading: string;
+    links: Array<{ label: string; href: string; isAnchor?: boolean; isExternal?: boolean }>;
+  }> = [
     {
       heading: "Product & Plans",
       links: [
@@ -35,9 +42,15 @@ export function Footer() {
     },
   ];
 
+  const textPrimary = darkMode ? "text-[#F4F4F5]" : "text-[#171A1F]";
+  const textSecondary = darkMode ? "text-[#A1AAB8]" : "text-[#59616D]";
+  const borderCol = darkMode ? "border-[#2E333C]" : "border-[#E5E7EB]";
+  const bgCol = darkMode ? "bg-[#14171D]" : "bg-white";
+  const linkColor = darkMode ? "text-[#F5C518] hover:underline" : "text-blue-700 hover:underline";
+
   return (
     <footer
-      className="py-14 md:py-16 px-5 md:px-10 border-t border-[#E5E7EB] bg-white text-[#171A1F]"
+      className={`py-14 md:py-16 px-5 md:px-10 border-t ${borderCol} ${bgCol} ${textPrimary} transition-colors duration-200`}
       style={{ fontFamily: "Manrope, sans-serif" }}
     >
       <div className="max-w-[1380px] mx-auto">
@@ -45,26 +58,29 @@ export function Footer() {
           {/* Brand Column */}
           <div className="sm:col-span-2 md:col-span-2 space-y-4">
             <Link to="/" className="inline-flex items-center text-inherit no-underline" aria-label="CrackFlow home">
-              <BrandLogo height={36} />
+              <BrandLogo
+                height={36}
+                className={darkMode ? "bg-white/95 px-2.5 py-1 rounded-xl" : ""}
+              />
             </Link>
 
-            <p className="text-xs md:text-sm text-[#59616D] max-w-sm leading-relaxed">
-              Native desktop AI copilot for real-time interview thought organization, speech-to-text assistance, and live coding guidance.
+            <p className={`text-xs md:text-sm ${textSecondary} max-w-sm leading-relaxed`}>
+              Native Windows desktop AI copilot for real-time interview thought organization, speech-to-text assistance, and live coding guidance.
             </p>
 
-            <div className="pt-1 text-xs text-[#59616D] space-y-1">
+            <div className={`pt-1 text-xs ${textSecondary} space-y-1`}>
               <div>
-                Operator: <span className="font-semibold text-[#171A1F] font-mono">{BUSINESS_CONFIG.legalBusinessName}</span>
+                Operator: <span className={`font-semibold ${textPrimary} font-mono`}>{BUSINESS_CONFIG.legalBusinessName}</span>
               </div>
               <div>
                 Support:{" "}
-                <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`} className="text-blue-600 hover:underline font-mono">
+                <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`} className={`${linkColor} font-mono`}>
                   {BUSINESS_CONFIG.supportEmail}
                 </a>
               </div>
               <div>
                 Official Website:{" "}
-                <a href={BUSINESS_CONFIG.websiteUrl} className="text-blue-600 hover:underline font-mono">
+                <a href={BUSINESS_CONFIG.websiteUrl} className={`${linkColor} font-mono`}>
                   {BUSINESS_CONFIG.websiteUrl}
                 </a>
               </div>
@@ -74,7 +90,7 @@ export function Footer() {
           {/* Nav Columns */}
           {footerGroups.map((group) => (
             <div key={group.heading} className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#171A1F]">
+              <p className={`text-xs font-bold uppercase tracking-wider ${textPrimary}`}>
                 {group.heading}
               </p>
               <ul className="space-y-2 text-xs md:text-sm list-none p-0 m-0">
@@ -85,7 +101,7 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#59616D] hover:text-[#171A1F] transition-colors inline-flex items-center gap-1 no-underline"
+                        className={`${textSecondary} hover:${textPrimary} transition-colors inline-flex items-center gap-1 no-underline`}
                       >
                         <span>{link.label}</span>
                         <ExternalLink size={11} className="opacity-70" />
@@ -93,14 +109,14 @@ export function Footer() {
                     ) : link.isAnchor ? (
                       <a
                         href={link.href}
-                        className="text-[#59616D] hover:text-[#171A1F] transition-colors no-underline"
+                        className={`${textSecondary} hover:${textPrimary} transition-colors no-underline`}
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         to={link.href}
-                        className="text-[#59616D] hover:text-[#171A1F] transition-colors no-underline font-medium"
+                        className={`${textSecondary} hover:${textPrimary} transition-colors no-underline font-medium`}
                       >
                         {link.label}
                       </Link>
@@ -113,16 +129,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-[#E5E7EB] text-xs text-[#59616D]">
+        <div className={`flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t ${borderCol} text-xs ${textSecondary}`}>
           <div>
             © {currentYear} CrackFlow. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-[11px]">
-            <span>Digital SaaS & Desktop Software</span>
+            <span>Digital SaaS &amp; Desktop Software</span>
             <span>•</span>
             <span>Payment Provider: {BUSINESS_CONFIG.paymentProviderName}</span>
             <span>•</span>
-            <Link to="/shipping-policy" className="hover:underline text-[#59616D]">
+            <Link to="/shipping-policy" className={`hover:underline ${textSecondary}`}>
               Digital Delivery Only
             </Link>
           </div>

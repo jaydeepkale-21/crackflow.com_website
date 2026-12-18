@@ -1,16 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CrackFlow — AI Copilot for Real-Time Interviews | Live Technical & Behavioral Interview Assistant</title>
-    
+
     <!-- Primary Meta Tags -->
-    <meta name="description" content="CrackFlow is the native desktop AI copilot for real-time technical & behavioral interviews. Get instant context-aware answers, live code solutions, and resume grounding securely on Zoom, Google Meet & Teams." />
-    <meta name="keywords" content="CrackFlow, AI interview assistant, live interview copilot, real-time interview help, coding interview AI, LeetCode AI assistant, HackerRank helper, Zoom interview copilot, Google Meet AI, private overlay assistant" />
-    <meta name="author" content="CrackFlow Team" />
+    <meta name="description" content="CrackFlow is a native Windows desktop AI interview assistant for real-time technical, coding, and behavioral interviews. Get live speech transcription, structured answers, and resume-grounded guidance in a private overlay." />
+    <meta name="author" content="CrackFlow" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#F5C518" />
     <link rel="canonical" href="https://crackflow.com/" />
 
     <!-- Favicons & App Icons -->
@@ -22,8 +21,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://crackflow.com/" />
     <meta property="og:title" content="CrackFlow — AI Copilot for Real-Time Interviews" />
-    <meta property="og:description" content="Listen. Understand. Assist. Get concise, context-aware interview answers in real time while focusing on the conversation." />
+    <meta property="og:description" content="Native Windows desktop AI interview copilot. Real-time speech recognition, live coding & system design help, and resume grounding in a private overlay." />
     <meta property="og:image" content="https://crackflow.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CrackFlow — AI Copilot for Real-Time Interviews" />
     <meta property="og:site_name" content="CrackFlow" />
     <meta property="og:locale" content="en_US" />
 
@@ -31,8 +33,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://crackflow.com/" />
     <meta name="twitter:title" content="CrackFlow — AI Copilot for Real-Time Interviews" />
-    <meta name="twitter:description" content="Listen. Understand. Assist. Real-time AI copilot with private overlay for technical and behavioral interviews." />
+    <meta name="twitter:description" content="Native Windows desktop AI copilot with private overlay for technical, coding, and behavioral interviews." />
     <meta name="twitter:image" content="https://crackflow.com/twitter-card.png" />
+    <meta name="twitter:image:alt" content="CrackFlow — AI Copilot for Real-Time Interviews" />
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/site.webmanifest" />
@@ -45,7 +48,7 @@
     <!-- Global Base Styles -->
     <style>
       html, body {
-        height: 100%;
+        min-height: 100%;
         margin: 0;
         padding: 0;
         font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -53,36 +56,104 @@
         color: #171A1F;
       }
       #root {
-        height: 100%;
+        min-height: 100%;
       }
     </style>
 
-    <!-- Schema.org JSON-LD Structured Data: SoftwareApplication -->
-    <script type="application/ld+json">
+    <!-- Schema.org JSON-LD: Organization -->
+    <script type="application/ld+json" data-seo-schema="organization">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://crackflow.com/#organization",
+      "name": "CrackFlow",
+      "url": "https://crackflow.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://crackflow.com/assets/brand/crackflow-app-icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "support@crackflow.com",
+      "telephone": "+91-9699614146",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Khadki",
+        "addressLocality": "Pune",
+        "addressRegion": "Maharashtra",
+        "postalCode": "413130",
+        "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@crackflow.com",
+        "telephone": "+91-9699614146",
+        "availableLanguage": ["English"]
+      }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD: WebSite -->
+    <script type="application/ld+json" data-seo-schema="website">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://crackflow.com/#website",
+      "name": "CrackFlow",
+      "url": "https://crackflow.com/",
+      "publisher": {
+        "@id": "https://crackflow.com/#organization"
+      }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD: SoftwareApplication -->
+    <script type="application/ld+json" data-seo-schema="software">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
+      "@id": "https://crackflow.com/#software",
       "name": "CrackFlow",
-      "operatingSystem": "Windows, macOS",
-      "applicationCategory": "EducationalApplication",
+      "url": "https://crackflow.com/",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "BusinessApplication",
+      "softwareVersion": "2.4.2",
+      "publisher": {
+        "@id": "https://crackflow.com/#organization"
+      },
       "offers": [
         {
           "@type": "Offer",
-          "name": "Starter Plan",
-          "price": "499",
+          "name": "1 Hour Pack",
+          "price": "199",
           "priceCurrency": "INR",
-          "priceSpecification": {
-            "@type": "UnitPriceSpecification",
-            "price": "499",
-            "priceCurrency": "INR",
-            "unitCode": "MON"
-          }
+          "url": "https://crackflow.com/pricing",
+          "availability": "https://schema.org/InStock"
         },
         {
           "@type": "Offer",
-          "name": "Pro Plan",
+          "name": "6 Hours Pack",
+          "price": "499",
+          "priceCurrency": "INR",
+          "url": "https://crackflow.com/pricing",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "24 Hours / Whole Day Pack",
           "price": "999",
           "priceCurrency": "INR",
+          "url": "https://crackflow.com/pricing",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Monthly Subscription",
+          "price": "999",
+          "priceCurrency": "INR",
+          "url": "https://crackflow.com/pricing",
+          "availability": "https://schema.org/InStock",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
             "price": "999",
@@ -92,39 +163,32 @@
         },
         {
           "@type": "Offer",
-          "name": "Lifetime Access",
+          "name": "Yearly Pass",
           "price": "4999",
-          "priceCurrency": "INR"
+          "priceCurrency": "INR",
+          "url": "https://crackflow.com/pricing",
+          "availability": "https://schema.org/InStock",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "4999",
+            "priceCurrency": "INR",
+            "unitCode": "ANN"
+          }
         }
       ],
-      "description": "Native desktop AI copilot for real-time technical and behavioral interview assistance with private overlay.",
+      "description": "Native Windows desktop AI copilot for real-time technical, coding, and behavioral interview assistance with a private overlay.",
       "featureList": [
-        "Real-Time Audio Capture & Transcription",
-        "CrackFlow Code Engine for DSA & System Design",
+        "Real-Time Audio Capture & Speech-to-Text Transcription",
+        "CrackFlow Code Engine for DSA, Debugging & System Design",
         "Resume and Job Description Context Grounding",
-        "Private Desktop Overlay invisible to Screen Share",
-        "Keyboard-First Shortcuts Control"
+        "Private Windows Desktop Overlay Excluded from Screen Share",
+        "Keyboard-First Shortcuts Control (Ctrl+Enter, Ctrl+B)"
       ]
     }
     </script>
 
-    <!-- Schema.org JSON-LD Structured Data: Organization -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "CrackFlow",
-      "url": "https://crackflow.com",
-      "logo": "https://crackflow.com/logo.png",
-      "sameAs": [
-        "https://twitter.com/crackflow",
-        "https://linkedin.com/company/crackflow"
-      ]
-    }
-    </script>
-
-    <!-- Schema.org JSON-LD Structured Data: FAQPage -->
-    <script type="application/ld+json">
+    <!-- Schema.org JSON-LD: FAQPage (Home only, managed dynamically on sub-routes) -->
+    <script type="application/ld+json" data-seo-schema="faq">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -134,7 +198,7 @@
           "name": "What is CrackFlow?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CrackFlow is a native desktop AI copilot that listens to your interview conversation in real time and provides concise, context-aware answers — without your interviewer ever knowing it's there."
+            "text": "CrackFlow is a native Windows desktop AI copilot that listens to your interview conversation in real time and provides concise, context-aware answers in a private overlay separate from your meeting window."
           }
         },
         {
@@ -142,7 +206,7 @@
           "name": "How does CrackFlow work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CrackFlow captures audio from your system, transcribes the conversation, understands the question using AI, and delivers a structured response in your private overlay — all in seconds."
+            "text": "When you start a session, CrackFlow captures system and microphone audio, transcribes the conversation in real time, identifies the question intent using AI, and delivers a structured response in your private overlay."
           }
         },
         {
@@ -150,7 +214,7 @@
           "name": "Does CrackFlow support coding interviews?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. CrackFlow Code mode handles DSA problems, debugging, time/space complexity analysis, and system design questions on platforms like LeetCode, HackerRank, and CodeSignal."
+            "text": "Yes. CrackFlow Code mode handles DSA problems, debugging, time and space complexity analysis, and system design questions alongside platforms like LeetCode, HackerRank, CodeSignal, and CoderPad."
           }
         },
         {
@@ -158,28 +222,56 @@
           "name": "Can CrackFlow understand my resume and job description?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. CrackFlow Context lets you load your resume, project descriptions, and the job description so responses are grounded in your personal experience."
+            "text": "Yes. CrackFlow Context lets you upload your resume and reference your target job description so generated responses are grounded in your personal experience."
           }
         },
         {
           "@type": "Question",
-          "name": "Does CrackFlow work with Zoom and Google Meet?",
+          "name": "Is CrackFlow available for Windows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CrackFlow works alongside any video meeting platform that runs on your desktop, including Zoom, Google Meet, Microsoft Teams, and Webex."
+            "text": "Yes. CrackFlow currently supports Windows 10 and Windows 11 (64-bit). macOS support is in active development."
           }
         },
         {
           "@type": "Question",
-          "name": "Is CrackFlow a browser extension?",
+          "name": "How much does CrackFlow cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. CrackFlow is a native desktop application, which allows it to capture system audio and maintain a private overlay separate from your browser or meeting app."
+            "text": "CrackFlow offers flexible INR hour packs starting at ₹199 for 1 hour (30-day validity), ₹499 for 6 hours (90-day validity), and ₹999 for 24 hours (180-day validity), plus Unlimited Monthly (₹999/month) and Yearly Pass (₹4,999/year) plans."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does CrackFlow protect user privacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CrackFlow only captures audio when you explicitly start a session, streams over encrypted TLS, does not permanently archive raw audio after transcription, and renders its native overlay outside meeting screen-share capture buffers."
           }
         }
       ]
     }
     </script>
+
+    <!-- Schema.org JSON-LD: VideoObject Showcase (Home only) -->
+    <script type="application/ld+json" data-seo-schema="video">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "CrackFlow — Real-Time Voice Capture & Interview Answer Demo",
+      "description": "Demonstration showing how CrackFlow captures live interviewer speech during an online interview and generates structured answers and code guidance in a private overlay.",
+      "thumbnailUrl": [
+        "https://crackflow.com/videos/live-voice-assist-poster.webp"
+      ],
+      "uploadDate": "2026-12-18T00:00:00+05:30",
+      "duration": "PT37S",
+      "contentUrl": "https://crackflow.com/videos/live-voice-assist.mp4",
+      "publisher": {
+        "@id": "https://crackflow.com/#organization"
+      }
+    }
+    </script>
+
     <!-- Razorpay Checkout SDK -->
     <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   </head>
@@ -189,5 +281,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
-  

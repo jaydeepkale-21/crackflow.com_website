@@ -20,8 +20,24 @@ export const TutorialsPage: React.FC<TutorialsPageProps> = ({ onOpenVideo }) => 
       id: "voice-assistant",
       icon: "mic",
       title: "Voice Assistant & Transcription",
-      description: "Learn how interview speech is converted into text in real time.",
-      duration: "2:40",
+      description: "See how live interview speech is captured, transcribed, and answered in real time.",
+      duration: "0:37",
+      available: true,
+    },
+    {
+      id: "screenshot-analysis",
+      icon: "camera",
+      title: "Screen Capture & Coding Assist",
+      description: "Capture coding questions, algorithms, and on-screen prompts during technical rounds.",
+      duration: "1:31",
+      available: true,
+    },
+    {
+      id: "floating-toolbar",
+      icon: "menu",
+      title: "Desktop Settings, Toolbar & Shortcuts",
+      description: "Configure company, role, resume context, hotkeys, and stealth controls before your call.",
+      duration: "2:32",
       available: true,
     },
     {
@@ -30,22 +46,6 @@ export const TutorialsPage: React.FC<TutorialsPageProps> = ({ onOpenVideo }) => 
       title: "AI Answers in Real Time",
       description: "See how contextual responses are generated during live meetings.",
       duration: "3:15",
-      available: true,
-    },
-    {
-      id: "screenshot-analysis",
-      icon: "camera",
-      title: "Screenshot Analysis",
-      description: "Capture and analyze coding questions, algorithms, and prompt diagrams.",
-      duration: "2:55",
-      available: true,
-    },
-    {
-      id: "floating-toolbar",
-      icon: "menu",
-      title: "Floating Toolbar & Shortcuts",
-      description: "Move faster with global keyboard hotkeys and discreet overlay controls.",
-      duration: "2:10",
       available: true,
     },
     {
@@ -81,25 +81,18 @@ export const TutorialsPage: React.FC<TutorialsPageProps> = ({ onOpenVideo }) => 
             className="video-thumbnail video-featured"
             onClick={() => onOpenVideo("complete-setup")}
           >
-            <div className="video-brand">
-              <img
-                src="/assets/brand/crackflow-logo.webp"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = "/crackflow-logo.webp";
-                }}
-                alt="CrackFlow"
-              />
-            </div>
-            <div className="video-laptop">
-              <span className="video-app-bar" />
-              <span className="video-app-card" />
-              <span className="video-app-card small" />
-            </div>
+            <img
+              src="/videos/website-to-desktop-poster.webp"
+              alt="CrackFlow Complete Setup Guide preview"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             <span className="play-button">
               <DashboardIcon name="play" size={30} />
             </span>
             <span className="placeholder-label">FULL SETUP GUIDE</span>
-            <span className="duration">4:12</span>
+            <span className="duration">1:48</span>
             <span className="sr-only">Play Complete Setup Guide</span>
           </button>
           <div className="video-caption">

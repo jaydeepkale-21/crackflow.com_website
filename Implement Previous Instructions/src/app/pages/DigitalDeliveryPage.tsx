@@ -104,10 +104,10 @@ export function DigitalDeliveryPage() {
           </h2>
           <ul className="list-disc pl-5 space-y-2 text-[#59616D]">
             <li>
-              <strong>Monthly Plans (Starter & Pro):</strong> Entitlement is delivered continuously for the duration of the active billing period (30 days). Access renews automatically upon successful renewal payment unless canceled by the user prior to the billing cycle end date.
+              <strong>Interview Hour Packs (1 Hour, 6 Hours, 24 Hours):</strong> Cumulative interview minutes and screen-solve quotas are provisioned immediately upon payment confirmation and remain valid for 30, 90, or 180 calendar days with no recurring billing.
             </li>
             <li>
-              <strong>Lifetime Pass:</strong> Entitlement is delivered continuously for the operational lifetime of the CrackFlow service offering without recurring renewal requirements.
+              <strong>Recurring Subscriptions (Monthly &amp; Yearly Pass):</strong> Entitlement is delivered continuously for the duration of the active billing cycle (30 or 365 days) and renews automatically unless canceled prior to the renewal date.
             </li>
             <li>
               <strong>Service Suspension or Expiration:</strong> If a recurring subscription payment fails or the user cancels their plan, access continues until the end of the paid billing period, after which desktop AI assistance features revert to inactive status.

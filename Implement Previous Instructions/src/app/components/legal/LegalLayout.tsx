@@ -14,6 +14,7 @@ import {
 import { BUSINESS_CONFIG } from "../../../config/business";
 import { Footer } from "../Footer";
 import { BrandLogo } from "../BrandLogo";
+import { useDocumentMeta } from "../../seo/useDocumentMeta";
 
 interface LegalLayoutProps {
   title: string;
@@ -23,7 +24,12 @@ interface LegalLayoutProps {
   children: React.ReactNode;
 }
 
-const LEGAL_NAV = [
+const LEGAL_NAV: Array<{
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+  isExternal?: boolean;
+}> = [
   { label: "About Us", href: "/about", icon: HelpCircle },
   { label: "Pricing Details", href: "/pricing", icon: CheckCircle },
   { label: "Terms & Conditions", href: "/terms-and-conditions", icon: FileText },
@@ -36,11 +42,12 @@ const LEGAL_NAV = [
 export function LegalLayout({
   title,
   subtitle,
-  lastUpdated = "October 2026",
+  lastUpdated = "December 2026",
   badge = "Official Policy",
   children,
 }: LegalLayoutProps) {
   const location = useLocation();
+  useDocumentMeta(location.pathname);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
@@ -48,6 +55,13 @@ export function LegalLayout({
 
   return (
     <div className="min-h-screen bg-[#FAFAF8] text-[#171A1F] flex flex-col font-['Manrope',sans-serif]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#F5C518] focus:text-[#171A1F] focus:font-bold"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Banner Navigation */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E5E7EB] transition-all">
         <div className="max-w-[1380px] mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
@@ -58,11 +72,11 @@ export function LegalLayout({
               title="Return to CrackFlow Home"
               aria-label="CrackFlow home"
             >
-              <BrandLogo height={32} className="group-hover:scale-[1.02] transition-transform" />
+              <BrandLogo height={32} priority className="group-hover:scale-[1.02] transition-transform" />
             </Link>
 
             <span className="hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-[#F4F4F0] text-[#59616D]">
-              Legal & Business Center
+              Legal &amp; Business Center
             </span>
           </div>
 
@@ -76,7 +90,7 @@ export function LegalLayout({
             </Link>
             <Link
               to="/pricing"
-              className="inline-flex items-center gap-1 text-xs md:text-sm font-bold text-[#20252B] bg-[#F5C518] hover:bg-[#eab308] px-4 py-1.5 rounded-full shadow-sm transition-all no-underline"
+              className="inline-flex items-center gap-1 text-xs md:text-sm font-bold text-[#20252B] bg-[#F5C518] hover:bg-[#FFD84A] px-4 py-1.5 rounded-full shadow-sm transition-all no-underline"
             >
               <span>View Plans</span>
             </Link>
@@ -110,7 +124,7 @@ export function LegalLayout({
       <div className="flex-1 max-w-[1200px] w-full mx-auto px-4 md:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Document Body */}
-          <main className="lg:col-span-8 bg-white border border-[#E5E7EB] rounded-2xl p-6 md:p-10 shadow-sm leading-relaxed">
+          <main id="main-content" className="lg:col-span-8 bg-white border border-[#E5E7EB] rounded-2xl p-6 md:p-10 shadow-sm leading-relaxed">
             {children}
           </main>
 
@@ -118,10 +132,10 @@ export function LegalLayout({
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
             {/* Quick Directory Card */}
             <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[#59616D] mb-4">
-                Legal & Verification Links
-              </h3>
-              <nav className="space-y-1">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-[#59616D] mb-4">
+                Legal &amp; Verification Links
+              </h2>
+              <nav className="space-y-1" aria-label="Legal and verification pages">
                 {LEGAL_NAV.map((item) => {
                   const Icon = item.icon;
                   const isActive = location.pathname === item.href;
@@ -144,6 +158,7 @@ export function LegalLayout({
                     <Link
                       key={item.href}
                       to={item.href}
+                      aria-current={isActive ? "page" : undefined}
                       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors no-underline ${
                         isActive
                           ? "bg-[#F5C518]/15 text-[#171A1F] font-bold border border-[#F5C518]/40"
@@ -163,9 +178,9 @@ export function LegalLayout({
 
             {/* Business Contact Box */}
             <div className="bg-[#FFFFFF] border border-[#E5E7EB] rounded-2xl p-5 shadow-sm space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#59616D]">
-                Customer & Compliance Contact
-              </h4>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#59616D]">
+                Customer &amp; Compliance Contact
+              </h2>
               <p className="text-xs text-[#59616D] leading-relaxed">
                 For questions regarding legal terms, invoices, refund requests, or compliance inquiries:
               </p>
@@ -173,7 +188,7 @@ export function LegalLayout({
                 <div className="font-semibold text-[#171A1F]">Email Support:</div>
                 <a
                   href={`mailto:${BUSINESS_CONFIG.supportEmail}`}
-                  className="text-blue-600 hover:underline font-mono text-[11px]"
+                  className="text-blue-700 hover:underline font-mono text-[11px]"
                 >
                   {BUSINESS_CONFIG.supportEmail}
                 </a>
@@ -191,4 +206,3 @@ export function LegalLayout({
     </div>
   );
 }
-

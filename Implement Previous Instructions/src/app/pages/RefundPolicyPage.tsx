@@ -39,8 +39,8 @@ export function RefundPolicyPage() {
             1. Subscription Cancellation
           </h2>
           <p className="text-[#59616D]">
-            You may cancel your recurring monthly subscription (Starter or Pro) at any time through your web account dashboard or by submitting a written request to{" "}
-            <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`} className="text-blue-600 underline font-mono">
+            You may cancel your recurring subscription (Monthly or Yearly Pass) at any time through your web account dashboard or by submitting a written request to{" "}
+            <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`} className="text-blue-700 underline font-mono">
               {BUSINESS_CONFIG.supportEmail}
             </a>
             .
@@ -124,13 +124,13 @@ export function RefundPolicyPage() {
           </div>
         </section>
 
-        {/* Section 3: Lifetime Plan Policy */}
+        {/* Section 3: Hour Packs & Annual Pass Policy */}
         <section className="space-y-3">
           <h2 className="text-base md:text-lg font-bold text-[#171A1F] border-b pb-1.5 border-[#E5E7EB]">
-            3. Lifetime Pass Refund Terms
+            3. Interview Hour Packs &amp; Yearly Pass Refund Terms
           </h2>
           <p className="text-[#59616D]">
-            The CrackFlow Lifetime Pass is a discounted one-time payment for permanent hosted access. Refund requests for Lifetime purchases follow the same {BUSINESS_CONFIG.refundWindow} window rule and require that the account has not actively consumed cloud AI or speech recognition capacity. Once significant session volume has been processed, the Lifetime fee becomes non-refundable.
+            Refund requests for one-time Interview Hour Packs (1 Hour, 6 Hours, 24 Hours) and the Yearly Pass follow the same {BUSINESS_CONFIG.refundWindow} window rule and require that the account has not actively consumed live interview minutes, screen solves, or speech recognition capacity. Once session usage has occurred, the purchase becomes non-refundable.
           </p>
         </section>
 

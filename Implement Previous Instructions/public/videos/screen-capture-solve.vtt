@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:22.000
+Use the CrackFlow screenshot capture workflow during live coding rounds on LeetCode, HackerRank, or CodeSignal.
+
+00:00:22.000 --> 00:00:55.000
+CrackFlow analyzes the visible problem statement, constraints, and examples on your screen and produces a clean solution.
+
+00:00:55.000 --> 00:01:31.000
+Review complexity analysis, copy or type structured code, and dismiss the overlay with Ctrl+B whenever needed.

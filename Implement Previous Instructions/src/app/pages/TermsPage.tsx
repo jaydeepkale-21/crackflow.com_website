@@ -104,27 +104,27 @@ export function TermsPage() {
         {/* Section 7: Subscription Plans */}
         <section className="space-y-3">
           <h2 className="text-base md:text-lg font-bold text-[#171A1F] border-b pb-1.5 border-[#E5E7EB]">
-            7. Subscription Plans
+            7. Subscription &amp; Pack Plans
           </h2>
           <p className="text-[#59616D]">
-            We offer tiered recurring subscription plans (such as Starter at ₹499/month and Pro at ₹999/month). Feature allowances, concurrent request caps, and cloud priority tiers for each plan are detailed on our{" "}
-            <Link to="/pricing" className="text-blue-600 underline font-semibold">
+            We offer cumulative one-time Interview Hour Packs (1 Hour at ₹199, 6 Hours at ₹499, and 24 Hours at ₹999) as well as recurring Unlimited plans (Monthly at ₹999/month and Yearly Pass at ₹4,999/year). Feature allowances, screen-solve quotas, validity windows, and cloud fair-use limits for each plan are detailed on our{" "}
+            <Link to="/pricing" className="text-blue-700 underline font-semibold">
               Pricing Page
             </Link>
             .
           </p>
         </section>
 
-        {/* Section 8: Lifetime Plan */}
+        {/* Section 8: Annual Pass & Pack Validity Terms */}
         <section className="space-y-3">
           <h2 className="text-base md:text-lg font-bold text-[#171A1F] border-b pb-1.5 border-[#E5E7EB]">
-            8. Lifetime Plan Terms
+            8. Pack Validity &amp; Yearly Pass Terms
           </h2>
           <p className="text-[#59616D]">
-            The CrackFlow Lifetime Pass (₹4999) is a one-time payment providing hosted access to Pro features for the commercial operational lifespan of the CrackFlow service offering without recurring monthly fees.
+            One-time Interview Hour Packs grant cumulative live interview usage valid for 30, 90, or 180 calendar days from purchase without automatic renewals. The CrackFlow Yearly Pass (₹4,999/year) provides hosted access for a 365-day annual cycle.
           </p>
           <p className="text-[#59616D]">
-            "Lifetime" refers to the lifetime of the service offering, not the biological lifetime of the customer or an indefinite corporate warranty. If CrackFlow materially modifies the architecture or discontinues the service, reasonable advance notice will be provided. Lifetime accounts remain subject to fair use limits to prevent malicious automated utilization.
+            Unlimited subscriptions remain subject to reasonable fair-use limits to prevent automated abuse or account sharing. If CrackFlow materially modifies the service architecture or discontinues the service, reasonable advance notice will be provided.
           </p>
         </section>
 
