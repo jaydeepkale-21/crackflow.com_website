@@ -1,6 +1,6 @@
 import { FirestoreUserProfile, Env, InterviewSessionDoc, DailyApiUsageDoc } from "../types";
 
-let cachedSaToken: { token: string; expiresAt: number } | null = null;
+const cachedSaTokens = new Map<string, { token: string; expiresAt: number }>();
 
 /**
  * Parses raw Firestore REST API field values into plain JavaScript values.
@@ -59,7 +59,7 @@ async function importPrivateKey(pem: string): Promise<CryptoKey> {
 
   return crypto.subtle.importKey(
     "pkcs8",
-    bytes.buffer,
+    bytes,
     {
       name: "RSASSA-PKCS1-v1_5",
       hash: "SHA-256",
@@ -138,13 +138,17 @@ export function parseServiceAccount(serviceAccountJson: string): any {
 }
 
 /**
- * Generates an OAuth 2.0 Access Token using a Google Service Account key.
- * Caches token for 50 minutes (validity is 60 minutes).
+ * Generates an OAuth 2.0 Access Token using a Google Service Account key for a specific scope.
+ * Caches token per scope for 50 minutes (validity is 60 minutes).
  */
-async function getServiceAccountAccessToken(serviceAccountJson: string): Promise<string> {
+export async function getServiceAccountAccessToken(
+  serviceAccountJson: string,
+  scope = "https://www.googleapis.com/auth/datastore"
+): Promise<string> {
   const now = Date.now();
-  if (cachedSaToken && cachedSaToken.expiresAt > now) {
-    return cachedSaToken.token;
+  const cached = cachedSaTokens.get(scope);
+  if (cached && cached.expiresAt > now) {
+    return cached.token;
   }
 
   const sa = parseServiceAccount(serviceAccountJson);
@@ -157,7 +161,7 @@ async function getServiceAccountAccessToken(serviceAccountJson: string): Promise
     aud: "https://oauth2.googleapis.com/token",
     iat: nowInSec,
     exp: nowInSec + 3600,
-    scope: "https://www.googleapis.com/auth/datastore",
+    scope,
   };
 
   const encodedHeader = base64UrlEncode(JSON.stringify(header));
@@ -190,12 +194,13 @@ async function getServiceAccountAccessToken(serviceAccountJson: string): Promise
   const tokenData = (await tokenRes.json()) as { access_token: string; expires_in?: number };
   const expiresIn = tokenData.expires_in || 3600;
 
-  cachedSaToken = {
+  const entry = {
     token: tokenData.access_token,
-    expiresAt: now + (expiresIn - 300) * 1000, // Refresh 5 mins early
+    expiresAt: now + (expiresIn - 300) * 1000,
   };
+  cachedSaTokens.set(scope, entry);
 
-  return cachedSaToken.token;
+  return entry.token;
 }
 
 /**
@@ -1205,6 +1210,232 @@ export async function deleteExchangeSessionFromFirestore(
     headers: { Authorization: authHeader },
   });
 }
+
+// ─── Generic Admin & Analytics Firestore REST Helpers ────────────────────────
+
+export function toFirestoreFields(data: Record<string, any>): Record<string, any> {
+  const fields: Record<string, any> = {};
+  for (const [k, v] of Object.entries(data)) {
+    if (v !== undefined) {
+      fields[k] = toFirestoreValue(v);
+    }
+  }
+  return fields;
+}
+
+export async function getFirestoreDoc<T = Record<string, any>>(
+  collection: string,
+  docId: string,
+  env: Env
+): Promise<T | null> {
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${encodeURIComponent(
+    collection
+  )}/${encodeURIComponent(docId)}`;
+
+  const res = await fetchWithRetry(url, {
+    method: "GET",
+    headers: { Authorization: authHeader },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Firestore GET ${collection}/${docId} failed (${res.status}): ${txt}`);
+  }
+  const raw = (await res.json()) as any;
+  const parsed = parseFirestoreDocument(raw);
+  if (!parsed) return null;
+  return { _docId: raw.name?.split("/").pop() || docId, ...parsed } as T;
+}
+
+export async function createFirestoreDoc(
+  collection: string,
+  docId: string,
+  data: Record<string, any>,
+  env: Env
+): Promise<boolean> {
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${encodeURIComponent(
+    collection
+  )}?documentId=${encodeURIComponent(docId)}`;
+
+  const res = await fetchWithRetry(url, {
+    method: "POST",
+    headers: {
+      Authorization: authHeader,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ fields: toFirestoreFields(data) }),
+  });
+  if (res.status === 409) return false;
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Firestore CREATE ${collection}/${docId} failed (${res.status}): ${txt}`);
+  }
+  return true;
+}
+
+export async function patchFirestoreDoc(
+  collection: string,
+  docId: string,
+  data: Record<string, any>,
+  env: Env
+): Promise<void> {
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const entries = Object.entries(data).filter(([, v]) => v !== undefined);
+  if (entries.length === 0) return;
+
+  const updateMask = entries.map(([k]) => `updateMask.fieldPaths=${encodeURIComponent(k)}`).join("&");
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${encodeURIComponent(
+    collection
+  )}/${encodeURIComponent(docId)}?${updateMask}`;
+
+  const fields: Record<string, any> = {};
+  for (const [k, v] of entries) {
+    fields[k] = toFirestoreValue(v);
+  }
+
+  const res = await fetchWithRetry(url, {
+    method: "PATCH",
+    headers: {
+      Authorization: authHeader,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ fields }),
+  });
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Firestore PATCH ${collection}/${docId} failed (${res.status}): ${txt}`);
+  }
+}
+
+export async function listCollectionDocs<T = Record<string, any>>(
+  collection: string,
+  env: Env,
+  pageSize = 100,
+  pageToken?: string
+): Promise<{ docs: T[]; nextPageToken?: string }> {
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const params = new URLSearchParams({ pageSize: String(Math.min(Math.max(1, pageSize), 300)) });
+  if (pageToken) params.set("pageToken", pageToken);
+
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${encodeURIComponent(
+    collection
+  )}?${params.toString()}`;
+
+  const res = await fetchWithRetry(url, {
+    method: "GET",
+    headers: { Authorization: authHeader },
+  });
+  if (res.status === 404) return { docs: [] };
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Firestore LIST ${collection} failed (${res.status}): ${txt}`);
+  }
+  const payload = (await res.json()) as { documents?: any[]; nextPageToken?: string };
+  const docs = (payload.documents || [])
+    .map((raw) => {
+      const parsed = parseFirestoreDocument(raw);
+      if (!parsed) return null;
+      return { _docId: raw.name?.split("/").pop() || "", ...parsed } as T;
+    })
+    .filter(Boolean) as T[];
+
+  return { docs, nextPageToken: payload.nextPageToken };
+}
+
+export async function runStructuredQuery<T = Record<string, any>>(
+  structuredQuery: Record<string, any>,
+  env: Env
+): Promise<T[]> {
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery`;
+
+  const res = await fetchWithRetry(url, {
+    method: "POST",
+    headers: {
+      Authorization: authHeader,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ structuredQuery }),
+  });
+
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    throw new Error(`Firestore runQuery failed (${res.status}): ${txt}`);
+  }
+
+  const rows = (await res.json()) as any[];
+  if (!Array.isArray(rows)) return [];
+  const results: T[] = [];
+  for (const row of rows) {
+    if (row?.document) {
+      const parsed = parseFirestoreDocument(row.document);
+      if (parsed) {
+        results.push({ _docId: row.document.name?.split("/").pop() || "", ...parsed } as T);
+      }
+    }
+  }
+  return results;
+}
+
+export async function commitFieldIncrements(
+  collection: string,
+  docId: string,
+  increments: Record<string, number>,
+  setFields: Record<string, any>,
+  env: Env
+): Promise<void> {
+  if (!env.FIREBASE_SERVICE_ACCOUNT_JSON) return;
+  const projectId = env.FIREBASE_PROJECT_ID || "crackflow";
+  const authHeader = await getAdminAuthHeader(env);
+  const docPath = `projects/${projectId}/databases/(default)/documents/${collection}/${docId}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:commit`;
+
+  const fieldTransforms = Object.entries(increments)
+    .filter(([, val]) => typeof val === "number" && !Number.isNaN(val) && val !== 0)
+    .map(([fieldPath, val]) => ({
+      fieldPath,
+      increment: Number.isInteger(val) ? { integerValue: String(val) } : { doubleValue: val },
+    }));
+
+  const writes: any[] = [];
+  if (fieldTransforms.length > 0) {
+    writes.push({ transform: { document: docPath, fieldTransforms } });
+  }
+  const setEntries = Object.entries(setFields).filter(([, v]) => v !== undefined);
+  if (setEntries.length > 0) {
+    writes.push({
+      update: {
+        name: docPath,
+        fields: toFirestoreFields(Object.fromEntries(setEntries)),
+      },
+      updateMask: {
+        fieldPaths: setEntries.map(([k]) => k),
+      },
+    });
+  }
+  if (writes.length === 0) return;
+
+  const res = await fetchWithRetry(url, {
+    method: "POST",
+    headers: {
+      Authorization: authHeader,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ writes }),
+  });
+  if (!res.ok) {
+    const txt = await res.text().catch(() => "");
+    console.warn(`[Firestore] commitFieldIncrements failed (${res.status}): ${txt}`);
+  }
+}
+
 
 
 

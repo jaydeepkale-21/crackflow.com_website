@@ -2,6 +2,7 @@ import { Env } from "./types";
 import {
   requireAuthenticatedUser,
   requireActiveEntitlement,
+  requireAdmin,
   HttpError,
 } from "./middleware/auth";
 import { checkRateLimit } from "./middleware/rateLimit";
@@ -13,6 +14,27 @@ import { handleInterviewStart } from "./handlers/interview";
 import { handleSessionEnd, handleSessionHeartbeat } from "./handlers/sessionEnd";
 import { handleSttToken } from "./handlers/stt";
 import { handleAiComplete } from "./handlers/ai";
+import { handleIngestAnalyticsEvents } from "./handlers/analytics";
+import {
+  handleAdminOverview,
+  handleAdminListUsers,
+  handleAdminGetUser,
+  handleAdminPatchUser,
+  handleAdminSubscriptions,
+  handleAdminOrders,
+  handleAdminGetOrder,
+  handleAdminRevenue,
+  handleAdminSessions,
+  handleAdminGetSession,
+  handleAdminForceEndSession,
+  handleAdminAiSttAnalytics,
+  handleAdminWebsiteAnalytics,
+  handleAdminDesktopAnalytics,
+  handleAdminErrors,
+  handleAdminAuditLogs,
+  handleAdminGetSettings,
+  handleAdminPatchSettings,
+} from "./handlers/admin";
 import {
   handleCreateCheckout,
   handleBillingPortal,
@@ -51,7 +73,7 @@ function setCorsHeaders(headers: Headers, request: Request, env: Env): void {
     headers.set("Access-Control-Allow-Origin", "*");
   }
 
-  headers.set("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  headers.set("Access-Control-Allow-Methods", "GET, POST, PATCH, OPTIONS");
   headers.set("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept");
   headers.set("Access-Control-Expose-Headers", "X-Entitlement-Cache, X-Screen-Solves-Remaining, X-Is-Unlimited");
   headers.set("Access-Control-Max-Age", "86400");
@@ -218,7 +240,7 @@ export default {
           "Please upgrade your CrackFlow plan to start an interview.",
           true
         );
-        const res = await handleSttToken(entitled, env, request);
+        const res = await handleSttToken(entitled, env, request, ctx);
         trackApiUsage(user.uid, "/v1/stt/token", false, false, env, ctx);
         const headers = new Headers(res.headers);
 
@@ -236,11 +258,74 @@ export default {
           setCorsHeaders(headers, request, env);
           return new Response(limit.response.body, { status: limit.response.status, headers });
         }
-        const res = await handleAiComplete(request, user, env);
+        const res = await handleAiComplete(request, user, env, ctx);
         trackApiUsage(user.uid, "/v1/ai/complete", false, false, env, ctx);
         const headers = new Headers(res.headers);
         setCorsHeaders(headers, request, env);
         return new Response(res.body, { status: res.status, headers });
+      }
+
+      // 7b. GA4 Measurement Protocol & Desktop Analytics Ingestion
+      if (path === "/v1/analytics/events" && method === "POST") {
+        const res = await handleIngestAnalyticsEvents(request, env, ctx);
+        const headers = new Headers(res.headers);
+        setCorsHeaders(headers, request, env);
+        return new Response(res.body, { status: res.status, headers });
+      }
+
+      // 7c. Protected Admin Dashboard Routes (/v1/admin/*)
+      if (path.startsWith("/v1/admin/")) {
+        const admin = await requireAdmin(request, env);
+        let res: Response | null = null;
+
+        if (path === "/v1/admin/overview" && method === "GET") {
+          res = await handleAdminOverview(request, env);
+        } else if (path === "/v1/admin/users" && method === "GET") {
+          res = await handleAdminListUsers(request, env);
+        } else if (path.startsWith("/v1/admin/users/") && method === "GET") {
+          const targetUid = decodeURIComponent(path.slice("/v1/admin/users/".length));
+          res = await handleAdminGetUser(targetUid, env);
+        } else if (path.startsWith("/v1/admin/users/") && method === "PATCH") {
+          const targetUid = decodeURIComponent(path.slice("/v1/admin/users/".length));
+          res = await handleAdminPatchUser(request, targetUid, admin, env);
+        } else if (path === "/v1/admin/subscriptions" && method === "GET") {
+          res = await handleAdminSubscriptions(request, env);
+        } else if (path === "/v1/admin/orders" && method === "GET") {
+          res = await handleAdminOrders(request, env);
+        } else if (path.startsWith("/v1/admin/orders/") && method === "GET") {
+          const orderId = decodeURIComponent(path.slice("/v1/admin/orders/".length));
+          res = await handleAdminGetOrder(orderId, env);
+        } else if (path === "/v1/admin/revenue" && method === "GET") {
+          res = await handleAdminRevenue(request, env);
+        } else if (path === "/v1/admin/sessions" && method === "GET") {
+          res = await handleAdminSessions(request, env);
+        } else if (path.match(/^\/v1\/admin\/sessions\/[^/]+\/end$/) && method === "POST") {
+          const sessionId = decodeURIComponent(path.slice("/v1/admin/sessions/".length, -"/end".length));
+          res = await handleAdminForceEndSession(request, sessionId, admin, env);
+        } else if (path.startsWith("/v1/admin/sessions/") && method === "GET") {
+          const sessionId = decodeURIComponent(path.slice("/v1/admin/sessions/".length));
+          res = await handleAdminGetSession(sessionId, env);
+        } else if (path === "/v1/admin/analytics/ai-stt" && method === "GET") {
+          res = await handleAdminAiSttAnalytics(request, env);
+        } else if (path === "/v1/admin/analytics/website" && method === "GET") {
+          res = await handleAdminWebsiteAnalytics(request, env);
+        } else if (path === "/v1/admin/analytics/desktop" && method === "GET") {
+          res = await handleAdminDesktopAnalytics(request, env);
+        } else if (path === "/v1/admin/errors" && method === "GET") {
+          res = await handleAdminErrors(request, env);
+        } else if (path === "/v1/admin/audit-logs" && method === "GET") {
+          res = await handleAdminAuditLogs(request, env);
+        } else if (path === "/v1/admin/settings" && method === "GET") {
+          res = await handleAdminGetSettings(env);
+        } else if (path === "/v1/admin/settings" && method === "PATCH") {
+          res = await handleAdminPatchSettings(request, admin, env);
+        }
+
+        if (res) {
+          const headers = new Headers(res.headers);
+          setCorsHeaders(headers, request, env);
+          return new Response(res.body, { status: res.status, headers });
+        }
       }
 
 

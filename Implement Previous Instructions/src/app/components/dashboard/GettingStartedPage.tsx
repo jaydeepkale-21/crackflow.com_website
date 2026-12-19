@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { DashboardIcon, DashboardIconName } from "./DashboardIcons";
 import { getInstallerDownload, DownloadResponse } from "../../../services/api";
+import { trackEvent } from "../../../services/analytics";
 
 interface GettingStartedPageProps {
   onOpenVideo: (videoKey?: string) => void;
@@ -32,6 +33,7 @@ export const GettingStartedPage: React.FC<GettingStartedPageProps> = ({
   }, []);
 
   const handleDownload = async () => {
+    trackEvent("download_click", { version: downloadData?.version || "unknown" });
     setDownloadLoading(true);
     setDownloadError(null);
     setDownloadSuccess(null);

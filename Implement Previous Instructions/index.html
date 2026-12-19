@@ -5,6 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CrackFlow — AI Copilot for Real-Time Interviews | Live Technical & Behavioral Interview Assistant</title>
 
+    <!-- Google Analytics 4 (G-ENH2EC4X2F) & Google Tag Manager (GTM-KKLGZMCV) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENH2EC4X2F"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-ENH2EC4X2F', { send_page_view: false });
+    </script>
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-KKLGZMCV');
+    </script>
+
     <!-- Primary Meta Tags -->
     <meta name="description" content="CrackFlow is a native Windows desktop AI interview assistant for real-time technical, coding, and behavioral interviews. Get live speech transcription, structured answers, and resume-grounded guidance in a private overlay." />
     <meta name="author" content="CrackFlow" />
@@ -257,18 +274,87 @@
     <script type="application/ld+json" data-seo-schema="video">
     {
       "@context": "https://schema.org",
-      "@type": "VideoObject",
-      "name": "CrackFlow — Real-Time Voice Capture & Interview Answer Demo",
-      "description": "Demonstration showing how CrackFlow captures live interviewer speech during an online interview and generates structured answers and code guidance in a private overlay.",
-      "thumbnailUrl": [
-        "https://crackflow.com/videos/live-voice-assist-poster.webp"
-      ],
-      "uploadDate": "2026-12-18T00:00:00+05:30",
-      "duration": "PT37S",
-      "contentUrl": "https://crackflow.com/videos/live-voice-assist.mp4",
-      "publisher": {
-        "@id": "https://crackflow.com/#organization"
-      }
+      "@graph": [
+        {
+          "@type": "VideoObject",
+          "name": "CrackFlow — Real-Time Voice Capture & Interview Answer Demo",
+          "description": "Demonstration showing how CrackFlow captures live interviewer speech during an online interview and generates structured answers and code guidance in a private overlay.",
+          "thumbnailUrl": [
+            "https://crackflow.com/videos/live-voice-assist-poster.webp"
+          ],
+          "uploadDate": "2026-12-18T00:00:00+05:30",
+          "duration": "PT37S",
+          "contentUrl": "https://crackflow.com/videos/live-voice-assist.mp4",
+          "publisher": {
+            "@id": "https://crackflow.com/#organization"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "name": "CrackFlow Code — Screen Capture & Coding Interview Assistant",
+          "description": "Walkthrough of CrackFlow capturing visible LeetCode coding prompts and generating optimal algorithms with time and space complexity breakdowns.",
+          "thumbnailUrl": [
+            "https://crackflow.com/videos/screen-capture-solve-poster.webp"
+          ],
+          "uploadDate": "2026-12-18T00:00:00+05:30",
+          "duration": "PT1M31S",
+          "contentUrl": "https://crackflow.com/videos/screen-capture-solve.mp4",
+          "publisher": {
+            "@id": "https://crackflow.com/#organization"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "name": "CrackFlow Control — Desktop Settings, Floating Toolbar & Shortcuts",
+          "description": "Complete tour of CrackFlow floating toolbar shortcuts and Interview Setup settings for role, resume context, programming language, and stealth mode.",
+          "thumbnailUrl": [
+            "https://crackflow.com/videos/desktop-settings-controls-poster.webp"
+          ],
+          "uploadDate": "2026-12-18T00:00:00+05:30",
+          "duration": "PT2M32S",
+          "contentUrl": "https://crackflow.com/videos/desktop-settings-controls.mp4",
+          "hasPart": [
+            {
+              "@type": "Clip",
+              "name": "Floating Toolbar & Global Shortcuts",
+              "startOffset": 0,
+              "endOffset": 50,
+              "url": "https://crackflow.com/#demos"
+            },
+            {
+              "@type": "Clip",
+              "name": "Interview Setup Settings (Role, Resume, Language)",
+              "startOffset": 50,
+              "endOffset": 115,
+              "url": "https://crackflow.com/#demos"
+            },
+            {
+              "@type": "Clip",
+              "name": "Audio Devices, Auto Answer & Stealth Controls",
+              "startOffset": 115,
+              "endOffset": 152,
+              "url": "https://crackflow.com/#demos"
+            }
+          ],
+          "publisher": {
+            "@id": "https://crackflow.com/#organization"
+          }
+        },
+        {
+          "@type": "VideoObject",
+          "name": "CrackFlow — Live AI Interview Copilot Loop Preview",
+          "description": "Live product preview showing CrackFlow transcribing an interview question and rendering a concise structured response with opacity controls.",
+          "thumbnailUrl": [
+            "https://crackflow.com/videos/hero-preview-poster.webp"
+          ],
+          "uploadDate": "2026-12-18T00:00:00+05:30",
+          "duration": "PT11S",
+          "contentUrl": "https://crackflow.com/videos/hero-preview.mp4",
+          "publisher": {
+            "@id": "https://crackflow.com/#organization"
+          }
+        }
+      ]
     }
     </script>
 
@@ -277,6 +363,7 @@
   </head>
 
   <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKLGZMCV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

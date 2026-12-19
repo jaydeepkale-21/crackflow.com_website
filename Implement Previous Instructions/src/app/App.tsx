@@ -1,7 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from "react";
-import { Routes, Route, Link } from "react-router";
+import { Routes, Route, Link, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { createAuthExchangeCode } from "../services/api";
+import { initGlobalClickTracking, trackEvent, trackPageView } from "../services/analytics";
 import { CheckoutSuccess } from "./components/CheckoutSuccess";
 import { CheckoutCancel } from "./components/CheckoutCancel";
 import { Footer } from "./components/Footer";
@@ -25,6 +26,7 @@ const TermsPage = lazy(() => import("./pages/TermsPage").then((m) => ({ default:
 const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage").then((m) => ({ default: m.PrivacyPolicyPage })));
 const RefundPolicyPage = lazy(() => import("./pages/RefundPolicyPage").then((m) => ({ default: m.RefundPolicyPage })));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
+const AdminPage = lazy(() => import("./pages/AdminPage").then((m) => ({ default: m.AdminPage })));
 import {
   Zap,
   Download,
@@ -1156,6 +1158,7 @@ function Demos({
                   onClick={() => {
                     setVideoTab(idx);
                     setPlayingFeatureVideo(false);
+                    trackEvent("demo_video_tab", { tab_id: fv.id, tab_label: fv.tabLabel });
                   }}
                   className="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer border-0"
                   style={{
@@ -1185,6 +1188,7 @@ function Demos({
                 playsInline
                 preload="auto"
                 poster={activeVideo.poster}
+                onEnded={() => trackEvent("video_complete", { video_id: activeVideo.id, section: "demos" })}
                 className="w-full h-full object-contain"
               >
                 <source src={activeVideo.src} type="video/mp4" />
@@ -1198,7 +1202,10 @@ function Demos({
             ) : (
               <button
                 type="button"
-                onClick={() => setPlayingFeatureVideo(true)}
+                onClick={() => {
+                  setPlayingFeatureVideo(true);
+                  trackEvent("video_start", { video_id: activeVideo.id, section: "demos" });
+                }}
                 aria-label={`Play ${activeVideo.title} video`}
                 className="group relative w-full h-full border-0 p-0 bg-transparent cursor-pointer block"
               >
@@ -1916,6 +1923,7 @@ function LandingPageContent({
 
 // ─── Root Application ────────────────────────────────────────────────────────
 export default function App() {
+  const location = useLocation();
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -1924,6 +1932,10 @@ export default function App() {
       return false;
     }
   });
+
+  useEffect(() => {
+    return initGlobalClickTracking();
+  }, []);
 
   useEffect(() => {
     try {
@@ -2120,12 +2132,22 @@ export default function App() {
     }
   };
 
+  useEffect(() => {
+    const pagePath =
+      view === "dashboard" && location.pathname === "/"
+        ? "/?view=dashboard"
+        : `${location.pathname}${location.search}`;
+    trackPageView(pagePath);
+  }, [location.pathname, location.search, view]);
+
   const handleOpenAuth = (tab: "login" | "signup" | "forgot" = "login") => {
+    trackEvent("auth_modal_open", { mode: tab });
     setAuthModalTab(tab);
     setAuthModalOpen(true);
   };
 
   const handleSelectPlan = async (planId: PlanId) => {
+    trackEvent("checkout_click", { plan_id: planId, authenticated: isAuthenticated });
     if (!isAuthenticated) {
       setPendingPlanId(planId);
       handleOpenAuth("signup");
@@ -2146,6 +2168,10 @@ export default function App() {
   };
 
   const handleAuthSuccess = () => {
+    trackEvent(authModalTab === "signup" ? "sign_up" : "login_success", {
+      has_pending_plan: Boolean(pendingPlanId),
+      method: "web_auth",
+    });
     if (pendingPlanId) {
       const planToSelect = pendingPlanId;
       setPendingPlanId(null);
@@ -2192,6 +2218,7 @@ export default function App() {
           <Route path="/terms-and-conditions" element={<TermsPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
+          <Route path="/admin" element={<AdminPage onOpenLogin={() => handleOpenAuth("login")} />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

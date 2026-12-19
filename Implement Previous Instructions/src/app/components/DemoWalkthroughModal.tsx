@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { X, Keyboard, Mic, Code2, FileText, Shield, ArrowRight, CheckCircle2 } from "lucide-react";
+import { trackEvent } from "../../services/analytics";
 
 export interface DemoItemDetail {
   id: string;
@@ -167,6 +168,10 @@ export const DemoWalkthroughModal: React.FC<DemoWalkthroughModalProps> = ({
 }) => {
   useEffect(() => {
     if (!detail) return;
+    trackEvent(detail.videoSrc ? "video_start" : "walkthrough_open", {
+      video_id: detail.id,
+      section: "walkthrough_modal",
+    });
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -240,6 +245,12 @@ export const DemoWalkthroughModal: React.FC<DemoWalkthroughModalProps> = ({
                 playsInline
                 preload="auto"
                 poster={detail.poster}
+                onEnded={() =>
+                  trackEvent("video_complete", {
+                    video_id: detail.id,
+                    section: "walkthrough_modal",
+                  })
+                }
                 className="w-full h-full object-contain"
               >
                 <source src={detail.videoSrc} type="video/mp4" />

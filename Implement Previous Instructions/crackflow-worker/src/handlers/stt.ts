@@ -19,6 +19,7 @@ import {
   getActiveSessionFromFirestore,
   getSessionByIdFromFirestore,
 } from "../lib/firestore";
+import { recordSttUsageMetrics, recordErrorLog } from "../lib/adminStore";
 
 // Track failed keys with cooldown to avoid hammering a broken key
 const keyCooldowns = new Map<number, number>();
@@ -27,7 +28,8 @@ const COOLDOWN_MS = 5 * 60 * 1000; // 5 minute cooldown per failed key
 export async function handleSttToken(
   entitledUser: EntitledUser,
   env: Env,
-  request?: Request
+  request?: Request,
+  ctx?: ExecutionContext
 ): Promise<Response> {
   // 1. Enforce remaining access balance
   if (entitledUser.remainingSeconds <= 0) {
@@ -136,6 +138,13 @@ export async function handleSttToken(
       keyCooldowns.delete(i);
       console.log(`[Deepgram] Key ${attemptNum}/${allKeys.length} succeeded. Temporary token generated.`);
 
+      const sttPromise = recordSttUsageMetrics(entitledUser.uid, false, null, env);
+      if (ctx && typeof ctx.waitUntil === "function") {
+        ctx.waitUntil(sttPromise);
+      } else {
+        sttPromise.catch(() => {});
+      }
+
       const result: SttTokenResponse = {
         token,
         expiresInSeconds: data.expires_in || ttl,
@@ -154,6 +163,27 @@ export async function handleSttToken(
 
   // All keys exhausted
   console.error("[Deepgram] All configured keys failed to generate a temporary token.");
+  const failPromise = Promise.all([
+    recordSttUsageMetrics(entitledUser.uid, true, "DEEPGRAM_ALL_KEYS_FAILED", env),
+    recordErrorLog(
+      {
+        errorCode: "DEEPGRAM_ALL_KEYS_FAILED",
+        category: "stt",
+        endpoint: "/v1/stt/token",
+        platform: "worker",
+        uid: entitledUser.uid,
+        requestId: `stt_${crypto.randomUUID().slice(0, 10)}`,
+        httpStatus: 503,
+        message: "All configured Deepgram API keys failed to issue a temporary token.",
+      },
+      env
+    ),
+  ]);
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(failPromise);
+  } else {
+    await failPromise.catch(() => {});
+  }
   throw new HttpError(
     503,
     "DEEPGRAM_ALL_KEYS_FAILED",

@@ -20,7 +20,7 @@ service cloud.firestore {
 
     // ==========================================
     // DOCUMENT CREATION VALIDATION
-    // Ensures initial client profile creation cannot forge paid access
+    // Ensures initial client profile creation cannot forge paid access or admin fields
     // ==========================================
     function isValidNewUserProfile(userId) {
       let data = request.resource.data;
@@ -33,13 +33,11 @@ service cloud.firestore {
       ];
 
       return isOwner(userId)
-        // Strictly only permitted initial keys
         && data.keys().hasOnly(allowedKeys)
         && data.uid == userId
         && isValidOptionalString(data.email, 200)
         && isValidOptionalString(data.displayName, 100)
         && isValidOptionalString(data.photoURL, 2000)
-        // Initial plan and status must be strictly unpaid / default
         && data.planTier == 'none'
         && data.subscriptionStatus == 'none'
         && data.lifetime == false
@@ -66,13 +64,17 @@ service cloud.firestore {
         && !('isUnlimitedSolves' in data)
         && !('screenQuotaPeriodStart' in data)
         && !('screenQuotaPeriodEnd' in data)
-        && !('lastScreenshotReservation' in data);
+        && !('lastScreenshotReservation' in data)
+        && !('suspended' in data)
+        && !('suspendedAt' in data)
+        && !('suspendedReason' in data)
+        && !('isAdmin' in data);
     }
 
     // ==========================================
     // DOCUMENT UPDATE VALIDATION
     // Enforces strict allowlist of harmless profile attributes.
-    // All billing, entitlements, packs, quotas, and sessions are server-authoritative.
+    // All billing, entitlements, packs, quotas, suspension, and sessions are server-authoritative.
     // ==========================================
     function isValidProfileUpdate(userId) {
       let diff = request.resource.data.diff(resource.data);
@@ -80,18 +82,12 @@ service cloud.firestore {
       let allowedUpdateKeys = ['displayName', 'photoURL', 'updatedAt'];
 
       return isOwner(userId)
-        // Must maintain document identity
         && resource.data.uid == userId
         && request.resource.data.uid == userId
-        // ONLY allow modifications to harmless profile fields
         && affected.hasOnly(allowedUpdateKeys)
-        // Identity fields cannot be altered or removed
         && (!affected.hasAny(['uid', 'email']))
-        // If displayName is modified, validate type & length
         && (!affected.hasAny(['displayName']) || isValidOptionalString(request.resource.data.displayName, 100))
-        // If photoURL is modified, validate type & length
         && (!affected.hasAny(['photoURL']) || isValidOptionalString(request.resource.data.photoURL, 2000))
-        // If updatedAt is modified, validate timestamp
         && (!affected.hasAny(['updatedAt']) || request.resource.data.updatedAt is timestamp);
     }
 
@@ -99,23 +95,14 @@ service cloud.firestore {
     // COLLECTION RULES
     // ==========================================
 
-    // User accounts collection
     match /users/{userId} {
-      // Users can only read their own profile document
       allow read: if isOwner(userId);
-
-      // Controlled initial profile creation
       allow create: if isValidNewUserProfile(userId);
-
-      // Strictly controlled harmless profile updates (displayName, photoURL, updatedAt)
       allow update: if isValidProfileUpdate(userId);
-
-      // Clients cannot delete user documents
       allow delete: if false;
     }
 
-    // Sensitive server-managed collections (Strictly deny all direct client access)
-    // Managed exclusively by Cloudflare Worker via Google Service Account (Admin REST API)
+    // Server-authoritative collections (strictly Worker Service Account only)
     match /sessions/{sessionId} {
       allow read, write: if false;
     }
@@ -132,7 +119,34 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Default deny all other collections
+    match /adminAuditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    match /analyticsDaily/{dateId} {
+      allow read, write: if false;
+    }
+
+    match /analyticsEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /errorLogs/{errorId} {
+      allow read, write: if false;
+    }
+
+    match /adminSettings/{docId} {
+      allow read, write: if false;
+    }
+
+    match /exchange_codes/{code} {
+      allow read, write: if false;
+    }
+
+    match /exchange_sessions/{session} {
+      allow read, write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

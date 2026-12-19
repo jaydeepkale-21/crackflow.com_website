@@ -121,6 +121,16 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     ogDescription: "The requested CrackFlow page could not be found.",
     breadcrumbName: "Not Found",
   },
+  "/admin": {
+    path: "/admin",
+    title: "Admin Console | CrackFlow",
+    description: "Protected CrackFlow administrative operations and analytics dashboard.",
+    canonical: `${SITE_URL}/admin`,
+    robots: "noindex, nofollow",
+    ogTitle: "CrackFlow Admin Console",
+    ogDescription: "Protected CrackFlow administrative operations and analytics dashboard.",
+    breadcrumbName: "Admin",
+  },
 };
 
 export function getRouteMeta(pathname: string): RouteMeta {

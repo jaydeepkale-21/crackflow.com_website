@@ -7,6 +7,7 @@ import {
   getUserByCustomerId,
 } from "../lib/firestore";
 import { HttpError, invalidateEntitlementCache } from "../middleware/auth";
+import { recordOrderInFirestore, markOrderRefundedInFirestore } from "../lib/adminStore";
 
 import {
   DEFAULT_MONTHLY_FAIR_USE_SECONDS,
@@ -644,6 +645,7 @@ async function processStripeEvent(event: any, env: Env): Promise<string | null> 
       if (mode === "payment") {
         // Lifetime plan: one-time payment
         const planTier: PlanTier = "lifetime";
+        const nowIso = new Date().toISOString();
         const updates: Partial<FirestoreUserProfile> = {
           planTier,
           subscriptionStatus: "active",
@@ -651,12 +653,28 @@ async function processStripeEvent(event: any, env: Env): Promise<string | null> 
           customerId: customerId || null,
           subscriptionId: dataObject.payment_intent || dataObject.id,
           lifetime: true,
-          currentPeriodStart: new Date().toISOString(),
+          currentPeriodStart: nowIso,
           currentPeriodEnd: null,
-          updatedAt: new Date().toISOString(),
+          updatedAt: nowIso,
         };
 
         await updateUserInFirestore(uid, updates, env);
+        await recordOrderInFirestore(
+          {
+            orderId: dataObject.id || `stripe_${Date.now()}`,
+            paymentId: dataObject.payment_intent || dataObject.id || "",
+            uid,
+            email: dataObject.customer_details?.email || dataObject.customer_email || null,
+            planId: "lifetime",
+            amountInr: typeof dataObject.amount_total === "number" ? Math.round(dataObject.amount_total / 100) : 4999,
+            currency: String(dataObject.currency || "INR").toUpperCase(),
+            provider: "stripe",
+            status: "paid",
+            createdAt: nowIso,
+            eventId: event.id,
+          },
+          env
+        );
         return uid;
       }
 
@@ -846,6 +864,22 @@ async function processStripeEvent(event: any, env: Env): Promise<string | null> 
       }
 
       await updateUserInFirestore(uid, updates, env);
+      await recordOrderInFirestore(
+        {
+          orderId: dataObject.id || `stripe_inv_${Date.now()}`,
+          paymentId: dataObject.payment_intent || dataObject.id || "",
+          uid,
+          email: dataObject.customer_email || null,
+          planId: dataObject.lines?.data?.[0]?.metadata?.planId || "MONTHLY",
+          amountInr: typeof dataObject.amount_paid === "number" ? Math.round(dataObject.amount_paid / 100) : 999,
+          currency: String(dataObject.currency || "INR").toUpperCase(),
+          provider: "stripe",
+          status: "paid",
+          createdAt: new Date().toISOString(),
+          eventId: event.id,
+        },
+        env
+      );
       return uid;
     }
 
@@ -872,6 +906,46 @@ async function processStripeEvent(event: any, env: Env): Promise<string | null> 
         },
         env
       );
+      await recordOrderInFirestore(
+        {
+          orderId: dataObject.id || `stripe_fail_${Date.now()}`,
+          paymentId: dataObject.payment_intent || dataObject.id || "",
+          uid,
+          email: dataObject.customer_email || null,
+          planId: dataObject.lines?.data?.[0]?.metadata?.planId || "MONTHLY",
+          amountInr: typeof dataObject.amount_due === "number" ? Math.round(dataObject.amount_due / 100) : 0,
+          currency: String(dataObject.currency || "INR").toUpperCase(),
+          provider: "stripe",
+          status: "failed",
+          createdAt: new Date().toISOString(),
+          eventId: event.id,
+        },
+        env
+      );
+      return uid;
+    }
+
+    // ----------------------------------------------------
+    // charge.refunded
+    // ----------------------------------------------------
+    case "charge.refunded": {
+      let uid = dataObject.metadata?.uid;
+      const customerId = dataObject.customer;
+      if (!uid && customerId) {
+        const found = await getUserByCustomerId(customerId, env);
+        if (found) uid = found.uid;
+      }
+      if (!uid) return null;
+      const nowIso = new Date().toISOString();
+      await updateUserInFirestore(
+        uid,
+        {
+          subscriptionStatus: "canceled",
+          updatedAt: nowIso,
+        },
+        env
+      );
+      await markOrderRefundedInFirestore(uid, dataObject.payment_intent || dataObject.invoice || null, nowIso, env);
       return uid;
     }
 
@@ -977,7 +1051,24 @@ export async function handleVerifyRazorpayPayment(
     env
   );
 
-  // 4. Record payment event to ensure future replayed verifications do not double-grant quota
+  // 4. Record payment event + verified order ledger
+  const amountInr = Math.round((RAZORPAY_PLAN_AMOUNTS[verifiedPlan]?.amount || 0) / 100);
+  await recordOrderInFirestore(
+    {
+      orderId: razorpay_order_id,
+      paymentId: razorpay_payment_id,
+      uid: user.uid,
+      email: user.email || null,
+      planId: verifiedPlan,
+      amountInr,
+      currency: "INR",
+      provider: "razorpay",
+      status: "paid",
+      createdAt: new Date().toISOString(),
+      eventId: razorpay_payment_id,
+    },
+    env
+  );
   await recordWebhookEvent(razorpay_payment_id, "payment.verified", user.uid, env);
 
   return new Response(
@@ -1049,6 +1140,26 @@ export async function handleRazorpayWebhook(request: Request, env: Env): Promise
 
       if (uid) {
         await grantPurchasedEntitlement(uid, planId, payment?.id || "rzp_webhook", env);
+        const amountInr =
+          typeof payment?.amount === "number"
+            ? Math.round(payment.amount / 100)
+            : Math.round((RAZORPAY_PLAN_AMOUNTS[planId]?.amount || 0) / 100);
+        await recordOrderInFirestore(
+          {
+            orderId: order?.id || payment?.order_id || eventId,
+            paymentId: payment?.id || eventId,
+            uid,
+            email: payment?.email || notes.email || null,
+            planId,
+            amountInr,
+            currency: String(payment?.currency || "INR").toUpperCase(),
+            provider: "razorpay",
+            status: "paid",
+            createdAt: new Date().toISOString(),
+            eventId,
+          },
+          env
+        );
         await recordWebhookEvent(eventId, eventType, uid, env);
         console.log(`[Razorpay Webhook] Entitlement granted for ${uid} via ${eventType}`);
       }
@@ -1071,6 +1182,7 @@ export async function handleRazorpayWebhook(request: Request, env: Env): Promise
           },
           env
         );
+        await markOrderRefundedInFirestore(uid, payment?.id || payment?.order_id || null, now, env);
         invalidateEntitlementCache(uid);
         await recordWebhookEvent(eventId, eventType, uid, env);
         console.log(`[Razorpay Webhook] Refund processed for ${uid}. Access revoked.`);
@@ -1086,6 +1198,22 @@ export async function handleRazorpayWebhook(request: Request, env: Env): Promise
             subscriptionStatus: "past_due",
             paymentProvider: "razorpay",
             updatedAt: new Date().toISOString(),
+          },
+          env
+        );
+        await recordOrderInFirestore(
+          {
+            orderId: payment?.order_id || eventId,
+            paymentId: payment?.id || eventId,
+            uid,
+            email: payment?.email || notes.email || null,
+            planId: (notes.planId as string) || "INTERVIEW_1H",
+            amountInr: typeof payment?.amount === "number" ? Math.round(payment.amount / 100) : 0,
+            currency: String(payment?.currency || "INR").toUpperCase(),
+            provider: "razorpay",
+            status: "failed",
+            createdAt: new Date().toISOString(),
+            eventId,
           },
           env
         );

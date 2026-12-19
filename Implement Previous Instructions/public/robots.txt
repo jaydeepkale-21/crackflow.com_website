@@ -42,6 +42,7 @@ Allow: /
 
 # Sitemap Location
 Sitemap: https://crackflow.com/sitemap.xml
+Sitemap: https://crackflow.com/video-sitemap.xml
 
 # Optional LLM Context Discovery
 # See https://llmstxt.org/

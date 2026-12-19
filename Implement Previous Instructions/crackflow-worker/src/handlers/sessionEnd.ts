@@ -178,7 +178,7 @@ export async function handleSessionHeartbeat(
     session = await getActiveSessionFromFirestore(user.uid, env);
   }
 
-  if (!session || session.status !== "active") {
+  if (!session || session.status !== "active" || session.forceEndedByAdmin) {
     return new Response(JSON.stringify({ active: false }), {
       status: 200,
       headers: { "Content-Type": "application/json" },

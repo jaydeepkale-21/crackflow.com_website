@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Check, Clock, Calendar, Star, Loader2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { PlanId } from "../../config/plans";
+import { trackEvent } from "../../services/analytics";
 
 type PricingCategory = "hours" | "subscription";
 type ViewMode = "total" | "per_unit";
@@ -110,6 +111,7 @@ export const PricingWidget: React.FC<PricingWidgetProps> = ({
   const isLoading = loadingPlanId === selectedPlan.id;
 
   const handleSelectRow = (planId: PlanId) => {
+    trackEvent("pricing_select", { plan_id: planId, category: activeCategory });
     if (isHours) {
       setSelectedHoursPlan(planId);
     } else {
@@ -158,7 +160,10 @@ export const PricingWidget: React.FC<PricingWidgetProps> = ({
               type="button"
               role="tab"
               aria-selected={isHours}
-              onClick={() => setActiveCategory("hours")}
+              onClick={() => {
+                setActiveCategory("hours");
+                trackEvent("pricing_category_switch", { category: "hours" });
+              }}
               className="px-5 py-2 rounded-full text-[13px] font-semibold transition-all border-0 cursor-pointer"
               style={{
                 background: isHours ? surface : "transparent",
@@ -172,7 +177,10 @@ export const PricingWidget: React.FC<PricingWidgetProps> = ({
               type="button"
               role="tab"
               aria-selected={!isHours}
-              onClick={() => setActiveCategory("subscription")}
+              onClick={() => {
+                setActiveCategory("subscription");
+                trackEvent("pricing_category_switch", { category: "subscription" });
+              }}
               className="px-5 py-2 rounded-full text-[13px] font-semibold transition-all border-0 cursor-pointer"
               style={{
                 background: !isHours ? surface : "transparent",

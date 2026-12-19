@@ -14,6 +14,13 @@ export interface Env {
   RAZORPAY_KEY_ID?: string;
   RAZORPAY_KEY_SECRET?: string;
   RAZORPAY_WEBHOOK_SECRET?: string;
+  // Admin & Analytics Secrets / Config
+  ADMIN_UIDS?: string;
+  ADMIN_EMAILS?: string;
+  GA4_MEASUREMENT_ID?: string;
+  GA4_API_SECRET?: string;
+  GA4_PROPERTY_ID?: string;
+  GEMINI_MODEL_PRICING_JSON?: string;
 }
 
 export interface DecodedFirebaseToken {
@@ -84,6 +91,12 @@ export interface FirestoreUserProfile {
     reservedAt: string;
     status: "reserved" | "refunded" | "finalized";
   } | null;
+
+  // Suspension & lifecycle tracking
+  suspended?: boolean;
+  suspendedAt?: string | null;
+  suspendedReason?: string | null;
+  lastActivityAt?: string | null;
 }
 
 export interface UserMeResponse {
@@ -164,6 +177,9 @@ export interface InterviewSessionDoc {
   durationSeconds?: number;
   deviceId?: string | null;
   packId?: string | null;
+  forceEndedByAdmin?: boolean;
+  endedByAdminUid?: string | null;
+  adminEndReason?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -179,6 +195,77 @@ export interface DailyApiUsageDoc {
   meCalls: number;
   rejectedCalls: number;
   rateLimitedCalls: number;
+  // Expanded Gemini & Deepgram accounting
+  geminiInputTokens?: number;
+  geminiOutputTokens?: number;
+  geminiTotalTokens?: number;
+  geminiFailedCalls?: number;
+  deepgramTokenCalls?: number;
+  deepgramFailedCalls?: number;
+  screenSolveCalls?: number;
+  estimatedGeminiCost?: number;
+  estimatedDeepgramCost?: number;
+  lastErrorCode?: string | null;
+  modelUsage?: Record<string, number>;
   updatedAt: string;
+}
+
+export interface OrderDoc {
+  orderId: string;
+  paymentId: string;
+  uid: string;
+  email: string | null;
+  planId: string;
+  amountInr: number;
+  currency: string;
+  provider: "razorpay" | "stripe" | "manual";
+  status: "paid" | "failed" | "refunded";
+  createdAt: string;
+  refundedAt?: string | null;
+  eventId?: string | null;
+}
+
+export interface AdminAuditLogDoc {
+  logId: string;
+  adminUid: string;
+  adminEmail: string | null;
+  action: string;
+  targetUid: string | null;
+  entityType: "user" | "session" | "order" | "settings";
+  entityId: string;
+  previousValue?: Record<string, unknown> | null;
+  newValue?: Record<string, unknown> | null;
+  reason: string;
+  timestamp: string;
+  requestId: string;
+}
+
+export interface ErrorLogDoc {
+  errorId: string;
+  errorCode: string;
+  category: "ai" | "stt" | "auth" | "rate_limit" | "billing" | "desktop" | "server";
+  endpoint: string;
+  appVersion?: string | null;
+  platform: "website" | "windows_desktop" | "worker";
+  timestamp: string;
+  uid?: string | null;
+  requestId: string;
+  httpStatus: number;
+  latencyMs?: number | null;
+  message: string;
+}
+
+export interface AdminSettingsDoc {
+  reportingTimezone: string;
+  apiUsageAlertThreshold: number;
+  dailyCostAlertUsd: number;
+  dataRetentionDays: number;
+  updatedAt?: string;
+  updatedByUid?: string;
+}
+
+export interface AdminIdentity extends AuthenticatedUser {
+  isAdmin: true;
+  matchedBy: "uid" | "email";
 }
 

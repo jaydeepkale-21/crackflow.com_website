@@ -1,4 +1,4 @@
-import { DecodedFirebaseToken, Env, AuthenticatedUser, EntitledUser } from "../types";
+import { DecodedFirebaseToken, Env, AuthenticatedUser, EntitledUser, AdminIdentity } from "../types";
 import { fetchUserFromFirestore } from "../lib/firestore";
 
 interface JwkKey {
@@ -306,6 +306,15 @@ export async function requireActiveEntitlement(
   const subscriptionStatus = profile?.subscriptionStatus || "none";
   const isLifetime = profile?.lifetime === true || planTier === "lifetime";
 
+  if (profile?.suspended === true) {
+    entitlementCache.delete(user.uid);
+    throw new HttpError(
+      403,
+      "ACCOUNT_SUSPENDED",
+      profile?.suspendedReason || "Your CrackFlow account access has been suspended. Please contact support."
+    );
+  }
+
   // Determine accessType
   const isPack =
     profile?.accessType === "pack" ||
@@ -431,4 +440,49 @@ export async function requireActiveEntitlement(
     screenshotAccessAllowed,
   };
 }
+
+export function parseAdminAllowlists(env: Env): { uids: string[]; emails: string[] } {
+  const uids = (env.ADMIN_UIDS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const emails = (env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return { uids, emails };
+}
+
+/**
+ * Authorizes an admin request using Firebase ID token verification + server-side allowlists.
+ * Fails closed: returns 401 when unauthenticated/invalid token, and 403 for non-admins or unconfigured allowlists.
+ */
+export async function requireAdmin(request: Request, env: Env): Promise<AdminIdentity> {
+  const user = await requireAuthenticatedUser(request, env);
+  const { uids, emails } = parseAdminAllowlists(env);
+
+  if (uids.length === 0 && emails.length === 0) {
+    throw new HttpError(403, "ADMIN_NOT_CONFIGURED", "Admin access is not configured on the server.");
+  }
+
+  if (uids.includes(user.uid)) {
+    return {
+      ...user,
+      isAdmin: true,
+      matchedBy: "uid",
+    };
+  }
+
+  const verifiedEmail = user.decoded.email_verified === true && user.email ? user.email.toLowerCase() : null;
+  if (verifiedEmail && emails.includes(verifiedEmail)) {
+    return {
+      ...user,
+      isAdmin: true,
+      matchedBy: "email",
+    };
+  }
+
+  throw new HttpError(403, "FORBIDDEN", "Administrator privileges are required to access this resource.");
+}
+
 

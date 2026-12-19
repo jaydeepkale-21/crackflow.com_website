@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Eye, EyeOff } from "lucide-react";
+import { trackEvent } from "../../services/analytics";
 
 interface PrivacySliderSectionProps {
   darkMode?: boolean;
@@ -44,6 +45,10 @@ export function PrivacySliderSection({ darkMode = false }: PrivacySliderSectionP
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
     } catch {}
+    trackEvent("privacy_slider_interact", {
+      interaction: "drag",
+      visibility_pct: Math.round(100 - sliderPos),
+    });
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -100,7 +105,10 @@ export function PrivacySliderSection({ darkMode = false }: PrivacySliderSectionP
         <div className="flex items-center justify-between gap-3 mb-3 px-1">
           <button
             type="button"
-            onClick={() => setSliderPos(100)}
+            onClick={() => {
+              setSliderPos(100);
+              trackEvent("privacy_slider_interact", { interaction: "button_hide", visibility_pct: 0 });
+            }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
             style={{
               background: isMostlyHidden ? "#20252B" : surface,
@@ -114,7 +122,10 @@ export function PrivacySliderSection({ darkMode = false }: PrivacySliderSectionP
 
           <button
             type="button"
-            onClick={() => setSliderPos(0)}
+            onClick={() => {
+              setSliderPos(0);
+              trackEvent("privacy_slider_interact", { interaction: "button_show", visibility_pct: 100 });
+            }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer"
             style={{
               background: isMostlyVisible ? "#F5C518" : surface,

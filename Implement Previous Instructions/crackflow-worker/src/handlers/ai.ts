@@ -13,6 +13,16 @@ import {
   atomicReserveScreenQuota,
   refundScreenQuota,
 } from "../lib/firestore";
+import { estimateGeminiCostUsd } from "../config/pricing";
+import { recordAiUsageMetrics, recordErrorLog } from "../lib/adminStore";
+
+function scheduleBackground(promise: Promise<unknown>, ctx?: ExecutionContext): void {
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(promise);
+  } else {
+    promise.catch(() => {});
+  }
+}
 
 /**
  * POST /v1/ai/complete
@@ -32,8 +42,11 @@ import {
 export async function handleAiComplete(
   request: Request,
   user: AuthenticatedUser,
-  env: Env
+  env: Env,
+  ctx?: ExecutionContext
 ): Promise<Response> {
+  const startedAtMs = Date.now();
+  const requestId = `req_${crypto.randomUUID().slice(0, 12)}`;
   let body: any;
   try {
     body = await request.json();
@@ -249,6 +262,7 @@ export async function handleAiComplete(
   };
 
   let geminiRes: Response | null = null;
+  let winningModel: string = requestedModel;
   let lastErrorText: string = "";
   let lastStatus: number = 500;
 
@@ -270,6 +284,7 @@ export async function handleAiComplete(
 
         if (res.ok) {
           geminiRes = res;
+          winningModel = candidateModel;
           break;
         }
 
@@ -302,6 +317,43 @@ export async function handleAiComplete(
 
   if (!geminiRes || !geminiRes.ok) {
     console.error("[Worker AI] All candidate models failed:", lastStatus, lastErrorText);
+    const latencyMs = Date.now() - startedAtMs;
+    const errorCode = `GEMINI_HTTP_${lastStatus}`;
+    scheduleBackground(
+      Promise.all([
+        recordAiUsageMetrics(
+          {
+            uid: user.uid,
+            model: requestedModel,
+            inputTokens: 0,
+            outputTokens: 0,
+            totalTokens: 0,
+            failed: true,
+            isScreenSolve,
+            latencyMs,
+            errorCode,
+            estimatedCostUsd: 0,
+          },
+          env
+        ),
+        recordErrorLog(
+          {
+            errorCode,
+            category: "ai",
+            endpoint: "/v1/ai/complete",
+            platform: "worker",
+            uid: user.uid,
+            requestId,
+            httpStatus: lastStatus,
+            latencyMs,
+            message: `Gemini model ${requestedModel} failed with HTTP ${lastStatus}`,
+          },
+          env
+        ),
+      ]),
+      ctx
+    );
+
     if (screenReservation && idempotencyKey && !screenReservation.alreadyReserved) {
       await refundScreenQuota(user.uid, idempotencyKey, `gemini_error_${lastStatus}`, env);
       updateCachedEntitlementScreenSolves(user.uid, screenReservation.remainingSolves + 1);
@@ -312,8 +364,8 @@ export async function handleAiComplete(
     });
   }
 
-  if (stream) {
-    // Pass-through Server-Sent Events stream with screenshot quota headers if applicable
+  if (stream && geminiRes.body) {
+    // Pass-through Server-Sent Events stream while passively extracting usageMetadata
     const headers = new Headers({
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
@@ -323,13 +375,95 @@ export async function handleAiComplete(
       headers.set("X-Screen-Solves-Remaining", screenReservation.remainingSolves.toString());
       headers.set("X-Is-Unlimited", screenReservation.isUnlimited ? "true" : "false");
     }
-    return new Response(geminiRes.body, {
+
+    let inputTokens = 0;
+    let outputTokens = 0;
+    let totalTokens = 0;
+    let textBuffer = "";
+    const decoder = new TextDecoder();
+
+    const inspectUsageFromChunk = (text: string) => {
+      textBuffer += text;
+      const lines = textBuffer.split("\n");
+      textBuffer = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") continue;
+        try {
+          const parsedChunk = JSON.parse(raw);
+          const usage = parsedChunk?.usageMetadata;
+          if (usage) {
+            if (typeof usage.promptTokenCount === "number") inputTokens = usage.promptTokenCount;
+            if (typeof usage.candidatesTokenCount === "number") outputTokens = usage.candidatesTokenCount;
+            if (typeof usage.totalTokenCount === "number") totalTokens = usage.totalTokenCount;
+          }
+        } catch {
+          // ignore partial or non-JSON SSE lines
+        }
+      }
+    };
+
+    const ts = new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        controller.enqueue(chunk);
+        inspectUsageFromChunk(decoder.decode(chunk, { stream: true }));
+      },
+      flush() {
+        if (textBuffer) inspectUsageFromChunk("\n");
+        const resolvedTotal = totalTokens || inputTokens + outputTokens;
+        const estimatedCostUsd = estimateGeminiCostUsd(winningModel, inputTokens, outputTokens, env);
+        scheduleBackground(
+          recordAiUsageMetrics(
+            {
+              uid: user.uid,
+              model: winningModel,
+              inputTokens,
+              outputTokens,
+              totalTokens: resolvedTotal,
+              failed: false,
+              isScreenSolve,
+              latencyMs: Date.now() - startedAtMs,
+              estimatedCostUsd,
+            },
+            env
+          ),
+          ctx
+        );
+      },
+    });
+
+    return new Response(geminiRes.body.pipeThrough(ts), {
       status: 200,
       headers,
     });
   }
 
-  const data = await geminiRes.json();
+  const data = (await geminiRes.json()) as any;
+  const usage = data?.usageMetadata || {};
+  const inputTokens = Number(usage.promptTokenCount || 0);
+  const outputTokens = Number(usage.candidatesTokenCount || 0);
+  const totalTokens = Number(usage.totalTokenCount || inputTokens + outputTokens);
+  const estimatedCostUsd = estimateGeminiCostUsd(winningModel, inputTokens, outputTokens, env);
+
+  scheduleBackground(
+    recordAiUsageMetrics(
+      {
+        uid: user.uid,
+        model: winningModel,
+        inputTokens,
+        outputTokens,
+        totalTokens,
+        failed: false,
+        isScreenSolve,
+        latencyMs: Date.now() - startedAtMs,
+        estimatedCostUsd,
+      },
+      env
+    ),
+    ctx
+  );
+
   const headers = new Headers({ "Content-Type": "application/json" });
   if (screenReservation) {
     headers.set("X-Screen-Solves-Remaining", screenReservation.remainingSolves.toString());

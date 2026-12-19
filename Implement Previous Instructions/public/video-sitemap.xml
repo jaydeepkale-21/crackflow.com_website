@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://crackflow.com/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://crackflow.com/videos/hero-preview-poster.webp</video:thumbnail_loc>
+      <video:title>CrackFlow AI Interview Copilot Live Session Preview</video:title>
+      <video:description>Real-time preview of CrackFlow listening during a live Google Meet interview and displaying structured answers in a private desktop overlay.</video:description>
+      <video:content_loc>https://crackflow.com/videos/hero-preview.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+      <video:publication_date>2026-12-18T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://crackflow.com/videos/live-voice-assist-poster.webp</video:thumbnail_loc>
+      <video:title>Real-Time Voice Capture &amp; Interview Answer Assistant Demo</video:title>
+      <video:description>Watch CrackFlow capture live interviewer audio, transcribe technical questions in real time, and generate concise bulleted answers with code examples.</video:description>
+      <video:content_loc>https://crackflow.com/videos/live-voice-assist.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-12-18T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://crackflow.com/videos/screen-capture-solve-poster.webp</video:thumbnail_loc>
+      <video:title>One-Shortcut Screen Capture for Coding &amp; DSA Interviews</video:title>
+      <video:description>Demonstration of CrackFlow capturing visible LeetCode coding prompts and producing optimal algorithms with time and space complexity breakdowns.</video:description>
+      <video:content_loc>https://crackflow.com/videos/screen-capture-solve.mp4</video:content_loc>
+      <video:duration>91</video:duration>
+      <video:publication_date>2026-12-18T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://crackflow.com/videos/desktop-settings-controls-poster.webp</video:thumbnail_loc>
+      <video:title>CrackFlow Desktop Settings, Floating Toolbar &amp; Keyboard Shortcuts</video:title>
+      <video:description>Walkthrough of CrackFlow global shortcuts, Interview Setup preferences for target company, role, programming language, resume context, and stealth overlay controls.</video:description>
+      <video:content_loc>https://crackflow.com/videos/desktop-settings-controls.mp4</video:content_loc>
+      <video:duration>152</video:duration>
+      <video:publication_date>2026-12-18T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://crackflow.com/videos/website-to-desktop-poster.webp</video:thumbnail_loc>
+      <video:title>CrackFlow Website to Windows Desktop Setup Walkthrough</video:title>
+      <video:description>Step-by-step setup guide showing how to sign in on crackflow.com, download the Windows desktop installer, verify SmartScreen, and launch CrackFlow.</video:description>
+      <video:content_loc>https://crackflow.com/videos/website-to-desktop.mp4</video:content_loc>
+      <video:duration>108</video:duration>
+      <video:publication_date>2026-12-16T00:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+</urlset>

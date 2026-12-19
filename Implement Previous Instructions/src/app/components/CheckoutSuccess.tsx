@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { CheckCircle2, Clock, Loader2, Download, ArrowRight, RefreshCw } from "lucide-react";
 import { getMe } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { trackEvent } from "../../services/analytics";
 
 interface CheckoutSuccessProps {
   onGoToDashboard: () => void;
@@ -34,6 +35,7 @@ export const CheckoutSuccess: React.FC<CheckoutSuccessProps> = ({
           setActivated(true);
           setPlanTier(res.data.planTier || "pro");
           setPolling(false);
+          trackEvent("purchase", { plan_id: res.data.planTier || "pro", currency: "INR" });
           await refreshBackend();
           await refreshProfile();
           return;
