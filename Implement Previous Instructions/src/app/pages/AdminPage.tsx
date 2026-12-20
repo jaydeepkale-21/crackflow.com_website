@@ -24,6 +24,7 @@ import {
   Lock,
   Loader2,
   ArrowLeft,
+  Pencil,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { adminApi, exportRecordsToCsv } from "../../services/adminApi";
@@ -625,9 +626,10 @@ export const AdminPage: React.FC<{ onOpenLogin?: () => void }> = ({ onOpenLogin 
                           <button
                             type="button"
                             onClick={() => setSelectedUid(u.uid)}
-                            className="px-3 py-1 rounded-lg text-xs font-bold bg-[#F5C518] text-[#171A1F] border-0 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold bg-[#F5C518] text-[#171A1F] border-0 cursor-pointer hover:brightness-105"
                           >
-                            Manage
+                            <Pencil size={12} />
+                            <span>Edit</span>
                           </button>
                         </td>
                       </tr>

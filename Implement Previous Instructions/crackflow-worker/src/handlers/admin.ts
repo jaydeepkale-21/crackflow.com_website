@@ -579,6 +579,113 @@ export async function handleAdminPatchUser(
     updates.suspendedReason = null;
   } else if (action === "refresh_entitlement") {
     invalidateEntitlementCache(uid);
+  } else if (action === "direct_edit") {
+    const rawFields = body?.fields;
+    if (!rawFields || typeof rawFields !== "object" || Array.isArray(rawFields)) {
+      throw new HttpError(400, "INVALID_FIELDS", "fields object is required for direct_edit.");
+    }
+
+    const ALLOWED_PLAN_TIERS = new Set(["none", "starter", "pro", "lifetime", "interview_1h", "interview_6h", "interview_24h", "monthly", "yearly"]);
+    const ALLOWED_SUB_STATUSES = new Set(["none", "active", "canceled", "past_due", "expired"]);
+    const ALLOWED_PROVIDERS = new Set(["dummy", "stripe", "razorpay", "none"]);
+    const ALLOWED_ACCESS_TYPES = new Set(["pack", "subscription", "none"]);
+
+    const overrideProvider = Boolean(body?.overrideProvider);
+    const hasProviderSub =
+      (profile.paymentProvider === "stripe" || profile.paymentProvider === "razorpay") &&
+      Boolean(profile.subscriptionId) &&
+      profile.subscriptionStatus === "active";
+
+    const touchesBilling =
+      ("planTier" in rawFields && rawFields.planTier !== profile.planTier) ||
+      ("subscriptionStatus" in rawFields && rawFields.subscriptionStatus !== profile.subscriptionStatus) ||
+      ("paymentProvider" in rawFields && rawFields.paymentProvider !== profile.paymentProvider);
+
+    if (hasProviderSub && touchesBilling && !overrideProvider) {
+      throw new HttpError(
+        409,
+        "ACTIVE_PROVIDER_SUBSCRIPTION",
+        "User has an active provider-managed subscription. Check overrideProvider to edit billing fields directly."
+      );
+    }
+
+    const setString = (key: keyof FirestoreUserProfile) => {
+      if (!(key in rawFields)) return;
+      const val = rawFields[key];
+      if (val === null || val === "") {
+        (updates as any)[key] = null;
+      } else if (typeof val === "string") {
+        (updates as any)[key] = val.trim();
+      }
+    };
+
+    const setNonNegInt = (key: keyof FirestoreUserProfile) => {
+      if (!(key in rawFields)) return;
+      const val = rawFields[key];
+      if (val === null || val === "") {
+        (updates as any)[key] = null;
+        return;
+      }
+      const num = Math.round(Number(val));
+      if (!Number.isFinite(num) || num < 0) {
+        throw new HttpError(400, "INVALID_NUMBER", `${String(key)} must be a non-negative integer.`);
+      }
+      (updates as any)[key] = num;
+    };
+
+    const setBool = (key: keyof FirestoreUserProfile) => {
+      if (!(key in rawFields)) return;
+      (updates as any)[key] = Boolean(rawFields[key]);
+    };
+
+    setString("displayName");
+    setString("email");
+    setString("packProductId");
+    setString("packExpiresAt");
+    setString("packPurchasedAt");
+    setString("currentPeriodStart");
+    setString("currentPeriodEnd");
+    setString("customerId");
+    setString("subscriptionId");
+    setString("suspendedReason");
+
+    if ("planTier" in rawFields) {
+      const pt = String(rawFields.planTier || "").trim();
+      if (!ALLOWED_PLAN_TIERS.has(pt)) throw new HttpError(400, "INVALID_PLAN", `Invalid planTier: ${pt}`);
+      updates.planTier = pt as any;
+    }
+    if ("subscriptionStatus" in rawFields) {
+      const st = String(rawFields.subscriptionStatus || "").trim();
+      if (!ALLOWED_SUB_STATUSES.has(st)) throw new HttpError(400, "INVALID_STATUS", `Invalid subscriptionStatus: ${st}`);
+      updates.subscriptionStatus = st as any;
+    }
+    if ("paymentProvider" in rawFields) {
+      const pp = String(rawFields.paymentProvider || "").trim();
+      if (!ALLOWED_PROVIDERS.has(pp)) throw new HttpError(400, "INVALID_PROVIDER", `Invalid paymentProvider: ${pp}`);
+      updates.paymentProvider = pp as any;
+    }
+    if ("accessType" in rawFields) {
+      const at = String(rawFields.accessType || "").trim();
+      if (!ALLOWED_ACCESS_TYPES.has(at)) throw new HttpError(400, "INVALID_ACCESS_TYPE", `Invalid accessType: ${at}`);
+      updates.accessType = at as any;
+    }
+
+    setNonNegInt("packTotalSeconds");
+    setNonNegInt("packUsedSeconds");
+    setNonNegInt("subscriptionFairUseSeconds");
+    setNonNegInt("subscriptionUsedSeconds");
+    setNonNegInt("screenSolvesTotal");
+    setNonNegInt("screenSolvesUsed");
+    setNonNegInt("screenSolvesRemaining");
+
+    setBool("lifetime");
+    setBool("isUnlimitedSolves");
+    if ("suspended" in rawFields) {
+      const susp = Boolean(rawFields.suspended);
+      updates.suspended = susp;
+      updates.suspendedAt = susp ? (profile.suspendedAt || nowIso) : null;
+      if (!susp) updates.suspendedReason = null;
+    }
   } else {
     throw new HttpError(400, "INVALID_ACTION", `Unsupported admin action: ${action}`);
   }
