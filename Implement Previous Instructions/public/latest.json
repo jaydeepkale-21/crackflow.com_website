@@ -1,10 +1,10 @@
 {
-  "version": "2.4.2",
-  "notes": "CrackFlow v2.4.2 Production Release: Official single-instance application behaviour, verified auto-updater, invisible screen-capture toolbar, and updated branding.",
-  "pub_date": "2026-11-08T03:36:00Z",
+  "version": "2.4.3",
+  "notes": "CrackFlow v2.4.3 Production Release: Integrated GA4 & Desktop Analytics telemetry, toolbar visibility tracking, and updated updater signing key for seamless future auto-updates.",
+  "pub_date": "2026-12-23T16:57:01Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTZ1NMRXJHZ3NJUXluQ3BsRHo3UWtqeE5hY2w2WWNpTWJmR2sxUC9aOVZFQzJXd2NjWHlMK3hHTFFueVNER3dBYjFaY2tzQTg2SklQa2xkc0tCY1dkUXRkc3V4S2ZJS1FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0MTA5MDAzCWZpbGU6Q3JhY2tGbG93LVNldHVwLmV4ZQo0dk9LeDk4WE5SeDM1QTRZQ08yakNPU2ZBS2dsQnNkcXBneGtnR092YTk0NFAwbk43RmxHb3Ztc3gzN1prSXhwMlRvNGlJRWZHSERrQkw0cEthQXFBUT09Cg==",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUTk8xR0FQVnIwNzNIbnFjZ1J6aXNzbTBndXNaSjRMOVJsNkk5aUdETlFQTFl5NmFkSDZBSTRyU3hEdlZLN2J0MnN4SlNIM1FzMHRtZmZUa2p4VWhhZlR1cmpWbGcwamdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ0OTgwCWZpbGU64qCAXzIuNC4zX3g2NC1zZXR1cC5leGUKVGkyZmt4eFhycWlZZFM1d25nODJtcGwzMzViTldmR1VQK1h5dzNCKzlwVFViSEJGeDhyYUVIQUxoMTdqRXhGczB1VmZwaVpCeE94KzBJcnhGcS9oRHc9PQo=",
       "url": "https://raw.githubusercontent.com/jaydeepkale-21/crackflow.com_website/main/Implement%20Previous%20Instructions/public/downloads/CrackFlow-Setup.exe"
     }
   }
