@@ -57,7 +57,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   size = 24,
   variant = "app",
   className = "",
-  alt = "CrackFlow",
+  alt = "",
 }) => {
   const primarySrc =
     variant === "gold"

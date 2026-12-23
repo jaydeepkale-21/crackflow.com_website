@@ -44,6 +44,5 @@ Allow: /
 Sitemap: https://crackflow.com/sitemap.xml
 Sitemap: https://crackflow.com/video-sitemap.xml
 
-# Optional LLM Context Discovery
-# See https://llmstxt.org/
-LLM: https://crackflow.com/llms.txt
+# Optional LLM Context Discovery (see https://llmstxt.org/)
+# llms.txt URL: https://crackflow.com/llms.txt

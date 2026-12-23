@@ -18,26 +18,31 @@ export function Footer({ darkMode = false }: FooterProps) {
     {
       heading: "Product & Plans",
       links: [
-        { label: "Features", href: "/#features", isAnchor: true },
+        { label: "Features", href: "/features" },
+        { label: "Download (Windows)", href: "/download" },
         { label: "Pricing Details", href: "/pricing" },
-        { label: "How It Works", href: "/#how-it-works", isAnchor: true },
-        { label: "Competitor Comparison", href: "/#compare", isAnchor: true },
+        { label: "AI Coding Assistant", href: "/ai-coding-interview-assistant" },
+        { label: "Real-Time Copilot", href: "/real-time-interview-copilot" },
       ],
     },
     {
-      heading: "Legal & Policies",
+      heading: "Guides & Compare",
       links: [
-        { label: "Terms & Conditions", href: "/terms-and-conditions" },
-        { label: "Privacy Policy", href: "/privacy-policy" },
-        { label: "Refund & Cancellation Policy", href: "/refund-policy" },
-        { label: "Digital Delivery / Shipping Policy", href: "/shipping-policy" },
+        { label: "Interview Guides", href: "/guides" },
+        { label: "How to Use AI Live", href: "/guides/how-to-use-ai-in-real-time-interview" },
+        { label: "CrackFlow vs Parakeet AI", href: "/compare/crackflow-vs-parakeet-ai" },
+        { label: "CrackFlow vs Final Round AI", href: "/compare/crackflow-vs-final-round-ai" },
       ],
     },
     {
-      heading: "Company & Support",
+      heading: "Legal & Support",
       links: [
         { label: "About Us", href: "/about" },
         { label: "Contact Us", href: "/contact" },
+        { label: "Privacy Policy", href: "/privacy-policy" },
+        { label: "Terms & Conditions", href: "/terms-and-conditions" },
+        { label: "Refund Policy", href: "/refund-policy" },
+        { label: "Digital Delivery Policy", href: "/shipping-policy" },
       ],
     },
   ];

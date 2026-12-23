@@ -10,7 +10,25 @@ export interface RouteMeta {
   isHome?: boolean;
 }
 
+import { SEO_PAGES } from "../../data/seoPages";
+
 const SITE_URL = "https://crackflow.com";
+
+const DYNAMIC_SEO_META: Record<string, RouteMeta> = Object.fromEntries(
+  SEO_PAGES.map((p) => [
+    p.path,
+    {
+      path: p.path,
+      title: p.seoTitle,
+      description: p.description,
+      canonical: `${SITE_URL}${p.path}`,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      ogTitle: p.ogTitle,
+      ogDescription: p.ogDescription,
+      breadcrumbName: p.breadcrumbName,
+    },
+  ])
+);
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   "/": {
@@ -135,5 +153,5 @@ export const ROUTE_META: Record<string, RouteMeta> = {
 
 export function getRouteMeta(pathname: string): RouteMeta {
   const normalized = pathname !== "/" ? pathname.replace(/\/+$/, "") : "/";
-  return ROUTE_META[normalized] || ROUTE_META["/404"];
+  return ROUTE_META[normalized] || DYNAMIC_SEO_META[normalized] || ROUTE_META["/404"];
 }

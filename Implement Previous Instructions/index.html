@@ -57,6 +57,9 @@
     <!-- Web App Manifest -->
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Preload Hero LCP Poster Image -->
+    <link rel="preload" as="image" href="/videos/hero-preview-poster.webp" fetchpriority="high" />
+
     <!-- Typography (Google Fonts Manrope & DM Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -135,7 +138,7 @@
       "url": "https://crackflow.com/",
       "operatingSystem": "Windows 10, Windows 11",
       "applicationCategory": "BusinessApplication",
-      "softwareVersion": "2.4.2",
+      "softwareVersion": "2.4.4",
       "publisher": {
         "@id": "https://crackflow.com/#organization"
       },
@@ -357,9 +360,6 @@
       ]
     }
     </script>
-
-    <!-- Razorpay Checkout SDK -->
-    <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   </head>
 
   <body>

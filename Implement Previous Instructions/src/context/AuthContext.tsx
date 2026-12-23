@@ -19,6 +19,7 @@ import {
   reloadAndCheckVerification,
 } from "../services/auth";
 import { getMe, createCheckout, verifyRazorpayPayment, UserMeData } from "../services/api";
+import { loadRazorpayScript } from "../services/loadRazorpay";
 
 export interface PlanSelectResult {
   success: boolean;
@@ -144,16 +145,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     }
 
-    // 1. Razorpay Flow (Direct Modal)
+    // 1. Razorpay Flow (Direct Modal — lazily load SDK only when user starts checkout)
     if ("provider" in res.data && res.data.provider === "razorpay") {
       const rzpData = res.data;
+      const sdkLoaded = await loadRazorpayScript();
+      if (!sdkLoaded || !(window as any).Razorpay) {
+        const err = "Razorpay checkout SDK failed to load. Please check your connection and try again.";
+        return { success: false, error: err, message: err };
+      }
+
       return new Promise<PlanSelectResult>((resolve) => {
         const RazorpayClass = (window as any).Razorpay;
-        if (!RazorpayClass) {
-          const err = "Razorpay checkout SDK failed to load. Please refresh the page.";
-          resolve({ success: false, error: err, message: err });
-          return;
-        }
 
         const options = {
           key: rzpData.keyId,

@@ -27,6 +27,7 @@ const PrivacyPolicyPage = lazy(() => import("./pages/PrivacyPolicyPage").then((m
 const RefundPolicyPage = lazy(() => import("./pages/RefundPolicyPage").then((m) => ({ default: m.RefundPolicyPage })));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 const AdminPage = lazy(() => import("./pages/AdminPage").then((m) => ({ default: m.AdminPage })));
+const SeoLandingPage = lazy(() => import("./pages/SeoLandingPage").then((m) => ({ default: m.SeoLandingPage })));
 import {
   Zap,
   Download,
@@ -591,11 +592,18 @@ function Hero({ onGetStartedClick, darkMode }: HeroProps) {
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 width={1280}
                 height={720}
                 className="w-full h-full object-cover block"
-              />
+              >
+                <track
+                  kind="captions"
+                  src="/videos/hero-preview.vtt"
+                  srcLang="en"
+                  label="English description"
+                />
+              </video>
             </div>
           </div>
         </div>
@@ -1436,7 +1444,7 @@ function Testimonials({ darkMode }: { darkMode: boolean }) {
             className="flex flex-col gap-4 p-7 rounded-2xl"
             style={{ background: th.surface, border: `1px solid ${th.border}`, boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
           >
-            <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+            <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={13} fill={GOLD} color={GOLD} />
               ))}
@@ -2213,6 +2221,14 @@ export default function App() {
           />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/features" element={<SeoLandingPage path="/features" />} />
+          <Route path="/download" element={<SeoLandingPage path="/download" />} />
+          <Route path="/ai-coding-interview-assistant" element={<SeoLandingPage path="/ai-coding-interview-assistant" />} />
+          <Route path="/real-time-interview-copilot" element={<SeoLandingPage path="/real-time-interview-copilot" />} />
+          <Route path="/compare/crackflow-vs-parakeet-ai" element={<SeoLandingPage path="/compare/crackflow-vs-parakeet-ai" />} />
+          <Route path="/compare/crackflow-vs-final-round-ai" element={<SeoLandingPage path="/compare/crackflow-vs-final-round-ai" />} />
+          <Route path="/guides" element={<SeoLandingPage path="/guides" />} />
+          <Route path="/guides/how-to-use-ai-in-real-time-interview" element={<SeoLandingPage path="/guides/how-to-use-ai-in-real-time-interview" />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/shipping-policy" element={<DigitalDeliveryPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />
