@@ -583,7 +583,7 @@ function Hero({ onGetStartedClick, darkMode }: HeroProps) {
                 "0 0 24px 2px rgba(245, 197, 24, 0.28), 0 0 60px 10px rgba(255, 216, 74, 0.18), 0 18px 42px rgba(138, 101, 0, 0.12)",
             }}
           >
-            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#121418]">
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#121418] group">
               <video
                 src="/videos/hero-preview.mp4"
                 poster="/videos/hero-preview-poster.webp"
@@ -604,6 +604,26 @@ function Hero({ onGetStartedClick, darkMode }: HeroProps) {
                   label="English description"
                 />
               </video>
+
+              {/* Clickable full-frame tap target + subtle Watch on YouTube pill (opens YouTube without loading heavy iframe) */}
+              <a
+                href="https://www.youtube.com/watch?v=Ww79XDNy5AE"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch CrackFlow full demo on YouTube (opens in new tab)"
+                onClick={() =>
+                  trackEvent("ui_click", {
+                    element: "hero_video_youtube",
+                    video_id: "Ww79XDNy5AE",
+                  })
+                }
+                className="absolute inset-0 z-10 flex items-end justify-end p-2.5 no-underline cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#171A1F]/80 hover:bg-[#171A1F] text-white border border-white/15 backdrop-blur-sm shadow-lg transition-all duration-200 group-hover:scale-105">
+                  <Play size={11} className="fill-[#F5C518] text-[#F5C518]" />
+                  <span>Watch on YouTube</span>
+                </span>
+              </a>
             </div>
           </div>
         </div>
