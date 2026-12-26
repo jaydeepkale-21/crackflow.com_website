@@ -91,7 +91,7 @@ const ROUTES = [
           <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#FFF8D6;border:1px solid #F5E189;color:#735500;font-size:12px;font-weight:700;margin-bottom:20px;">
             Native Windows Desktop AI Copilot
           </div>
-          <h1 style="font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-0.03em;font-weight:800;margin:0 auto 18px;max-width:820px;color:#171A1F;">
+          <h1 style="font-size:clamp(2.75rem,6vw,4rem);line-height:1.1;letter-spacing:-0.025em;font-weight:800;margin:0 auto 18px;max-width:820px;color:#171A1F;">
             Your AI Copilot for <span style="color:#8A6500;">Real-Time</span> Interviews
           </h1>
           <p style="font-size:16px;color:#59616D;max-width:660px;margin:0 auto 28px;">

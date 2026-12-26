@@ -160,6 +160,8 @@ export function PrivacySliderSection({ darkMode = false }: PrivacySliderSectionP
             {/* Base layer: Clean Google Meet (CrackFlow Hidden) */}
             <img
               src="/assets/images/privacy-slider-hidden.webp"
+              srcSet="/assets/images/privacy-slider-hidden-648.webp 648w, /assets/images/privacy-slider-hidden.webp 1024w"
+              sizes="(max-width: 768px) calc(100vw - 40px), 1024px"
               alt="Google Meet interview workspace with CrackFlow hidden"
               width={1024}
               height={582}
@@ -181,6 +183,8 @@ export function PrivacySliderSection({ darkMode = false }: PrivacySliderSectionP
             >
               <img
                 src="/assets/images/privacy-slider-visible.webp"
+                srcSet="/assets/images/privacy-slider-visible-648.webp 648w, /assets/images/privacy-slider-visible.webp 1024w"
+                sizes="(max-width: 768px) calc(100vw - 40px), 1024px"
                 alt=""
                 width={1024}
                 height={582}
