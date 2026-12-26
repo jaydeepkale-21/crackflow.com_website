@@ -77,9 +77,9 @@ const ROUTES = [
     isHome: true,
     breadcrumbName: "Home",
     title:
-      "CrackFlow — AI Copilot for Real-Time Interviews | Live Technical & Behavioral Interview Assistant",
+      "CrackFlow — Real-Time AI Interview Assistant & Copilot",
     description:
-      "CrackFlow is a native Windows desktop AI interview assistant for real-time technical, coding, and behavioral interviews. Get live speech transcription, structured answers, and resume-grounded guidance in a private overlay.",
+      "Native Windows AI interview assistant with live speech transcription, coding screenshot help (Ctrl+H), and resume-grounded answers in a private overlay.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow — AI Copilot for Real-Time Interviews",
     ogDescription:
@@ -144,7 +144,7 @@ const ROUTES = [
     breadcrumbName: "Pricing",
     title: "Pricing & Plans (INR) | CrackFlow AI Interview Assistant",
     description:
-      "Explore CrackFlow pricing in INR: flexible 1 Hour (₹199), 6 Hours (₹499), and 24 Hours (₹999) interview packs plus Unlimited Monthly (₹999/mo) and Yearly Pass (₹4,999/yr) plans.",
+      "CrackFlow INR pricing: 1 Hour (₹199), 6 Hours (₹499), and 24 Hours (₹999) packs plus Unlimited Monthly (₹999/mo) and Yearly (₹4,999/yr) plans.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow Pricing — Flexible Interview Hour Packs & Unlimited Plans",
     ogDescription:
@@ -172,7 +172,7 @@ const ROUTES = [
     breadcrumbName: "About Us",
     title: "About CrackFlow | Native Desktop AI Interview Copilot Architecture",
     description:
-      "Learn how CrackFlow works, its native Windows desktop overlay architecture, real-time speech transcription, resume context grounding, ethical use standards, and verified operator details.",
+      "Learn how CrackFlow works: native Windows overlay, real-time speech transcription, resume context grounding, ethical use standards, and operator details.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "About CrackFlow — Architecture, Mission & Operator Transparency",
     ogDescription:
@@ -293,7 +293,7 @@ const ROUTES = [
     breadcrumbName: "Features",
     title: "CrackFlow Features | Real-Time AI Interview Assistant for Windows",
     description:
-      "Explore CrackFlow features: real-time speech transcription, AI that listens to interview questions and answers live, DSA coding capture (Ctrl+H), resume context grounding, and a private Windows overlay for Zoom, Google Meet, and Microsoft Teams.",
+      "Real-time speech transcription, live AI answers, Ctrl+H coding capture, resume grounding, and a private Windows overlay for Zoom, Meet, and Teams.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow Features — Real-Time AI Interview Assistant",
     ogDescription:
@@ -304,9 +304,11 @@ const ROUTES = [
         <h1>CrackFlow Features: Live Voice, Coding &amp; Private Overlay</h1>
         <p>CrackFlow is a native Windows desktop AI interview assistant that listens to interview questions and answers live inside a private overlay alongside Zoom, Google Meet, Microsoft Teams, and Webex.</p>
         <h2>Real-Time Speech Transcription &amp; Vertical Scroll Feed</h2>
-        <p>Continuous ChatGPT-style vertical Q&amp;A feed with a compact 'No question' noise status chip so brief filler never hides your previous answer.</p>
+        <p>Continuous ChatGPT-style vertical Q&amp;A feed keeps older answers visible above newer ones, with a compact 'No question' noise status chip so brief filler never hides your previous answer. Smart auto-scroll respects your reading position.</p>
         <h2>Screen Capture Coding &amp; System Design Assist</h2>
-        <p>Capture problem statements with Ctrl+H and press Ctrl+Enter for structured approaches, syntax-highlighted code, and Big-O complexity analysis.</p>
+        <p>Capture problem statements with Ctrl+H and press Ctrl+Enter for structured approaches, syntax-highlighted code blocks with Copy and Type utilities, and Big-O time and space complexity analysis.</p>
+        <h2>Resume Grounding &amp; Global Shortcuts</h2>
+        <p>Upload your PDF or DOCX resume and target job description so answers reflect your real projects. Use Ctrl+B to instantly show or hide the overlay and tune transparency from 30% to 100%.</p>
         <p><a href="/pricing">View INR Pricing</a> · <a href="/download">Download for Windows</a> · <a href="/ai-coding-interview-assistant">Coding Assistant</a></p>
       </main>
       ${footerHtml()}`,
@@ -317,7 +319,7 @@ const ROUTES = [
     breadcrumbName: "Download",
     title: "Download CrackFlow — Windows AI Interview Assistant (v2.4.4)",
     description:
-      "Download the native CrackFlow Windows 10/11 (64-bit) desktop AI interview assistant. Get instant real-time speech transcription, coding screenshot assist, resume context grounding, and signed auto-updates.",
+      "Download CrackFlow v2.4.4 for Windows 10/11 (64-bit). Live speech transcription, coding screenshot assist, resume grounding, and signed auto-updates.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "Download CrackFlow Desktop App for Windows 10/11",
     ogDescription:
@@ -327,6 +329,19 @@ const ROUTES = [
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>Download CrackFlow for Windows 10 &amp; 11</h1>
         <p>Install the signed CrackFlow Desktop v2.4.4 release for Windows 10 and Windows 11 (64-bit) with vertical Q&amp;A scroll feed, 'No question' noise chip, clean screenshot capture prompts, and verified automatic updates.</p>
+        <h2>System Requirements</h2>
+        <ul>
+          <li>Windows 10 or Windows 11 (64-bit). macOS support is in active development.</li>
+          <li>Active internet connection for encrypted speech transcription and AI responses.</li>
+          <li>CrackFlow account via crackflow.com to link your desktop session.</li>
+        </ul>
+        <h2>What's New in v2.4.4</h2>
+        <ul>
+          <li>Continuous vertical Q&amp;A scroll feed with smart top-of-answer auto-scroll.</li>
+          <li>Compact 'No question' chip prevents background noise from clearing previous answers.</li>
+          <li>Clean 'Screenshot captured — Press Ctrl + Enter for answer' prompt.</li>
+          <li>Signed automatic in-app updates for all v2.4.3+ installations.</li>
+        </ul>
         <p><a href="/">Open Dashboard &amp; Download</a> · <a href="/pricing">See Pricing Plans</a> · <a href="/features">Explore Features</a></p>
       </main>
       ${footerHtml()}`,
@@ -337,7 +352,7 @@ const ROUTES = [
     breadcrumbName: "AI Coding Interview Assistant",
     title: "AI Coding Interview Assistant | DSA, LeetCode & Technical Round Helper",
     description:
-      "Prepare and structure answers during technical coding interviews with CrackFlow. Capture questions with Ctrl+H, press Ctrl+Enter for clean code, approach explanations, and Big-O time/space complexity.",
+      "Structure coding interview answers with CrackFlow. Capture problems with Ctrl+H and press Ctrl+Enter for clean code, approach, and Big-O complexity.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "AI Coding Interview Assistant — CrackFlow Code Mode",
     ogDescription:
@@ -347,6 +362,17 @@ const ROUTES = [
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>AI Coding Interview Assistant for DSA &amp; Live Platforms</h1>
         <p>CrackFlow helps structure solutions during coding interviews on LeetCode, HackerRank, CodeSignal, and CoderPad with Ctrl+H screen capture, Ctrl+Enter solve, clean code blocks, and Big-O complexity analysis.</p>
+        <h2>Screen Capture to Structured Solution</h2>
+        <p>Capture one or multiple problem segments with Ctrl+H, then press Ctrl+Enter for a clear step-by-step approach, syntax-highlighted Java/Python/C++/JavaScript code, and time/space complexity breakdown.</p>
+        <h2>Combine Live Voice &amp; Coding Rounds</h2>
+        <p>Most technical interviews mix verbal follow-up questions with live coding. CrackFlow handles both voice questions and screen-captured coding problems inside the same continuous vertical scroll feed.</p>
+        <h2>Included Screen Solves by Plan</h2>
+        <ul>
+          <li>1 Hour Pack (₹199): 234 AI screen solves, valid 30 days.</li>
+          <li>6 Hours Pack (₹499): 587 AI screen solves, valid 90 days.</li>
+          <li>24 Hours Pack (₹999): 1,175 AI screen solves, valid 180 days.</li>
+          <li>Monthly (₹999/mo) &amp; Yearly (₹4,999/yr): Unlimited fair-use solves.</li>
+        </ul>
         <p><a href="/pricing">See Coding-Ready Plans</a> · <a href="/real-time-interview-copilot">Real-Time Copilot</a></p>
       </main>
       ${footerHtml()}`,
@@ -357,7 +383,7 @@ const ROUTES = [
     breadcrumbName: "Real-Time Interview Copilot",
     title: "Real-Time AI Interview Copilot | Live Speech-to-Text Interview Helper",
     description:
-      "Looking for an AI program that can listen and give responses in real time for interviews? CrackFlow captures live meeting audio on Windows and delivers concise, resume-grounded talking points in seconds.",
+      "Real-time Windows AI interview copilot that listens to live meeting audio and delivers concise, resume-grounded talking points in seconds.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "Real-Time AI Interview Copilot — CrackFlow Live",
     ogDescription:
@@ -366,7 +392,15 @@ const ROUTES = [
       ${headerNavHtml()}
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>Real-Time AI Interview Copilot That Listens Live</h1>
-        <p>Yes — CrackFlow listens to live interview audio on Windows when you start a session, transcribes questions in real time, and delivers concise, resume-grounded answers inside a private overlay.</p>
+        <p>Yes — CrackFlow listens to live interview audio on Windows when you explicitly start a session, transcribes questions in real time over encrypted TLS connections, and delivers concise, resume-grounded answers inside a private overlay.</p>
+        <h2>Why a Native Windows App Beats Browser Extensions</h2>
+        <ul>
+          <li>No tab dependency — works alongside Zoom, Microsoft Teams, Google Meet, and Webex.</li>
+          <li>Global keyboard shortcuts (Ctrl+H, Ctrl+Enter, Ctrl+B) work even when your IDE has focus.</li>
+          <li>Noise-resistant vertical scroll feed keeps your previous answer visible during filler speech.</li>
+        </ul>
+        <h2>Privacy-First Audio Processing</h2>
+        <p>Audio is captured only during sessions you start yourself, and raw audio is processed transiently for transcription rather than archived permanently. Upload your resume in the dashboard for grounded, personal talking points.</p>
         <p><a href="/download">Download for Windows</a> · <a href="/guides/how-to-use-ai-in-real-time-interview">Setup Guide</a></p>
       </main>
       ${footerHtml()}`,
@@ -377,7 +411,7 @@ const ROUTES = [
     breadcrumbName: "CrackFlow vs Parakeet AI",
     title: "CrackFlow vs Parakeet AI | Pricing, Windows Overlay & Feature Comparison",
     description:
-      "Compare CrackFlow vs Parakeet AI side by side: native Windows desktop overlay, real-time voice transcription, coding screenshot assist, transparent INR hour packs starting at ₹199, and privacy architecture.",
+      "Compare CrackFlow vs Parakeet AI: native Windows overlay, live voice transcription, coding screenshot assist, and INR packs starting at ₹199.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow vs Parakeet AI — Honest Feature & Pricing Comparison",
     ogDescription:
@@ -386,7 +420,20 @@ const ROUTES = [
       ${headerNavHtml()}
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>CrackFlow vs Parakeet AI (2026 Comparison)</h1>
-        <p>Side-by-side comparison of CrackFlow (native Windows 10/11 desktop app with transparent INR hour packs starting at ₹199) and Parakeet AI.</p>
+        <p>Side-by-side comparison of CrackFlow (native Windows 10/11 desktop app with transparent INR hour packs starting at ₹199) and Parakeet AI for real-time technical and behavioral interviews.</p>
+        <h2>Key Differences at a Glance</h2>
+        <table>
+          <thead><tr><th>Feature</th><th>CrackFlow</th><th>Parakeet AI</th></tr></thead>
+          <tbody>
+            <tr><td>Entry Pricing</td><td>Starts at ₹199 (1 Hour pack, 30 days)</td><td>Credit/subscription pricing (USD-based)</td></tr>
+            <tr><td>Local Billing (India)</td><td>INR via Razorpay + UPI/Cards</td><td>International currency billing</td></tr>
+            <tr><td>Desktop Architecture</td><td>Native Windows 10/11 (Tauri v2)</td><td>Web / desktop interview assistant</td></tr>
+            <tr><td>Q&amp;A Layout</td><td>Continuous vertical scroll + 'No question' chip</td><td>Live answer interface</td></tr>
+            <tr><td>Coding Screenshot Assist</td><td>Ctrl+H capture + Ctrl+Enter solve</td><td>Supported</td></tr>
+          </tbody>
+        </table>
+        <h2>About Screen-Share &amp; Screenshot Visibility</h2>
+        <p>Both desktop copilots use OS-level display-exclusion windowing techniques. No software tool can guarantee absolute invisibility across every OS, proctoring agent, or camera setup — always follow interview rules.</p>
         <p><a href="/pricing">View CrackFlow INR Pricing</a> · <a href="/compare/crackflow-vs-final-round-ai">CrackFlow vs Final Round AI</a></p>
       </main>
       ${footerHtml()}`,
@@ -397,7 +444,7 @@ const ROUTES = [
     breadcrumbName: "CrackFlow vs Final Round AI",
     title: "CrackFlow vs Final Round AI | Best Real-Time Interview Copilot Comparison",
     description:
-      "Compare CrackFlow vs Final Round AI: affordable INR interview hour packs (from ₹199) vs monthly subscriptions, lightweight Windows desktop overlay, live speech recognition, and coding screenshot solves.",
+      "Compare CrackFlow vs Final Round AI: flexible INR hour packs (from ₹199) vs monthly subscriptions, Windows overlay, voice AI, and coding solves.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow vs Final Round AI — Features, Pricing & Workflow",
     ogDescription:
@@ -406,7 +453,18 @@ const ROUTES = [
       ${headerNavHtml()}
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>CrackFlow vs Final Round AI (2026 Comparison)</h1>
-        <p>Compare flexible one-time INR interview packs (1 Hour ₹199, 6 Hours ₹499, 24 Hours ₹999) and a lightweight Windows desktop overlay against subscription-heavy platforms.</p>
+        <p>Compare flexible one-time INR interview packs (1 Hour ₹199, 6 Hours ₹499, 24 Hours ₹999) and a lightweight Windows desktop overlay against higher-cost USD subscription platforms.</p>
+        <h2>Flexible Packs vs Monthly Subscriptions</h2>
+        <p>Many candidates only have 2 to 6 hours of interviews over a few weeks. CrackFlow lets you buy a single pack valid for 30 to 180 days without a recurring charge, or choose Unlimited Monthly (₹999/mo) or Yearly (₹4,999/yr).</p>
+        <table>
+          <thead><tr><th>Feature</th><th>CrackFlow</th><th>Final Round AI</th></tr></thead>
+          <tbody>
+            <tr><td>Pay-As-You-Go Packs</td><td>Yes — ₹199 (1h), ₹499 (6h), ₹999 (24h)</td><td>Primarily subscription plans (USD)</td></tr>
+            <tr><td>Unlimited Monthly</td><td>₹999/month (fair use applies)</td><td>Higher-tier USD monthly pricing</td></tr>
+            <tr><td>Live Noise Handling</td><td>Compact 'No question' chip + vertical scroll</td><td>Standard live transcript view</td></tr>
+            <tr><td>Coding Screenshot Assist</td><td>Ctrl+H capture + Ctrl+Enter solution</td><td>Supported</td></tr>
+          </tbody>
+        </table>
         <p><a href="/pricing">See CrackFlow Pricing</a> · <a href="/compare/crackflow-vs-parakeet-ai">CrackFlow vs Parakeet AI</a></p>
       </main>
       ${footerHtml()}`,
@@ -417,7 +475,7 @@ const ROUTES = [
     breadcrumbName: "Guides",
     title: "CrackFlow Guides | Technical & Real-Time AI Interview Resources",
     description:
-      "Practical guides on preparing for technical interviews, setting up real-time AI interview assistants on Windows, coding interview workflows, and choosing the right interview copilot.",
+      "Practical guides for technical interviews, Windows AI interview assistant setup, coding workflows, and choosing the right interview copilot.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow Guides — Real-Time & Technical Interview Prep",
     ogDescription:
@@ -426,11 +484,14 @@ const ROUTES = [
       ${headerNavHtml()}
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>Interview Guides &amp; Real-Time AI Resources</h1>
+        <p>Practical, honest guides built around real Windows interview workflows — covering live voice setup, coding rounds, resume grounding, and tool comparisons without hype or fabricated claims.</p>
+        <h2>Featured Resources</h2>
         <ul>
-          <li><a href="/guides/how-to-use-ai-in-real-time-interview">How to Use an AI Assistant in a Real-Time Interview</a></li>
-          <li><a href="/ai-coding-interview-assistant">AI Coding Interview Assistant Guide</a></li>
-          <li><a href="/compare/crackflow-vs-parakeet-ai">CrackFlow vs Parakeet AI</a></li>
-          <li><a href="/compare/crackflow-vs-final-round-ai">CrackFlow vs Final Round AI</a></li>
+          <li><a href="/guides/how-to-use-ai-in-real-time-interview">How to Use an AI Assistant in a Real-Time Interview</a> — audio setup, shortcuts, and natural answer pacing on Windows 10/11.</li>
+          <li><a href="/ai-coding-interview-assistant">AI Coding Interview Assistant Guide</a> — DSA, LeetCode, HackerRank, and Big-O complexity workflows.</li>
+          <li><a href="/real-time-interview-copilot">Real-Time Interview Copilot Overview</a> — low-latency live transcription and private overlay architecture.</li>
+          <li><a href="/compare/crackflow-vs-parakeet-ai">CrackFlow vs Parakeet AI</a> — pricing, INR hour packs, and feature comparison.</li>
+          <li><a href="/compare/crackflow-vs-final-round-ai">CrackFlow vs Final Round AI</a> — flexible hour packs vs monthly subscriptions.</li>
         </ul>
       </main>
       ${footerHtml()}`,
@@ -441,7 +502,7 @@ const ROUTES = [
     breadcrumbName: "How to Use AI in Real-Time Interview",
     title: "How to Use AI in a Real-Time Interview | Windows Setup & Best Practices",
     description:
-      "Learn how to set up and use a real-time AI interview assistant responsibly on Windows: clean audio routing, resume grounding, keyboard shortcuts (Ctrl+H, Ctrl+Enter, Ctrl+B), and natural answer pacing.",
+      "Set up and use an AI interview assistant on Windows: clean audio routing, resume grounding, Ctrl+H/Enter/B shortcuts, and natural pacing.",
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "How to Use AI in a Real-Time Interview (Step-by-Step Guide)",
     ogDescription:
@@ -450,8 +511,18 @@ const ROUTES = [
       ${headerNavHtml()}
       <main id="main-content" style="max-width:1100px;margin:0 auto;padding:40px 24px;line-height:1.6;">
         <h1>How to Use an AI Assistant in a Real-Time Interview</h1>
-        <p>Step-by-step Windows setup checklist: upload your resume, run a 60-second audio check, learn Ctrl+H / Ctrl+Enter / Ctrl+B shortcuts, and use concise talking points naturally.</p>
-        <p><a href="/download">Download CrackFlow</a> · <a href="/real-time-interview-copilot">Real-Time Copilot</a></p>
+        <p>A practical Windows setup checklist so your audio, shortcuts, and talking points stay smooth during live technical and behavioral rounds.</p>
+        <h2>1. Prepare Before the Call Starts</h2>
+        <ul>
+          <li>Upload your latest PDF or DOCX resume and target job description in the CrackFlow dashboard.</li>
+          <li>Run a 60-second audio check to confirm clean microphone and system audio routing.</li>
+          <li>Practice Ctrl+H (capture problem), Ctrl+Enter (solve), and Ctrl+B (toggle overlay visibility).</li>
+        </ul>
+        <h2>2. Speak Naturally — Never Read Word-for-Word</h2>
+        <p>Use CrackFlow's vertical Q&amp;A feed as concise cue cards: scan the bold approach line, answer in your own words, and connect examples back to your real projects. Use the Regenerate button in the header whenever you want a shorter variation.</p>
+        <h2>3. Respect Platform &amp; Employer Guidelines</h2>
+        <p>Always review interview and assessment rules before joining. Use CrackFlow responsibly for preparation, mock practice, thought organization, and permitted technical assistance.</p>
+        <p><a href="/download">Download CrackFlow</a> · <a href="/real-time-interview-copilot">Real-Time Copilot</a> · <a href="/pricing">View Pricing</a></p>
       </main>
       ${footerHtml()}`,
   },

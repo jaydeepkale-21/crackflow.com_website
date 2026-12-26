@@ -60,7 +60,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "CrackFlow Features: Live Voice, Coding & Private Overlay",
     seoTitle: "CrackFlow Features | Real-Time AI Interview Assistant for Windows",
     description:
-      "Explore CrackFlow features: real-time speech transcription, AI that listens to interview questions and answers live, DSA coding capture (Ctrl+H), resume context grounding, and a private Windows overlay for Zoom, Google Meet, and Microsoft Teams.",
+      "Real-time speech transcription, live AI answers, Ctrl+H coding capture, resume grounding, and a private Windows overlay for Zoom, Meet, and Teams.",
     ogTitle: "CrackFlow Features — Real-Time AI Interview Assistant",
     ogDescription:
       "Live speech-to-text transcription, coding & system design help, resume grounding, and keyboard-first overlay controls for Windows 10 & 11.",
@@ -175,7 +175,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "Download CrackFlow for Windows 10 & 11",
     seoTitle: "Download CrackFlow — Windows AI Interview Assistant (v2.4.4)",
     description:
-      "Download the native CrackFlow Windows 10/11 (64-bit) desktop AI interview assistant. Get instant real-time speech transcription, coding screenshot assist, resume context grounding, and signed auto-updates.",
+      "Download CrackFlow v2.4.4 for Windows 10/11 (64-bit). Live speech transcription, coding screenshot assist, resume grounding, and signed auto-updates.",
     ogTitle: "Download CrackFlow Desktop App for Windows 10/11",
     ogDescription:
       "Native Windows 10 & 11 real-time AI interview copilot with live voice capture, Ctrl+H screen solve, and automatic updates.",
@@ -274,7 +274,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "AI Coding Interview Assistant for DSA & Live Platforms",
     seoTitle: "AI Coding Interview Assistant | DSA, LeetCode & Technical Round Helper",
     description:
-      "Prepare and structure answers during technical coding interviews with CrackFlow. Capture questions with Ctrl+H, press Ctrl+Enter for clean code, approach explanations, and Big-O time/space complexity.",
+      "Structure coding interview answers with CrackFlow. Capture problems with Ctrl+H and press Ctrl+Enter for clean code, approach, and Big-O complexity.",
     ogTitle: "AI Coding Interview Assistant — CrackFlow Code Mode",
     ogDescription:
       "Fast approach outlines, syntax-highlighted code, and complexity analysis for technical interviews on Windows.",
@@ -358,7 +358,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "Real-Time AI Interview Copilot That Listens Live",
     seoTitle: "Real-Time AI Interview Copilot | Live Speech-to-Text Interview Helper",
     description:
-      "Looking for an AI program that can listen and give responses in real time for interviews? CrackFlow captures live meeting audio on Windows and delivers concise, resume-grounded talking points in seconds.",
+      "Real-time Windows AI interview copilot that listens to live meeting audio and delivers concise, resume-grounded talking points in seconds.",
     ogTitle: "Real-Time AI Interview Copilot — CrackFlow Live",
     ogDescription:
       "Low-latency speech recognition + resume-aware AI responses inside a private Windows desktop overlay.",
@@ -435,7 +435,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "CrackFlow vs Parakeet AI (2026 Comparison)",
     seoTitle: "CrackFlow vs Parakeet AI | Pricing, Windows Overlay & Feature Comparison",
     description:
-      "Compare CrackFlow vs Parakeet AI side by side: native Windows desktop overlay, real-time voice transcription, coding screenshot assist, transparent INR hour packs starting at ₹199, and privacy architecture.",
+      "Compare CrackFlow vs Parakeet AI: native Windows overlay, live voice transcription, coding screenshot assist, and INR packs starting at ₹199.",
     ogTitle: "CrackFlow vs Parakeet AI — Honest Feature & Pricing Comparison",
     ogDescription:
       "See how CrackFlow's pay-as-you-go INR interview packs and native Windows desktop copilot compare with Parakeet AI.",
@@ -515,7 +515,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "CrackFlow vs Final Round AI (2026 Comparison)",
     seoTitle: "CrackFlow vs Final Round AI | Best Real-Time Interview Copilot Comparison",
     description:
-      "Compare CrackFlow vs Final Round AI: affordable INR interview hour packs (from ₹199) vs monthly subscriptions, lightweight Windows desktop overlay, live speech recognition, and coding screenshot solves.",
+      "Compare CrackFlow vs Final Round AI: flexible INR hour packs (from ₹199) vs monthly subscriptions, Windows overlay, voice AI, and coding solves.",
     ogTitle: "CrackFlow vs Final Round AI — Features, Pricing & Workflow",
     ogDescription:
       "Side-by-side comparison of CrackFlow and Final Round AI for real-time technical and behavioral interviews.",
@@ -583,7 +583,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "Interview Guides & Real-Time AI Resources",
     seoTitle: "CrackFlow Guides | Technical & Real-Time AI Interview Resources",
     description:
-      "Practical guides on preparing for technical interviews, setting up real-time AI interview assistants on Windows, coding interview workflows, and choosing the right interview copilot.",
+      "Practical guides for technical interviews, Windows AI interview assistant setup, coding workflows, and choosing the right interview copilot.",
     ogTitle: "CrackFlow Guides — Real-Time & Technical Interview Prep",
     ogDescription:
       "Step-by-step guides to help you get the most out of technical and behavioral interviews.",
@@ -653,7 +653,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "How to Use an AI Assistant in a Real-Time Interview",
     seoTitle: "How to Use AI in a Real-Time Interview | Windows Setup & Best Practices",
     description:
-      "Learn how to set up and use a real-time AI interview assistant responsibly on Windows: clean audio routing, resume grounding, keyboard shortcuts (Ctrl+H, Ctrl+Enter, Ctrl+B), and natural answer pacing.",
+      "Set up and use an AI interview assistant on Windows: clean audio routing, resume grounding, Ctrl+H/Enter/B shortcuts, and natural pacing.",
     ogTitle: "How to Use AI in a Real-Time Interview (Step-by-Step Guide)",
     ogDescription:
       "Practical checklist for setting up live speech transcription, resume context, and shortcuts on Windows 10/11.",

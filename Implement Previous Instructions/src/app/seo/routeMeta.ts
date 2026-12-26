@@ -34,9 +34,9 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   "/": {
     path: "/",
     title:
-      "CrackFlow — AI Copilot for Real-Time Interviews | Live Technical & Behavioral Interview Assistant",
+      "CrackFlow — Real-Time AI Interview Assistant & Copilot",
     description:
-      "CrackFlow is a native Windows desktop AI interview assistant for real-time technical, coding, and behavioral interviews. Get live speech transcription, structured answers, and resume-grounded guidance in a private overlay.",
+      "Native Windows AI interview assistant with live speech transcription, coding screenshot help (Ctrl+H), and resume-grounded answers in a private overlay.",
     canonical: `${SITE_URL}/`,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow — AI Copilot for Real-Time Interviews",
@@ -49,7 +49,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: "/pricing",
     title: "Pricing & Plans (INR) | CrackFlow AI Interview Assistant",
     description:
-      "Explore CrackFlow pricing in INR: flexible 1 Hour (₹199), 6 Hours (₹499), and 24 Hours (₹999) interview packs plus Unlimited Monthly (₹999/mo) and Yearly Pass (₹4,999/yr) plans.",
+      "CrackFlow INR pricing: 1 Hour (₹199), 6 Hours (₹499), and 24 Hours (₹999) packs plus Unlimited Monthly (₹999/mo) and Yearly (₹4,999/yr) plans.",
     canonical: `${SITE_URL}/pricing`,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "CrackFlow Pricing — Flexible Interview Hour Packs & Unlimited Plans",
@@ -61,7 +61,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     path: "/about",
     title: "About CrackFlow | Native Desktop AI Interview Copilot Architecture",
     description:
-      "Learn how CrackFlow works, its native Windows desktop overlay architecture, real-time speech transcription, resume context grounding, ethical use standards, and verified operator details.",
+      "Learn how CrackFlow works: native Windows overlay, real-time speech transcription, resume context grounding, ethical use standards, and operator details.",
     canonical: `${SITE_URL}/about`,
     robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     ogTitle: "About CrackFlow — Architecture, Mission & Operator Transparency",
