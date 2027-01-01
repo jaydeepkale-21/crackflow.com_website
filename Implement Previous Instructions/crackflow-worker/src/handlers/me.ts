@@ -172,15 +172,21 @@ export async function handleMe(
   );
 
   const userEmail = decodedToken.email || profile?.email || "";
-  if (env.BREVO_API_KEY && userEmail && profile && !profile.welcomeEmailSent) {
+  if (env.BREVO_API_KEY && userEmail && !profile?.welcomeEmailSent) {
     const nowIso = new Date().toISOString();
+    if (profile) {
+      profile.welcomeEmailSent = true;
+      updateCachedEntitlement(uid, profile);
+    }
     const welcomeTask = updateUserInFirestore(
       uid,
       { welcomeEmailSent: true, welcomeEmailSentAt: nowIso },
       env
     )
       .then(() => sendWelcomeEmail(userEmail, profile?.displayName || decodedToken.name, env))
-      .catch(() => {});
+      .catch((err) => {
+        console.error(`[Welcome Email] Error for ${uid}:`, err?.message || err);
+      });
     if (ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(welcomeTask);
     }

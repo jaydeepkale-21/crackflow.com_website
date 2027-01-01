@@ -70,7 +70,7 @@ export async function sendBrevoEmail(
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
-      console.warn(`[Brevo] Failed (${res.status}) sending to ${payload.toEmail}:`, errText.slice(0, 200));
+      console.error(`[Brevo] Failed (${res.status}) sending to ${payload.toEmail}:`, errText.slice(0, 300));
       return false;
     }
     return true;
