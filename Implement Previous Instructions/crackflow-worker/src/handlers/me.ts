@@ -178,12 +178,25 @@ export async function handleMe(
       profile.welcomeEmailSent = true;
       updateCachedEntitlement(uid, profile);
     }
-    const welcomeTask = updateUserInFirestore(
-      uid,
-      { welcomeEmailSent: true, welcomeEmailSentAt: nowIso },
+    const welcomeTask = sendWelcomeEmail(
+      userEmail,
+      profile?.displayName || decodedToken.name,
       env
     )
-      .then(() => sendWelcomeEmail(userEmail, profile?.displayName || decodedToken.name, env))
+      .then((sent) => {
+        if (sent) {
+          return updateUserInFirestore(
+            uid,
+            { welcomeEmailSent: true, welcomeEmailSentAt: nowIso },
+            env
+          );
+        }
+        // Reset in-memory flag if Brevo rejected so next request can retry
+        if (profile) {
+          profile.welcomeEmailSent = false;
+          updateCachedEntitlement(uid, profile);
+        }
+      })
       .catch((err) => {
         console.error(`[Welcome Email] Error for ${uid}:`, err?.message || err);
       });
