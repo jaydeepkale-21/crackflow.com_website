@@ -23,8 +23,8 @@ describe("Unit: Plans & Billing Logic", () => {
 
     // Default Selected Panel (Interview Hours)
     expect(screen.getByRole("heading", { name: "Interview Hours" })).toBeInTheDocument();
-    expect(screen.getByText("1 Hour")).toBeInTheDocument();
-    expect(screen.getByText("₹199")).toBeInTheDocument();
+    expect(screen.getByText("Free Trial")).toBeInTheDocument();
+    expect(screen.getByText("₹0")).toBeInTheDocument();
     expect(screen.getByText("6 Hours")).toBeInTheDocument();
     expect(screen.getByText("₹499")).toBeInTheDocument();
     expect(screen.getByText("Most Popular")).toBeInTheDocument();
@@ -92,15 +92,15 @@ describe("Unit: Plans & Billing Logic", () => {
     // Initially 6 Hours is selected
     expect(screen.getByRole("button", { name: "Upgrade to 6 Hours · ₹499" })).toBeInTheDocument();
 
-    // Click "1 Hour" row
-    fireEvent.click(screen.getByText("1 Hour"));
-    expect(screen.getByRole("button", { name: "Upgrade to 1 Hour · ₹199" })).toBeInTheDocument();
+    // Click "Free Trial" row
+    fireEvent.click(screen.getByText("Free Trial"));
+    expect(screen.getByRole("button", { name: "Start Free Trial · ₹0" })).toBeInTheDocument();
 
     // Click the dynamic CTA button
-    fireEvent.click(screen.getByRole("button", { name: "Upgrade to 1 Hour · ₹199" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start Free Trial · ₹0" }));
 
     await waitFor(() => {
-      expect(mockSelectPlan).toHaveBeenCalledWith("INTERVIEW_1H");
+      expect(mockSelectPlan).toHaveBeenCalledWith("FREE_TRIAL");
     });
   });
 
@@ -113,12 +113,14 @@ describe("Unit: Plans & Billing Logic", () => {
 
     render(<PlansPage onSelectPlan={vi.fn()} />);
 
-    // Initially Total is active
-    expect(screen.getAllByText("/ total").length).toBe(3);
+    // Initially Total is active (Free Trial uses / 7 days, paid packs use / total)
+    expect(screen.getAllByText("/ total").length).toBe(2);
+    expect(screen.getByText("/ 7 days")).toBeInTheDocument();
 
     // Click "Per hour"
     fireEvent.click(screen.getByRole("button", { name: "Per hour" }));
-    expect(screen.getAllByText("/ hr").length).toBe(3);
+    expect(screen.getAllByText("/ hr").length).toBe(2);
+    expect(screen.getByText("/ free")).toBeInTheDocument();
     expect(screen.getByText("₹83")).toBeInTheDocument();
   });
 

@@ -14,6 +14,7 @@ import {
   runStructuredQuery,
 } from "./firestore";
 import { getPricingConfig } from "../config/pricing";
+import { DEFAULT_TRIAL_CONFIG } from "../config/plans";
 
 // Bounded 30s server cache for expensive admin overview aggregations
 let overviewCache: { key: string; data: any; expiresAt: number } | null = null;
@@ -305,6 +306,7 @@ const DEFAULT_ADMIN_SETTINGS: AdminSettingsDoc = {
   apiUsageAlertThreshold: 5000,
   dailyCostAlertUsd: 25,
   dataRetentionDays: 90,
+  trialConfig: DEFAULT_TRIAL_CONFIG,
 };
 
 export async function getAdminSettings(env: Env): Promise<AdminSettingsDoc> {
@@ -313,6 +315,10 @@ export async function getAdminSettings(env: Env): Promise<AdminSettingsDoc> {
   return {
     ...DEFAULT_ADMIN_SETTINGS,
     ...(doc || {}),
+    trialConfig: {
+      ...DEFAULT_TRIAL_CONFIG,
+      ...(doc?.trialConfig || {}),
+    },
   };
 }
 
@@ -322,6 +328,37 @@ export async function saveAdminSettings(
   env: Env
 ): Promise<AdminSettingsDoc> {
   const current = await getAdminSettings(env);
+  const currentTrial = current.trialConfig || DEFAULT_TRIAL_CONFIG;
+  const incomingTrial = updates.trialConfig;
+  const nextTrial = incomingTrial
+    ? {
+        enabled:
+          typeof incomingTrial.enabled === "boolean"
+            ? incomingTrial.enabled
+            : currentTrial.enabled,
+        durationSeconds:
+          typeof incomingTrial.durationSeconds === "number"
+            ? Math.max(60, Math.min(7200, Math.round(incomingTrial.durationSeconds)))
+            : currentTrial.durationSeconds,
+        screenSolvesQuota:
+          typeof incomingTrial.screenSolvesQuota === "number"
+            ? Math.max(0, Math.min(500, Math.round(incomingTrial.screenSolvesQuota)))
+            : currentTrial.screenSolvesQuota,
+        validityDays:
+          typeof incomingTrial.validityDays === "number"
+            ? Math.max(1, Math.min(90, Math.round(incomingTrial.validityDays)))
+            : currentTrial.validityDays,
+        cooldownDays:
+          typeof incomingTrial.cooldownDays === "number"
+            ? Math.max(1, Math.min(365, Math.round(incomingTrial.cooldownDays)))
+            : currentTrial.cooldownDays,
+        requireDeviceCheck:
+          typeof incomingTrial.requireDeviceCheck === "boolean"
+            ? incomingTrial.requireDeviceCheck
+            : currentTrial.requireDeviceCheck,
+      }
+    : currentTrial;
+
   const next: AdminSettingsDoc = {
     reportingTimezone: updates.reportingTimezone || current.reportingTimezone,
     apiUsageAlertThreshold:
@@ -336,6 +373,7 @@ export async function saveAdminSettings(
       typeof updates.dataRetentionDays === "number"
         ? Math.max(7, Math.min(365, updates.dataRetentionDays))
         : current.dataRetentionDays,
+    trialConfig: nextTrial,
     updatedAt: new Date().toISOString(),
     updatedByUid: adminUid,
   };

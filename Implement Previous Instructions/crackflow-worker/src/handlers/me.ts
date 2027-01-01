@@ -5,7 +5,10 @@ import {
   DEFAULT_MONTHLY_FAIR_USE_SECONDS,
   DEFAULT_YEARLY_FAIR_USE_SECONDS,
   DEFAULT_LIFETIME_FAIR_USE_SECONDS,
+  DEFAULT_TRIAL_CONFIG,
 } from "../config/plans";
+import { getAdminSettings } from "../lib/adminStore";
+import { computeTrialEligibility } from "./trial";
 import { getCachedProfile, updateCachedEntitlement } from "../middleware/auth";
 
 export async function handleMe(
@@ -37,7 +40,7 @@ export async function handleMe(
 
   const isPack =
     profile?.accessType === "pack" ||
-    ["interview_1h", "interview_6h", "interview_24h"].includes(planTier);
+    ["free_trial", "interview_1h", "interview_6h", "interview_24h"].includes(planTier);
   const isSub =
     profile?.accessType === "subscription" ||
     ["monthly", "yearly", "starter", "pro", "lifetime"].includes(planTier);
@@ -69,7 +72,9 @@ export async function handleMe(
     hasActiveAccess = remainingSeconds > 0 && !isPackExpired;
 
     const packId = profile?.packProductId as PackProductId | undefined;
-    if (packId && PACK_CONFIGS[packId]) {
+    if (planTier === "free_trial") {
+      displayPlan = "Free Trial";
+    } else if (packId && PACK_CONFIGS[packId]) {
       displayPlan = PACK_CONFIGS[packId].displayName;
     } else if (planTier === "interview_1h") {
       displayPlan = "1 Hour";
@@ -126,7 +131,7 @@ export async function handleMe(
 
   if (isPack) {
     if (screenSolvesTotal === 0 && profile?.screenSolvesRemaining === undefined) {
-      const defaultQuota = planTier === "interview_1h" ? 234 : planTier === "interview_6h" ? 587 : planTier === "interview_24h" ? 1175 : 0;
+      const defaultQuota = planTier === "free_trial" ? 5 : planTier === "interview_1h" ? 234 : planTier === "interview_6h" ? 587 : planTier === "interview_24h" ? 1175 : 0;
       screenSolvesTotal = defaultQuota;
       screenSolvesRemaining = Math.max(0, defaultQuota - screenSolvesUsed);
     }
@@ -157,6 +162,13 @@ export async function handleMe(
     screenshotQuotaResetsAt = isLifetime ? null : (profile?.currentPeriodEnd || null);
   }
 
+  const settings = await getAdminSettings(env).catch(() => ({ trialConfig: DEFAULT_TRIAL_CONFIG }));
+  const trialEligibility = computeTrialEligibility(
+    profile || null,
+    settings.trialConfig || DEFAULT_TRIAL_CONFIG,
+    now
+  );
+
   const responseData: UserMeResponse = {
     uid,
     email: decodedToken.email || profile?.email || "",
@@ -175,6 +187,10 @@ export async function handleMe(
     isUnlimitedSolves,
     screenshotAccessAllowed,
     screenshotQuotaResetsAt,
+    trialEligible: trialEligibility.eligible,
+    trialNextEligibleAt: trialEligibility.nextEligibleAt,
+    trialClaimed: Boolean(profile?.trialClaimed),
+    trialCount: profile?.trialCount || 0,
   };
 
   return new Response(JSON.stringify(responseData), {

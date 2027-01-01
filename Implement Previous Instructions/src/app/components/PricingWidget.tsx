@@ -20,13 +20,14 @@ interface PlanItem {
 
 const HOURS_PLANS: PlanItem[] = [
   {
-    id: "INTERVIEW_1H",
-    name: "1 Hour",
-    meta: "234 AI Screen Solves · Valid 30 days",
-    totalPrice: "₹199",
-    totalSuffix: "/ total",
-    perUnitPrice: "₹199",
-    perUnitSuffix: "/ hr",
+    id: "FREE_TRIAL",
+    name: "Free Trial",
+    badge: "Free",
+    meta: "10 Mins Live · 5 AI Screen Solves · Renews every 7 days",
+    totalPrice: "₹0",
+    totalSuffix: "/ 7 days",
+    perUnitPrice: "₹0",
+    perUnitSuffix: "/ free",
   },
   {
     id: "INTERVIEW_6H",
@@ -107,7 +108,15 @@ export const PricingWidget: React.FC<PricingWidgetProps> = ({
   const selectedPlan =
     currentPlans.find((p) => p.id === currentSelectedId) || currentPlans[0];
 
-  const isCurrentPlanSelected = isAuthenticated && currentPlanTier === selectedPlan.id;
+  const isCurrentPlanSelected =
+    isAuthenticated &&
+    (currentPlanTier === selectedPlan.id ||
+      (selectedPlan.id === "FREE_TRIAL" && currentPlanTier === "free_trial"));
+  const isTrialCooldown =
+    isAuthenticated &&
+    selectedPlan.id === "FREE_TRIAL" &&
+    backendUser?.trialEligible === false &&
+    Boolean(backendUser?.trialNextEligibleAt);
   const isLoading = loadingPlanId === selectedPlan.id;
 
   const handleSelectRow = (planId: PlanId) => {
@@ -123,12 +132,20 @@ export const PricingWidget: React.FC<PricingWidgetProps> = ({
     if (isLoading) {
       return (
         <>
-          <Loader2 className="w-4 h-4 animate-spin" /> Opening Checkout...
+          <Loader2 className="w-4 h-4 animate-spin" />{" "}
+          {selectedPlan.id === "FREE_TRIAL" ? "Activating Trial..." : "Opening Checkout..."}
         </>
       );
     }
     if (isCurrentPlanSelected) {
       return "Current Plan";
+    }
+    if (isTrialCooldown && backendUser?.trialNextEligibleAt) {
+      const dateStr = new Date(backendUser.trialNextEligibleAt).toLocaleDateString();
+      return `Free Trial Available on ${dateStr}`;
+    }
+    if (selectedPlan.id === "FREE_TRIAL") {
+      return "Start Free Trial · ₹0";
     }
     if (isHours) {
       return `Upgrade to ${selectedPlan.name} · ${selectedPlan.totalPrice}`;

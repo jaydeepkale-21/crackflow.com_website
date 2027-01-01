@@ -102,7 +102,7 @@ export function PricingPage() {
           </div>
           <div className="space-y-3 text-xs md:text-sm text-[#59616D] leading-relaxed">
             <p>
-              CrackFlow offers both <strong>cumulative one-time Interview Hour Packs</strong> (1 Hour, 6 Hours, and 24 Hours) and <strong>recurring Unlimited Subscriptions</strong> (Monthly and Yearly Pass).
+              CrackFlow offers a <strong>Free Trial</strong> (10 minutes live + 5 AI screen solves, re-claimable every 7 days), <strong>cumulative one-time Interview Hour Packs</strong> (6 Hours and 24 Hours), and <strong>recurring Unlimited Subscriptions</strong> (Monthly and Yearly Pass).
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <li>
@@ -131,7 +131,7 @@ export function PricingPage() {
               <thead className="bg-[#F4F4F0] text-[#171A1F]">
                 <tr>
                   <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Plan Detail</th>
-                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">1 Hour</th>
+                  <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Free Trial</th>
                   <th className="p-3.5 border-b border-[#E5E7EB] font-bold">6 Hours</th>
                   <th className="p-3.5 border-b border-[#E5E7EB] font-bold">24 Hours</th>
                   <th className="p-3.5 border-b border-[#E5E7EB] font-bold">Monthly</th>
@@ -141,7 +141,7 @@ export function PricingPage() {
               <tbody className="divide-y divide-[#E5E7EB] text-[#59616D]">
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Price (INR)</td>
-                  <td className="p-3.5">₹199 one-time</td>
+                  <td className="p-3.5">₹0 (Free, 7-day return)</td>
                   <td className="p-3.5">₹499 one-time</td>
                   <td className="p-3.5">₹999 one-time</td>
                   <td className="p-3.5">₹999 / month</td>
@@ -149,15 +149,15 @@ export function PricingPage() {
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Billing Type</td>
-                  <td className="p-3.5">One-time pack</td>
-                  <td className="p-3.5">One-time pack</td>
-                  <td className="p-3.5">One-time pack</td>
+                  <td className="p-3.5">Free trial (no card)</td>
+                  <td className="p-3.5">Free trial (no card)</td>
+                  <td className="p-3.5">Free trial (no card)</td>
                   <td className="p-3.5">Recurring monthly</td>
                   <td className="p-3.5">Recurring annual</td>
                 </tr>
                 <tr>
                   <td className="p-3.5 font-medium text-[#171A1F]">Validity / Cycle</td>
-                  <td className="p-3.5">30 days</td>
+                  <td className="p-3.5">7 days (re-claimable)</td>
                   <td className="p-3.5">90 days</td>
                   <td className="p-3.5">180 days</td>
                   <td className="p-3.5">Every 30 days</td>

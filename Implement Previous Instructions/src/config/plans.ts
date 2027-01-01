@@ -4,7 +4,7 @@ export interface PlanFeature {
 }
 
 export type PlanId =
-  | "INTERVIEW_1H"
+  | "FREE_TRIAL"
   | "INTERVIEW_6H"
   | "INTERVIEW_24H"
   | "MONTHLY"
@@ -32,26 +32,25 @@ export interface Plan {
 
 export const PLANS: Plan[] = [
   {
-    id: "INTERVIEW_1H",
-    name: "1 Hour",
-    badge: "Quick Prep",
-    price: 199,
-    originalPrice: 499,
+    id: "FREE_TRIAL",
+    name: "Free Trial",
+    badge: "7-Day Return",
+    price: 0,
     currency: "INR",
     currencySymbol: "₹",
     billingPeriod: "one_time",
-    billingPeriodLabel: "valid 30 days",
-    description: "1 hour of actual live AI interview assistance.",
+    billingPeriodLabel: "valid 7 days",
+    description: "10 minutes of live AI interview assistance + 5 screen solves. Renews every 7 days.",
     features: [
-      { text: "1 Hour of Live Interview Time", included: true },
-      { text: "234 AI Screen Solves Included", included: true },
+      { text: "10 Minutes of Live Interview Time", included: true },
+      { text: "5 AI Screen Solves Included", included: true },
       { text: "Full Windows Desktop App Access", included: true },
       { text: "Real-time Speech-to-Text Transcription", included: true },
       { text: "AI-Powered Live Answer Suggestions", included: true },
       { text: "Private Desktop Overlay (Screen-share Safe)", included: true },
-      { text: "30-Day Calendar Usage Window", included: true },
+      { text: "7-Day Validity · Re-claimable every 7 days", included: true },
     ],
-    buttonText: "Get 1 Hour",
+    buttonText: "Start Free Trial",
     buttonVariant: "outline",
   },
   {

@@ -68,6 +68,10 @@ service cloud.firestore {
         && !('suspended' in data)
         && !('suspendedAt' in data)
         && !('suspendedReason' in data)
+        && !('trialClaimed' in data)
+        && !('trialClaimedAt' in data)
+        && !('trialCount' in data)
+        && !('trialDeviceId' in data)
         && !('isAdmin' in data);
     }
 
@@ -116,6 +120,10 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
+      allow read, write: if false;
+    }
+
+    match /trialDevices/{deviceHash} {
       allow read, write: if false;
     }
 

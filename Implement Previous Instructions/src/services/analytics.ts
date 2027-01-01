@@ -1,5 +1,4 @@
 export const GA_MEASUREMENT_ID = "G-ENH2EC4X2F";
-export const GTM_CONTAINER_ID = "GTM-KKLGZMCV";
 
 type EventParamValue = string | number | boolean | undefined;
 export type AnalyticsParams = Record<string, EventParamValue>;
@@ -161,12 +160,6 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
     };
     if (typeof window.gtag === "function") {
       window.gtag("event", "page_view", payload);
-    }
-    if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({
-        event: "virtual_page_view",
-        ...payload,
-      });
     }
     mirrorFunnelEventToWorker("page_view", payload);
   } catch {

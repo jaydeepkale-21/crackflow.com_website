@@ -25,6 +25,10 @@ export interface UserMeData {
     usedSeconds: number;
     remainingSeconds: number;
   };
+  trialEligible?: boolean;
+  trialNextEligibleAt?: string | null;
+  trialClaimed?: boolean;
+  trialCount?: number;
 }
 
 
@@ -174,6 +178,17 @@ export const STALE_SESSION_TIMEOUT_MS = 900_000;
 export async function getMe(refresh: boolean = false): Promise<ApiResponse<UserMeData>> {
   const query = refresh ? "?refresh=true" : "";
   return fetchApi<UserMeData>(`/v1/me${query}`, { method: "GET" });
+}
+
+/**
+ * POST /v1/trial/claim
+ * Claims the Free Trial pack (10 min live + 5 screen solves, 7-day recurring cooldown).
+ */
+export async function claimFreeTrial(deviceId?: string): Promise<ApiResponse<any>> {
+  return fetchApi<any>("/v1/trial/claim", {
+    method: "POST",
+    body: JSON.stringify({ deviceId: deviceId || undefined }),
+  });
 }
 
 /**

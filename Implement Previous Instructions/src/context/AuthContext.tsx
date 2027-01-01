@@ -18,7 +18,7 @@ import {
   sendVerificationEmail,
   reloadAndCheckVerification,
 } from "../services/auth";
-import { getMe, createCheckout, verifyRazorpayPayment, UserMeData } from "../services/api";
+import { getMe, createCheckout, claimFreeTrial, verifyRazorpayPayment, UserMeData } from "../services/api";
 import { loadRazorpayScript } from "../services/loadRazorpay";
 
 export interface PlanSelectResult {
@@ -133,6 +133,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const selectPlan = async (planId: string): Promise<PlanSelectResult> => {
     if (!user) {
       throw new Error("User must be authenticated to select a plan.");
+    }
+
+    if (planId === "FREE_TRIAL") {
+      let deviceId: string | undefined;
+      try {
+        const key = "crackflow_web_device_id";
+        deviceId = localStorage.getItem(key) || undefined;
+        if (!deviceId) {
+          deviceId = typeof crypto !== "undefined" && crypto.randomUUID
+            ? `web_${crypto.randomUUID()}`
+            : `web_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+          localStorage.setItem(key, deviceId);
+        }
+      } catch {
+        deviceId = undefined;
+      }
+      const trialRes = await claimFreeTrial(deviceId);
+      if (!trialRes.success) {
+        const errMsg = trialRes.error || "Unable to activate free trial right now.";
+        return { success: false, error: errMsg, message: errMsg };
+      }
+      await refreshProfile();
+      return {
+        success: true,
+        message: "Free Trial activated! 10 minutes + 5 AI screen solves added.",
+      };
     }
 
     const res = await createCheckout(planId);

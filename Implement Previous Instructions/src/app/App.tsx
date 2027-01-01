@@ -178,7 +178,7 @@ const FAQS = [
   },
   {
     q: "How much does CrackFlow cost?",
-    a: "CrackFlow offers one-time Interview Hour Packs in INR starting at ₹199 for 1 hour (30-day validity), ₹499 for 6 hours (90-day validity), and ₹999 for 24 hours (180-day validity), as well as Unlimited Monthly (₹999/month) and Yearly Pass (₹4,999/year) subscriptions.",
+    a: "CrackFlow includes a Free Trial (₹0 for 10 minutes of live assist + 5 AI screen solves, re-claimable every 7 days with no card required), plus one-time INR Interview Hour Packs: ₹499 for 6 hours (90-day validity) and ₹999 for 24 hours (180-day validity), as well as Unlimited Monthly (₹999/month) and Yearly Pass (₹4,999/year) subscriptions.",
   },
   {
     q: "How does CrackFlow protect user privacy?",

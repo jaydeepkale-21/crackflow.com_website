@@ -318,7 +318,7 @@ export async function requireActiveEntitlement(
   // Determine accessType
   const isPack =
     profile?.accessType === "pack" ||
-    ["interview_1h", "interview_6h", "interview_24h"].includes(planTier);
+    ["free_trial", "interview_1h", "interview_6h", "interview_24h"].includes(planTier);
   const isSub =
     profile?.accessType === "subscription" ||
     ["monthly", "yearly", "starter", "pro", "lifetime"].includes(planTier);

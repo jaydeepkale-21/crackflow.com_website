@@ -69,7 +69,7 @@ function computeUserMetrics(u: FirestoreUserProfile & { _docId?: string }) {
   const planTier = u.planTier || "none";
   const now = Date.now();
   const isPack =
-    u.accessType === "pack" || ["interview_1h", "interview_6h", "interview_24h"].includes(planTier);
+    u.accessType === "pack" || ["free_trial", "interview_1h", "interview_6h", "interview_24h"].includes(planTier);
   const isSub =
     u.accessType === "subscription" || ["monthly", "yearly", "starter", "pro", "lifetime"].includes(planTier);
 
@@ -585,7 +585,7 @@ export async function handleAdminPatchUser(
       throw new HttpError(400, "INVALID_FIELDS", "fields object is required for direct_edit.");
     }
 
-    const ALLOWED_PLAN_TIERS = new Set(["none", "starter", "pro", "lifetime", "interview_1h", "interview_6h", "interview_24h", "monthly", "yearly"]);
+    const ALLOWED_PLAN_TIERS = new Set(["none", "free_trial", "starter", "pro", "lifetime", "interview_1h", "interview_6h", "interview_24h", "monthly", "yearly"]);
     const ALLOWED_SUB_STATUSES = new Set(["none", "active", "canceled", "past_due", "expired"]);
     const ALLOWED_PROVIDERS = new Set(["dummy", "stripe", "razorpay", "none"]);
     const ALLOWED_ACCESS_TYPES = new Set(["pack", "subscription", "none"]);

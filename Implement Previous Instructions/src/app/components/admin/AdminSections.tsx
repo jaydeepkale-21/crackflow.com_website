@@ -324,11 +324,18 @@ export const SettingsPanel: React.FC<{
 }> = ({ data, onSave, darkMode }) => {
   const c = getColors(darkMode);
   const s = data?.settings || {};
+  const tc = s.trialConfig || {};
   const sec = data?.securityStatus || {};
   const [timezone, setTimezone] = useState(s.reportingTimezone || "Asia/Kolkata");
   const [threshold, setThreshold] = useState(String(s.apiUsageAlertThreshold || 5000));
   const [costAlert, setCostAlert] = useState(String(s.dailyCostAlertUsd || 25));
   const [retention, setRetention] = useState(String(s.dataRetentionDays || 90));
+  const [trialEnabled, setTrialEnabled] = useState<boolean>(tc.enabled !== false);
+  const [trialMinutes, setTrialMinutes] = useState(String(Math.round((tc.durationSeconds || 600) / 60)));
+  const [trialSolves, setTrialSolves] = useState(String(tc.screenSolvesQuota ?? 5));
+  const [trialValidityDays, setTrialValidityDays] = useState(String(tc.validityDays || 7));
+  const [trialCooldownDays, setTrialCooldownDays] = useState(String(tc.cooldownDays || 7));
+  const [trialDeviceCheck, setTrialDeviceCheck] = useState<boolean>(tc.requireDeviceCheck !== false);
 
   return (
     <div className="space-y-5">
@@ -386,6 +393,76 @@ export const SettingsPanel: React.FC<{
             />
           </div>
         </div>
+
+        <hr style={{ borderColor: c.border }} />
+        <h4 className="text-sm font-bold m-0" style={{ color: c.text }}>Free Trial Controls (7-Day Return)</h4>
+        <div className="grid sm:grid-cols-2 gap-4 text-xs">
+          <label className="flex items-center gap-2 font-semibold cursor-pointer" style={{ color: c.text }}>
+            <input
+              type="checkbox"
+              checked={trialEnabled}
+              onChange={(e) => setTrialEnabled(e.target.checked)}
+            />
+            Enable Free Trial for Users
+          </label>
+          <label className="flex items-center gap-2 font-semibold cursor-pointer" style={{ color: c.text }}>
+            <input
+              type="checkbox"
+              checked={trialDeviceCheck}
+              onChange={(e) => setTrialDeviceCheck(e.target.checked)}
+            />
+            Enforce 7-Day Device Cooldown
+          </label>
+          <div>
+            <label className="block font-semibold mb-1" style={{ color: c.sub }}>Trial Duration (Minutes)</label>
+            <input
+              type="number"
+              min={1}
+              max={120}
+              value={trialMinutes}
+              onChange={(e) => setTrialMinutes(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border"
+              style={{ background: c.surfaceAlt, borderColor: c.border, color: c.text }}
+            />
+          </div>
+          <div>
+            <label className="block font-semibold mb-1" style={{ color: c.sub }}>AI Screen Solves Quota</label>
+            <input
+              type="number"
+              min={0}
+              max={500}
+              value={trialSolves}
+              onChange={(e) => setTrialSolves(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border"
+              style={{ background: c.surfaceAlt, borderColor: c.border, color: c.text }}
+            />
+          </div>
+          <div>
+            <label className="block font-semibold mb-1" style={{ color: c.sub }}>Trial Validity (Days)</label>
+            <input
+              type="number"
+              min={1}
+              max={90}
+              value={trialValidityDays}
+              onChange={(e) => setTrialValidityDays(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border"
+              style={{ background: c.surfaceAlt, borderColor: c.border, color: c.text }}
+            />
+          </div>
+          <div>
+            <label className="block font-semibold mb-1" style={{ color: c.sub }}>Return Cooldown (Days)</label>
+            <input
+              type="number"
+              min={1}
+              max={365}
+              value={trialCooldownDays}
+              onChange={(e) => setTrialCooldownDays(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border"
+              style={{ background: c.surfaceAlt, borderColor: c.border, color: c.text }}
+            />
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={() =>
@@ -394,6 +471,14 @@ export const SettingsPanel: React.FC<{
               apiUsageAlertThreshold: Number(threshold) || 5000,
               dailyCostAlertUsd: Number(costAlert) || 25,
               dataRetentionDays: Number(retention) || 90,
+              trialConfig: {
+                enabled: trialEnabled,
+                durationSeconds: Math.max(1, Number(trialMinutes) || 10) * 60,
+                screenSolvesQuota: Math.max(0, Number(trialSolves) || 5),
+                validityDays: Math.max(1, Number(trialValidityDays) || 7),
+                cooldownDays: Math.max(1, Number(trialCooldownDays) || 7),
+                requireDeviceCheck: trialDeviceCheck,
+              },
               reason: "Admin settings update",
             })
           }

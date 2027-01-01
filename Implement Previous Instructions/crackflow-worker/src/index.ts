@@ -47,6 +47,7 @@ import {
   handleClaimExchangeCode,
   handlePollExchangeSession,
 } from "./handlers/authExchange";
+import { handleClaimTrial } from "./handlers/trial";
 
 
 function setCorsHeaders(headers: Headers, request: Request, env: Env): void {
@@ -177,6 +178,23 @@ export default {
       if (path === "/v1/download/installer" && method === "GET") {
         const user = await requireAuthenticatedUser(request, env);
         const res = handleInstallerDownload(user, env);
+        const headers = new Headers(res.headers);
+        setCorsHeaders(headers, request, env);
+        return new Response(res.body, { status: res.status, headers });
+      }
+
+      // 4b. Claim Free Trial (10 min live + 5 screen solves, 7-day recurring cooldown)
+      if (path === "/v1/trial/claim" && method === "POST") {
+        const user = await requireAuthenticatedUser(request, env);
+        const limit = checkRateLimit(user.uid, "/v1/trial/claim");
+        if (!limit.allowed && limit.response) {
+          trackApiUsage(user.uid, "/v1/trial/claim", true, true, env, ctx);
+          const headers = new Headers(limit.response.headers);
+          setCorsHeaders(headers, request, env);
+          return new Response(limit.response.body, { status: limit.response.status, headers });
+        }
+        const res = await handleClaimTrial(request, user, env);
+        trackApiUsage(user.uid, "/v1/trial/claim", false, false, env, ctx);
         const headers = new Headers(res.headers);
         setCorsHeaders(headers, request, env);
         return new Response(res.body, { status: res.status, headers });

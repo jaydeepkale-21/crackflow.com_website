@@ -67,6 +67,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
     primaryKeyword: "ai interview assistant",
     targetKeywords: [
       "ai interview assistant",
+      "ai interview assistant free trial",
+      "free ai interview copilot",
       "ai that listens to interview questions and answers",
       "real time ai interview assistant",
       "ai interview assistant for microsoft teams",
@@ -329,7 +331,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
       },
       {
         q: "How do screenshot solves count against my plan?",
-        a: "Each INR pack includes dedicated AI screen solves (234 solves in the 1 Hour pack, 587 in 6 Hours, 1,175 in 24 Hours), while Monthly and Yearly plans offer unlimited fair-use solves.",
+        a: "The Free Trial includes 5 AI screen solves (re-claimable every 7 days), paid INR packs include dedicated solves (587 in 6 Hours, 1,175 in 24 Hours), and Monthly/Yearly plans offer unlimited fair-use solves.",
       },
     ],
     relatedLinks: [
@@ -435,13 +437,14 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "CrackFlow vs Parakeet AI (2026 Comparison)",
     seoTitle: "CrackFlow vs Parakeet AI | Pricing, Windows Overlay & Feature Comparison",
     description:
-      "Compare CrackFlow vs Parakeet AI: native Windows overlay, live voice transcription, coding screenshot assist, and INR packs starting at ₹199.",
+      "Compare CrackFlow vs Parakeet AI: native Windows overlay, 7-day recurring free trial (₹0), live voice transcription, coding screenshot assist, and INR packs.",
     ogTitle: "CrackFlow vs Parakeet AI — Honest Feature & Pricing Comparison",
     ogDescription:
-      "See how CrackFlow's pay-as-you-go INR interview packs and native Windows desktop copilot compare with Parakeet AI.",
+      "See how CrackFlow's Free Trial, pay-as-you-go INR interview packs, and native Windows desktop copilot compare with Parakeet AI.",
     primaryKeyword: "parakeet ai alternative",
     targetKeywords: [
       "parakeet ai alternative",
+      "free ai interview assistant",
       "which ai interview assistant is best",
       "will parakeet ai be seen during interviewer take screenshot",
       "crackflow vs parakeet ai",
@@ -460,7 +463,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
         heading: "1. What Candidates Usually Compare First",
         paragraphs: [
           "Candidates searching for 'which AI interview assistant is best' or checking whether an overlay appears during screen sharing typically care about four things: pricing flexibility (no unwanted recurring charge for one interview), desktop reliability, fast coding help, and clear privacy controls.",
-          "CrackFlow offers one-time INR interview hour packs starting at ₹199 alongside Monthly/Yearly unlimited plans, built specifically as a native Windows 10/11 desktop app.",
+          "CrackFlow offers a Free Trial (₹0 for 10 min live + 5 screen solves, re-claimable every 7 days) plus one-time INR interview hour packs alongside Monthly/Yearly unlimited plans, built specifically as a native Windows 10/11 desktop app.",
         ],
       },
       {
@@ -473,7 +476,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     comparison: {
       competitorName: "Parakeet AI",
       rows: [
-        { feature: "Pricing Entry Point", crackflow: "Starts at ₹199 (1 Hour pack, 30 days validity)", competitor: "Credit/subscription pricing (USD-based)" },
+        { feature: "Pricing Entry Point", crackflow: "Free Trial (₹0, 10 min + 5 solves, 7-day return) & ₹499 (6h pack)", competitor: "Credit/subscription pricing (USD-based)" },
         { feature: "Local Currency Billing (India)", crackflow: "Transparent INR via Razorpay + UPI/Cards", competitor: "International currency billing" },
         { feature: "Desktop Architecture", crackflow: "Native Windows 10/11 (Tauri v2, lightweight)", competitor: "Web / desktop interview assistant" },
         { feature: "Q&A Feed Layout", crackflow: "Continuous vertical scroll + 'No question' noise chip", competitor: "Live answer interface" },
@@ -487,7 +490,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
     faqs: [
       {
         q: "Why do candidates in India often prefer CrackFlow over USD-priced tools?",
-        a: "CrackFlow prices plans transparently in INR starting from ₹199 for a 1-hour pack (no mandatory recurring monthly fee if you only have one or two upcoming interviews).",
+        a: "CrackFlow lets you start with a ₹0 Free Trial (re-claimable every 7 days) and prices paid packs transparently in INR (no mandatory recurring monthly fee if you only have a few upcoming interviews).",
       },
       {
         q: "Does CrackFlow replace a normal mock interview?",
@@ -515,13 +518,14 @@ export const SEO_PAGES: SeoPageConfig[] = [
     title: "CrackFlow vs Final Round AI (2026 Comparison)",
     seoTitle: "CrackFlow vs Final Round AI | Best Real-Time Interview Copilot Comparison",
     description:
-      "Compare CrackFlow vs Final Round AI: flexible INR hour packs (from ₹199) vs monthly subscriptions, Windows overlay, voice AI, and coding solves.",
+      "Compare CrackFlow vs Final Round AI: Free Trial (₹0) & flexible INR hour packs vs monthly subscriptions, Windows overlay, voice AI, and coding solves.",
     ogTitle: "CrackFlow vs Final Round AI — Features, Pricing & Workflow",
     ogDescription:
       "Side-by-side comparison of CrackFlow and Final Round AI for real-time technical and behavioral interviews.",
     primaryKeyword: "final round ai alternative",
     targetKeywords: [
       "final round ai alternative",
+      "final round ai free alternative",
       "which ai interview tool is best",
       "crackflow vs final round ai",
       "best real time ai interview assistant",
@@ -540,14 +544,14 @@ export const SEO_PAGES: SeoPageConfig[] = [
         heading: "1. Flexible Packs vs Heavy Monthly Subscriptions",
         paragraphs: [
           "Many job seekers only have 2 to 6 hours of live interviews spread over a few weeks. Paying a steep recurring monthly fee can feel wasteful when you only need focused coverage.",
-          "CrackFlow offers one-time packs (1 Hour ₹199, 6 Hours ₹499, 24 Hours ₹999) valid for 30 to 180 days, plus optional Unlimited Monthly (₹999/mo) and Yearly (₹4,999/yr) plans for active job hunts.",
+          "CrackFlow offers a Free Trial (₹0 for 10 min live + 5 screen solves, re-claimable every 7 days), one-time packs (6 Hours ₹499, 24 Hours ₹999) valid for 90 to 180 days, plus optional Unlimited Monthly (₹999/mo) and Yearly (₹4,999/yr) plans for active job hunts.",
         ],
       },
     ],
     comparison: {
       competitorName: "Final Round AI",
       rows: [
-        { feature: "Pay-As-You-Go Hour Packs", crackflow: "Yes — ₹199 (1h), ₹499 (6h), ₹999 (24h)", competitor: "Primarily subscription plans (USD)" },
+        { feature: "Pay-As-You-Go Hour Packs", crackflow: "Free Trial (₹0) + ₹499 (6h), ₹999 (24h)", competitor: "Primarily subscription plans (USD)" },
         { feature: "Unlimited Monthly Option", crackflow: "₹999/month (fair use applies)", competitor: "Higher-tier USD monthly pricing" },
         { feature: "Desktop Overlay", crackflow: "Lightweight native Windows 10/11 app", competitor: "Web / desktop suite" },
         { feature: "Live Noise Handling", crackflow: "Compact 'No question' chip + vertical scroll", competitor: "Standard live transcript view" },
@@ -558,8 +562,8 @@ export const SEO_PAGES: SeoPageConfig[] = [
     },
     faqs: [
       {
-        q: "Can I start with a 1-hour pack before choosing a monthly plan?",
-        a: "Yes. CrackFlow's 1 Hour pack (₹199, valid 30 days) lets you test the full live voice and coding workflow without committing to a monthly subscription.",
+        q: "Can I start with a free trial before choosing a paid plan?",
+        a: "Yes. CrackFlow's Free Trial (₹0, 10 minutes live + 5 screen solves, re-claimable every 7 days) lets you test the full live voice and coding workflow without a credit card.",
       },
     ],
     relatedLinks: [
@@ -729,7 +733,7 @@ export const SEO_PAGES: SeoPageConfig[] = [
       {
         label: "Pricing & Plans (INR)",
         href: "/pricing",
-        description: "Start with a 1 Hour pack (₹199) or choose an Unlimited plan.",
+        description: "Start with a Free Trial (₹0, 7-day return) or choose a paid pack.",
       },
     ],
   },

@@ -1,4 +1,13 @@
-import { PackProductId, SubscriptionProductId } from "../types";
+import { PackProductId, SubscriptionProductId, TrialConfig } from "../types";
+
+export const DEFAULT_TRIAL_CONFIG: TrialConfig = {
+  enabled: true,
+  durationSeconds: 600, // 10 minutes live interview time
+  screenSolvesQuota: 5, // 5 AI screenshot solves
+  validityDays: 7, // 7-day calendar validity window
+  cooldownDays: 7, // Users can re-claim free trial after 7 days
+  requireDeviceCheck: true,
+};
 
 export interface PackConfig {
   productId: PackProductId;
@@ -22,7 +31,7 @@ export interface SubscriptionConfig {
 
 // ─── Centralized Screenshot Quota Mapping ─────────────────────────────────────
 export const SCREEN_SOLVES_QUOTAS: Record<string, number> = {
-  INTERVIEW_1H: 234,
+  FREE_TRIAL: 5,
   INTERVIEW_6H: 587,
   INTERVIEW_24H: 1175,
   MONTHLY: 1175,
@@ -31,15 +40,6 @@ export const SCREEN_SOLVES_QUOTAS: Record<string, number> = {
 
 // ─── Pack Definitions ─────────────────────────────────────────────────────────
 export const PACK_CONFIGS: Record<PackProductId, PackConfig> = {
-  INTERVIEW_1H: {
-    productId: "INTERVIEW_1H",
-    displayName: "1 Hour",
-    totalSeconds: 3600, // 60 minutes of actual interview usage
-    screenSolvesQuota: 234,
-    validityDays: 30, // 30-day calendar validity window
-    razorpayAmount: 19900, // ₹199
-    currency: "INR",
-  },
   INTERVIEW_6H: {
     productId: "INTERVIEW_6H",
     displayName: "6 Hours",

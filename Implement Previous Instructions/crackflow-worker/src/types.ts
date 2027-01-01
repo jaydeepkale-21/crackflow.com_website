@@ -37,10 +37,11 @@ export interface DecodedFirebaseToken {
   [key: string]: any;
 }
 
-export type PackProductId = "INTERVIEW_1H" | "INTERVIEW_6H" | "INTERVIEW_24H";
+export type PackProductId = "INTERVIEW_6H" | "INTERVIEW_24H";
 export type SubscriptionProductId = "MONTHLY" | "YEARLY";
 export type PlanTierType =
   | "none"
+  | "free_trial"
   | "starter"
   | "pro"
   | "lifetime"
@@ -97,6 +98,12 @@ export interface FirestoreUserProfile {
   suspendedAt?: string | null;
   suspendedReason?: string | null;
   lastActivityAt?: string | null;
+
+  // Free Trial tracking (7-day recurring cooldown)
+  trialClaimed?: boolean;
+  trialClaimedAt?: string | null;
+  trialCount?: number;
+  trialDeviceId?: string | null;
 }
 
 export interface UserMeResponse {
@@ -123,6 +130,11 @@ export interface UserMeResponse {
   isUnlimitedSolves: boolean;
   screenshotAccessAllowed: boolean;
   screenshotQuotaResetsAt?: string | null;
+  // Free Trial eligibility
+  trialEligible?: boolean;
+  trialNextEligibleAt?: string | null;
+  trialClaimed?: boolean;
+  trialCount?: number;
 }
 
 export interface InterviewStartResponse {
@@ -255,11 +267,21 @@ export interface ErrorLogDoc {
   message: string;
 }
 
+export interface TrialConfig {
+  enabled: boolean;
+  durationSeconds: number;
+  screenSolvesQuota: number;
+  validityDays: number;
+  cooldownDays: number;
+  requireDeviceCheck: boolean;
+}
+
 export interface AdminSettingsDoc {
   reportingTimezone: string;
   apiUsageAlertThreshold: number;
   dailyCostAlertUsd: number;
   dataRetentionDays: number;
+  trialConfig?: TrialConfig;
   updatedAt?: string;
   updatedByUid?: string;
 }

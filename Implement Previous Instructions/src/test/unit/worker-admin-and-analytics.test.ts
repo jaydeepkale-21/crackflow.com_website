@@ -288,6 +288,65 @@ describe("Worker Admin, Analytics & Billing Logic", () => {
     expect(dupJson.ingested).toBe(0);
     expect(dupJson.deduplicated).toBe(1);
     expect(mpPayloads.length).toBe(1);
+
+    // Website events must be stored in Firestore analyticsDaily but NOT forwarded to GA4 MP
+    const webRes = await handleIngestAnalyticsEvents(
+      new Request("https://api.crackflow.com/v1/analytics/events", {
+        method: "POST",
+        body: JSON.stringify({
+          event_id: "evt_web_no_mp_1",
+          name: "purchase",
+          client_id: "web_cid_1",
+          session_id: "554433",
+          platform: "website",
+          app_version: "web",
+          params: { plan_id: "INTERVIEW_6H", currency: "INR" },
+        }),
+      }),
+      env
+    );
+    const webJson = (await webRes.json()) as any;
+    expect(webRes.status).toBe(200);
+    expect(webJson.ingested).toBe(1);
+    expect(webJson.mpForwarded).toBe(false);
+    expect(mpPayloads.length).toBe(1); // Still only the desktop event was sent to GA4 MP
+
+    // Mixed batch: only windows_desktop event forwards to GA4 MP
+    const mixedRes = await handleIngestAnalyticsEvents(
+      new Request("https://api.crackflow.com/v1/analytics/events", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${userToken}` },
+        body: JSON.stringify({
+          events: [
+            {
+              event_id: "evt_mixed_web_1",
+              name: "page_view",
+              client_id: "mixed_cid_1",
+              session_id: "778899",
+              platform: "website",
+              app_version: "web",
+            },
+            {
+              event_id: "evt_mixed_desk_1",
+              name: "interview_start",
+              client_id: "mixed_cid_1",
+              session_id: "778899",
+              platform: "windows_desktop",
+              app_version: "2.4.4",
+            },
+          ],
+        }),
+      }),
+      env
+    );
+    const mixedJson = (await mixedRes.json()) as any;
+    expect(mixedRes.status).toBe(200);
+    expect(mixedJson.ingested).toBe(2);
+    expect(mixedJson.mpForwarded).toBe(true);
+    expect(mpPayloads.length).toBe(2);
+    expect(mpPayloads[1].events.length).toBe(1);
+    expect(mpPayloads[1].events[0].name).toBe("interview_start");
+    expect(mpPayloads[1].events[0].params.platform).toBe("windows_desktop");
   });
 
   it("3. Calculates gross revenue, refunds, net revenue excluding failed orders", async () => {

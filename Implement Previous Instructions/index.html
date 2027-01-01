@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CrackFlow — Real-Time AI Interview Assistant &amp; Copilot</title>
 
-    <!-- Google Analytics 4 (G-ENH2EC4X2F) & Google Tag Manager (GTM-KKLGZMCV) -->
-    <!-- Queue dataLayer/gtag immediately so zero events are lost; defer heavy 365 KiB script fetches until idle/interaction -->
+    <!-- Google Analytics 4 (G-ENH2EC4X2F) -->
+    <!-- Queue dataLayer/gtag immediately so zero events are lost; defer gtag.js fetch until idle/interaction -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
@@ -23,12 +23,6 @@
           g.async = true;
           g.src = 'https://www.googletagmanager.com/gtag/js?id=G-ENH2EC4X2F';
           document.head.appendChild(g);
-
-          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var m = document.createElement('script');
-          m.async = true;
-          m.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KKLGZMCV';
-          document.head.appendChild(m);
         }
         ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
           window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
@@ -44,7 +38,8 @@
     </script>
 
     <!-- Primary Meta Tags -->
-    <meta name="description" content="Native Windows AI interview assistant with live speech transcription, coding screenshot help (Ctrl+H), and resume-grounded answers in a private overlay." />
+    <meta name="description" content="Native Windows AI interview assistant with a free trial (10 min live + 5 screen solves, re-claimable every 7 days), live speech transcription, coding screenshot help (Ctrl+H), and resume-grounded answers." />
+    <meta name="keywords" content="AI interview assistant free trial, free AI interview copilot, real-time AI interview helper, coding interview copilot free trial, stealth interview overlay Windows, live speech to text interview assistant, Final Round AI alternative, Parakeet AI alternative, LeetCode AI helper" />
     <meta name="author" content="CrackFlow" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#F5C518" />
@@ -59,7 +54,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://crackflow.com/" />
     <meta property="og:title" content="CrackFlow — AI Copilot for Real-Time Interviews" />
-    <meta property="og:description" content="Native Windows desktop AI interview copilot. Real-time speech recognition, live coding & system design help, and resume grounding in a private overlay." />
+    <meta property="og:description" content="Native Windows desktop AI interview copilot with a recurring 7-day free trial. Real-time speech recognition, live coding & system design help, and resume grounding in a private overlay." />
     <meta property="og:image" content="https://crackflow.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -71,7 +66,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://crackflow.com/" />
     <meta name="twitter:title" content="CrackFlow — AI Copilot for Real-Time Interviews" />
-    <meta name="twitter:description" content="Native Windows desktop AI copilot with private overlay for technical, coding, and behavioral interviews." />
+    <meta name="twitter:description" content="Native Windows desktop AI copilot with free trial & private overlay for technical, coding, and behavioral interviews." />
     <meta name="twitter:image" content="https://crackflow.com/twitter-card.png" />
     <meta name="twitter:image:alt" content="CrackFlow — AI Copilot for Real-Time Interviews" />
 
@@ -174,8 +169,8 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "1 Hour Pack",
-          "price": "199",
+          "name": "Free Trial (10 Min Live + 5 Screen Solves, 7-Day Return)",
+          "price": "0",
           "priceCurrency": "INR",
           "url": "https://crackflow.com/pricing",
           "availability": "https://schema.org/InStock"
@@ -287,7 +282,7 @@
           "name": "How much does CrackFlow cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CrackFlow offers flexible INR hour packs starting at ₹199 for 1 hour (30-day validity), ₹499 for 6 hours (90-day validity), and ₹999 for 24 hours (180-day validity), plus Unlimited Monthly (₹999/month) and Yearly Pass (₹4,999/year) plans."
+            "text": "CrackFlow includes a Free Trial (₹0 for 10 minutes of live AI assist + 5 screen solves, re-claimable every 7 days with no credit card), plus flexible INR packs: ₹499 for 6 hours (90-day validity), ₹999 for 24 hours (180-day validity), Unlimited Monthly (₹999/month), and Yearly Pass (₹4,999/year)."
           }
         },
         {
@@ -394,7 +389,6 @@
   </head>
 
   <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKLGZMCV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

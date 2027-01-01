@@ -56,6 +56,28 @@ describe("Unit: Analytics & Global Click Tracking", () => {
     expect(window.gtag).toHaveBeenCalledTimes(1);
   });
 
+  it("sends exactly one page_view per route on initial load and SPA navigation without virtual_page_view", () => {
+    trackPageView("/", "CrackFlow");
+    trackPageView("/", "CrackFlow");
+    trackPageView("/pricing", "Pricing | CrackFlow");
+    trackPageView("/pricing", "Pricing | CrackFlow");
+
+    expect(window.gtag).toHaveBeenCalledTimes(2);
+    expect(window.gtag).toHaveBeenNthCalledWith(1, "event", "page_view", {
+      platform: "website",
+      page_path: "/",
+      page_title: "CrackFlow",
+      page_location: `${window.location.origin}/`,
+    });
+    expect(window.gtag).toHaveBeenNthCalledWith(2, "event", "page_view", {
+      platform: "website",
+      page_path: "/pricing",
+      page_title: "Pricing | CrackFlow",
+      page_location: `${window.location.origin}/pricing`,
+    });
+    expect(window.dataLayer).toEqual([]);
+  });
+
   it("captures button clicks with section context via delegated listener", () => {
     const cleanup = initGlobalClickTracking();
     document.body.innerHTML = `

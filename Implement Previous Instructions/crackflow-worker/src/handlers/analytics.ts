@@ -325,15 +325,18 @@ export async function handleIngestAnalyticsEvents(
     await aggregatePromise;
   }
 
-  // Forward to GA4 Measurement Protocol (only when Worker secret GA4_API_SECRET is configured)
+  // Forward ONLY windows_desktop events to GA4 Measurement Protocol
+  // (website events are already tracked directly by browser gtag.js on G-ENH2EC4X2F;
+  // forwarding them here would double-count page_view/purchase/funnel events in GA4.)
+  const desktopMpEvents = freshEvents.filter((ev) => ev.platform === "windows_desktop");
   const measurementId = env.GA4_MEASUREMENT_ID || "G-ENH2EC4X2F";
   let mpForwarded = false;
   let mpError: string | undefined;
 
-  if (env.GA4_API_SECRET) {
+  if (env.GA4_API_SECRET && desktopMpEvents.length > 0) {
     // Group by clientId so each MP POST uses a valid client_id
-    const grouped = new Map<string, typeof freshEvents>();
-    for (const ev of freshEvents) {
+    const grouped = new Map<string, typeof desktopMpEvents>();
+    for (const ev of desktopMpEvents) {
       const arr = grouped.get(ev.clientId) || [];
       arr.push(ev);
       grouped.set(ev.clientId, arr);
