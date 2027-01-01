@@ -143,7 +143,7 @@ export default {
         }
         trackApiUsage(user.uid, "/v1/me", false, false, env, ctx);
         const forceFresh = url.searchParams.get("refresh") === "true";
-        const res = await handleMe(user.decoded, user.rawToken, env, forceFresh);
+        const res = await handleMe(user.decoded, user.rawToken, env, forceFresh, ctx);
         const headers = new Headers(res.headers);
         setCorsHeaders(headers, request, env);
         return new Response(res.body, { status: res.status, headers });
@@ -193,7 +193,7 @@ export default {
           setCorsHeaders(headers, request, env);
           return new Response(limit.response.body, { status: limit.response.status, headers });
         }
-        const res = await handleClaimTrial(request, user, env);
+        const res = await handleClaimTrial(request, user, env, ctx);
         trackApiUsage(user.uid, "/v1/trial/claim", false, false, env, ctx);
         const headers = new Headers(res.headers);
         setCorsHeaders(headers, request, env);
@@ -359,7 +359,7 @@ export default {
       // 8b. Razorpay: Verify Payment Signature & Activate Entitlement — Authenticated
       if (path === "/v1/billing/razorpay/verify" && method === "POST") {
         const user = await requireAuthenticatedUser(request, env);
-        const res = await handleVerifyRazorpayPayment(request, user, env);
+        const res = await handleVerifyRazorpayPayment(request, user, env, ctx);
         const headers = new Headers(res.headers);
         setCorsHeaders(headers, request, env);
         return new Response(res.body, { status: res.status, headers });

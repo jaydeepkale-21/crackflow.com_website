@@ -21,6 +21,9 @@ export interface Env {
   GA4_API_SECRET?: string;
   GA4_PROPERTY_ID?: string;
   GEMINI_MODEL_PRICING_JSON?: string;
+  BREVO_API_KEY?: string;
+  BREVO_SENDER_EMAIL?: string;
+  BREVO_SENDER_NAME?: string;
 }
 
 export interface DecodedFirebaseToken {
@@ -104,6 +107,10 @@ export interface FirestoreUserProfile {
   trialClaimedAt?: string | null;
   trialCount?: number;
   trialDeviceId?: string | null;
+
+  // Onboarding email tracking
+  welcomeEmailSent?: boolean;
+  welcomeEmailSentAt?: string | null;
 }
 
 export interface UserMeResponse {

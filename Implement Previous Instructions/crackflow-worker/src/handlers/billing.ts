@@ -15,6 +15,7 @@ import {
   DEFAULT_LIFETIME_FAIR_USE_SECONDS,
   SCREEN_SOLVES_QUOTAS,
 } from "../config/plans";
+import { sendPaidPlanEmail } from "../lib/email";
 
 type PlanTier =
   | "starter"
@@ -962,7 +963,8 @@ async function processStripeEvent(event: any, env: Env): Promise<string | null> 
 export async function handleVerifyRazorpayPayment(
   request: Request,
   user: AuthenticatedUser,
-  env: Env
+  env: Env,
+  ctx?: ExecutionContext
 ): Promise<Response> {
   if (!env.RAZORPAY_KEY_SECRET) {
     throw new HttpError(500, "RAZORPAY_NOT_CONFIGURED", "Razorpay is not configured on server.");
@@ -1070,6 +1072,23 @@ export async function handleVerifyRazorpayPayment(
     env
   );
   await recordWebhookEvent(razorpay_payment_id, "payment.verified", user.uid, env);
+
+  if (env.BREVO_API_KEY && user.email) {
+    const planLabel = RAZORPAY_PLAN_AMOUNTS[verifiedPlan]?.name || verifiedPlan;
+    const emailTask = sendPaidPlanEmail(
+      user.email,
+      user.decoded?.name,
+      {
+        planName: planLabel,
+        amountInr,
+        expiresAt: grantResult?.expiresAt || null,
+      },
+      env
+    ).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(emailTask);
+    }
+  }
 
   return new Response(
     JSON.stringify({

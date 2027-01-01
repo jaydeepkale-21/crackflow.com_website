@@ -72,6 +72,8 @@ service cloud.firestore {
         && !('trialClaimedAt' in data)
         && !('trialCount' in data)
         && !('trialDeviceId' in data)
+        && !('welcomeEmailSent' in data)
+        && !('welcomeEmailSentAt' in data)
         && !('isAdmin' in data);
     }
 

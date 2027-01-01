@@ -2,6 +2,7 @@ import { AuthenticatedUser, Env, FirestoreUserProfile, TrialConfig } from "../ty
 import { HttpError, invalidateEntitlementCache } from "../middleware/auth";
 import { DEFAULT_TRIAL_CONFIG } from "../config/plans";
 import { getAdminSettings } from "../lib/adminStore";
+import { sendFreeTrialEmail } from "../lib/email";
 import {
   fetchUserFromFirestore,
   getFirestoreDoc,
@@ -120,7 +121,8 @@ async function sha256Hex(input: string): Promise<string> {
 export async function handleClaimTrial(
   request: Request,
   user: AuthenticatedUser,
-  env: Env
+  env: Env,
+  ctx?: ExecutionContext
 ): Promise<Response> {
   let body: any = {};
   try {
@@ -231,6 +233,24 @@ export async function handleClaimTrial(
   const nextEligibleAt = new Date(
     nowMs + Math.max(1, trialConfig.cooldownDays) * 86400_000
   ).toISOString();
+
+  const recipientEmail = user.email || profile?.email || "";
+  if (env.BREVO_API_KEY && recipientEmail) {
+    const emailTask = sendFreeTrialEmail(
+      recipientEmail,
+      profile?.displayName || user.decoded?.name,
+      {
+        durationMinutes: Math.max(1, Math.round(trialConfig.durationSeconds / 60)),
+        screenSolves: trialConfig.screenSolvesQuota,
+        expiresAt: expiresAtIso,
+        nextEligibleAt,
+      },
+      env
+    ).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(emailTask);
+    }
+  }
 
   return new Response(
     JSON.stringify({

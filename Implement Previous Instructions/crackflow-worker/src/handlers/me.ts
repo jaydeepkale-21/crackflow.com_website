@@ -1,5 +1,5 @@
 import { DecodedFirebaseToken, Env, UserMeResponse, PackProductId } from "../types";
-import { fetchUserFromFirestore } from "../lib/firestore";
+import { fetchUserFromFirestore, updateUserInFirestore } from "../lib/firestore";
 import {
   PACK_CONFIGS,
   DEFAULT_MONTHLY_FAIR_USE_SECONDS,
@@ -8,6 +8,7 @@ import {
   DEFAULT_TRIAL_CONFIG,
 } from "../config/plans";
 import { getAdminSettings } from "../lib/adminStore";
+import { sendWelcomeEmail } from "../lib/email";
 import { computeTrialEligibility } from "./trial";
 import { getCachedProfile, updateCachedEntitlement } from "../middleware/auth";
 
@@ -15,7 +16,8 @@ export async function handleMe(
   decodedToken: DecodedFirebaseToken,
   rawToken: string,
   env: Env,
-  forceFresh: boolean = false
+  forceFresh: boolean = false,
+  ctx?: ExecutionContext
 ): Promise<Response> {
   const uid = decodedToken.uid;
   const isCached = !forceFresh && !!getCachedProfile(uid);
@@ -169,9 +171,24 @@ export async function handleMe(
     now
   );
 
+  const userEmail = decodedToken.email || profile?.email || "";
+  if (env.BREVO_API_KEY && userEmail && profile && !profile.welcomeEmailSent) {
+    const nowIso = new Date().toISOString();
+    const welcomeTask = updateUserInFirestore(
+      uid,
+      { welcomeEmailSent: true, welcomeEmailSentAt: nowIso },
+      env
+    )
+      .then(() => sendWelcomeEmail(userEmail, profile?.displayName || decodedToken.name, env))
+      .catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(welcomeTask);
+    }
+  }
+
   const responseData: UserMeResponse = {
     uid,
-    email: decodedToken.email || profile?.email || "",
+    email: userEmail,
     displayName: profile?.displayName || decodedToken.name || undefined,
     planTier,
     subscriptionStatus,
